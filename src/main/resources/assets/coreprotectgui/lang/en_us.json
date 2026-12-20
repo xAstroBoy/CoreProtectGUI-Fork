@@ -117,6 +117,8 @@
 	"cpg.settings.auto_inspect.tooltip": "Automatically run /co i shortly after joining a server so CoreProtect Inspector is ready immediately.",
 	"cpg.settings.chat_dock": "Show floating chat dock",
 	"cpg.settings.chat_dock.tooltip": "Show a draggable CoreProtect quick bar whenever Chat (T) is open.",
+	"cpg.settings.dock_follows_inspector": "Hide dock when /co i is off",
+	"cpg.settings.dock_follows_inspector.tooltip": "Hides the chat dock while the inspector is off. After you turn /co i on, the dock comes back once you inspect a block.",
 	"cpg.settings.auto_open": "Open the window by itself",
 	"cpg.settings.auto_open.tooltip": "Whether the window appears right after /co i. With this off, open it with K.",
 	"cpg.settings.animations": "Animations",
