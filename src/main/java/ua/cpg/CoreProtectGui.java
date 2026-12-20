@@ -52,6 +52,7 @@ public final class CoreProtectGui {
     private static int expectingResultTicks;
     private static int ignoreStatusTicks;
     private static boolean inspectorEnabled;
+    private static boolean dockRevealed;
     private static String autoInspectServer;
     private static int autoInspectDelay;
     private static String expectedCommand = "";
@@ -114,6 +115,20 @@ public final class CoreProtectGui {
 
     public static boolean isInspectorEnabled() {
         return inspectorEnabled;
+    }
+
+    /**
+     * With "Dock follows inspector" on, the chat dock is hidden while /co i is off.
+     * Turning /co i on keeps it hidden until a block has actually been inspected.
+     */
+    public static boolean isDockAllowed() {
+        return !Config.get().dockFollowsInspector || inspectorEnabled && dockRevealed;
+    }
+
+    private static void noteInspect(Lookup lookup) {
+        if (inspectorEnabled && lookup != null && lookup.header() != null && lookup.header().located()) {
+            dockRevealed = true;
+        }
     }
 
     public static int lastRowCount() {
@@ -338,8 +353,10 @@ public final class CoreProtectGui {
                     String statusBody = CoProtParser.statusBody(cleaned);
                     if ("Inspector now enabled.".equals(statusBody)) {
                         inspectorEnabled = true;
+                        dockRevealed = false;
                     } else if ("Inspector now disabled.".equals(statusBody)) {
                         inspectorEnabled = false;
+                        dockRevealed = false;
                     }
                     if (expectingResultTicks > 0) {
                         collectReply(Names.status(cleaned));
@@ -631,6 +648,7 @@ public final class CoreProtectGui {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.getConnection() == null) {
             inspectorEnabled = false;
+            dockRevealed = false;
             autoInspectServer = null;
             autoInspectDelay = 0;
         } else if (Config.get().autoInspect) {
@@ -693,6 +711,7 @@ public final class CoreProtectGui {
     }
 
     private static void openLiveFor(Lookup lookup) {
+        noteInspect(lookup);
         boolean asked = expectingResultTicks > 0;
         expectingResultTicks = 0;
         String sent = sentLookup;
@@ -715,7 +734,7 @@ public final class CoreProtectGui {
             } else if (host.screen() == null || asked) {
                 host.openTable(lookup, ViewMode.LIST);
             }
-        } else if (isNonIntrusive() && Config.get().autoOpenChat && Config.get().showChatDock && host.screen() == null) {
+        } else if (isNonIntrusive() && Config.get().autoOpenChat && Config.get().showChatDock && isDockAllowed() && host.screen() == null) {
             Mc.setScreen(new ChatScreen("", false));
         }
     }
@@ -726,6 +745,7 @@ public final class CoreProtectGui {
         idleTicks = 0;
         graceTicks = 0;
         if (finished != null) {
+            noteInspect(finished);
             lastFinished = finished;
             lastFinishedServer = currentServer();
             lastFinishedAt = host.nowMillis();
@@ -760,7 +780,7 @@ public final class CoreProtectGui {
                         long t = System.nanoTime();
                         host.openTable(finished, ViewMode.LIST);
                         logIfSlow("open window", rememberMs, t, finished.rows().size());
-                    } else if (isNonIntrusive() && Config.get().autoOpenChat && Config.get().showChatDock && host.screen() == null) {
+                    } else if (isNonIntrusive() && Config.get().autoOpenChat && Config.get().showChatDock && isDockAllowed() && host.screen() == null) {
                         Mc.setScreen(new ChatScreen("", false));
                     } else if (!isNonIntrusive()) {
                         Notices.queue(Lang.str("cpg.chat.found", finished.rows().size()));

@@ -27,6 +27,7 @@ public final class Config {
     public boolean autoOpenChat = true;
     public boolean autoInspect = false;
     public boolean showChatDock = true;
+    public boolean dockFollowsInspector = false;
     public int chatDockX = 6;
     public int chatDockY = 6;
     public int chatDockW = 416;

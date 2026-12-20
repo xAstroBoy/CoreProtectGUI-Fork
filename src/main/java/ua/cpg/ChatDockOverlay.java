@@ -145,7 +145,7 @@ public final class ChatDockOverlay extends AbstractWidget {
     @Override
     public boolean isMouseOver(double mouseX, double mouseY) {
         float s = uiScale();
-        return this.visible && mouseX >= this.getX() && mouseX < this.getX() + this.getWidth() * s
+        return this.visible && CoreProtectGui.isDockAllowed() && mouseX >= this.getX() && mouseX < this.getX() + this.getWidth() * s
             && mouseY >= this.getY() && mouseY < this.getY() + this.getHeight() * s;
     }
 
@@ -791,6 +791,9 @@ public final class ChatDockOverlay extends AbstractWidget {
 
     @Override
     protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        if (!CoreProtectGui.isDockAllowed()) {
+            return;
+        }
         Config cfg = Config.get();
         int desiredW = dockWidth(this.screenW);
         if (this.getWidth() != desiredW) {
@@ -1126,6 +1129,9 @@ public final class ChatDockOverlay extends AbstractWidget {
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+        if (!CoreProtectGui.isDockAllowed()) {
+            return false;
+        }
         double lmx = toLocalX(mouseX);
         double lmy = toLocalY(mouseY);
         if (this.playerDropdownOpen && (activeTab == 1 || activeTab == 2)
@@ -1171,6 +1177,9 @@ public final class ChatDockOverlay extends AbstractWidget {
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubled) {
+        if (!CoreProtectGui.isDockAllowed()) {
+            return false;
+        }
         double smx = event.x();
         double smy = event.y();
         double mx = toLocalX(smx);
@@ -1273,6 +1282,9 @@ public final class ChatDockOverlay extends AbstractWidget {
 
     @Override
     public boolean mouseDragged(MouseButtonEvent event, double dragX, double dragY) {
+        if (!CoreProtectGui.isDockAllowed()) {
+            return false;
+        }
         if (this.resizing) {
             Config cfg = Config.get();
             float s = uiScale();
@@ -1300,6 +1312,9 @@ public final class ChatDockOverlay extends AbstractWidget {
 
     @Override
     public boolean mouseReleased(MouseButtonEvent event) {
+        if (!CoreProtectGui.isDockAllowed()) {
+            return false;
+        }
         if (this.resizing) {
             this.resizing = false;
             Config.get().save();
@@ -1325,6 +1340,9 @@ public final class ChatDockOverlay extends AbstractWidget {
 
     @Override
     public boolean keyPressed(KeyEvent event) {
+        if (!CoreProtectGui.isDockAllowed()) {
+            return false;
+        }
         if (!this.playerBoxFocused) {
             return false;
         }
@@ -1358,6 +1376,9 @@ public final class ChatDockOverlay extends AbstractWidget {
 
     @Override
     public boolean charTyped(CharacterEvent event) {
+        if (!CoreProtectGui.isDockAllowed()) {
+            return false;
+        }
         if (!this.playerBoxFocused) {
             return false;
         }

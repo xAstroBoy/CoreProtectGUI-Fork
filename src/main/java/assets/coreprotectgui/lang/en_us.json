@@ -109,6 +109,8 @@
 	"cpg.settings.done": "Done",
 	"cpg.settings.reload": "Reload file",
 	"cpg.settings.reset": "Reset to defaults",
+	"cpg.settings.dock_follows_inspector": "Hide dock when /co i is off",
+	"cpg.settings.dock_follows_inspector.tooltip": "Hides the chat dock while the inspector is off. After you turn /co i on, the dock comes back once you inspect a block.",
 	"cpg.settings.auto_open": "Open the window by itself",
 	"cpg.settings.auto_open.tooltip": "Whether the window appears right after /co i. With this off, open it with K.",
 	"cpg.settings.animations": "Animations",
