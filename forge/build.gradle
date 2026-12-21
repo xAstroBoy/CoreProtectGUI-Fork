@@ -3,7 +3,7 @@ plugins {
     id 'net.minecraftforge.gradle' version '7.0.42'
 }
 
-version = '2.0.0-fork+26.3-forge'
+version = '2.1.0-fork+26.3-forge'
 group = 'ua.cpg'
 
 base {

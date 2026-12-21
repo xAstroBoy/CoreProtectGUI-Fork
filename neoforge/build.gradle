@@ -3,7 +3,7 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.151'
 }
 
-version = '2.0.0-fork+26.3-neoforge'
+version = '2.1.0-fork+26.3-neoforge'
 group = 'ua.cpg'
 
 base {

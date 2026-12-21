@@ -22,16 +22,16 @@ Requires **Java 25**.
 ```bash
 ./gradlew build
 ```
-Output: `build/libs/coreprotectgui-fork-2.0.0-fork+26.3.jar`
+Output: `build/libs/coreprotectgui-fork-2.1.0-fork+26.3.jar`
 
 **NeoForge (MC 26.3):**
 ```bash
 cd neoforge && ../gradlew build
 ```
-Output: `neoforge/build/libs/coreprotectgui-fork-2.0.0-fork+26.3-neoforge.jar`
+Output: `neoforge/build/libs/coreprotectgui-fork-2.1.0-fork+26.3-neoforge.jar`
 
 **Forge (MC 26.3):**
 ```bash
 cd forge && ../gradlew build
 ```
-Output: `forge/build/libs/coreprotectgui-fork-2.0.0-fork+26.3-forge.jar`
+Output: `forge/build/libs/coreprotectgui-fork-2.1.0-fork+26.3-forge.jar`
