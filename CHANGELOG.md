@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Fixed Ctrl+Click multi-select in the Chat Dock.
+- Fixed left and right clicks on dock buttons being swapped.
+- The Action filter now matches the selected rows only: one action gives that action, both halves of a pair give `block` / `container` / `inventory`, and unrelated actions give all. Other rows in the lookup and the number of players no longer matter.
+
 ## v2.1.0-fork
 
 ### Chat Dock: selection
