@@ -208,6 +208,36 @@ public final class ChatDockOverlay extends AbstractWidget {
         return (t == null || t.isBlank()) ? "1h" : t;
     }
 
+    /**
+     * The shortest window that still reaches back to this row, rounded up: 5, 10, 15, 20, 30 or
+     * 40 minutes, then whole hours under a day, then whole days. Always a little past the action itself.
+     */
+    private static String timeReaching(Row row) {
+        long age = row.hasExactTime()
+            ? java.time.Duration.between(row.timestamp(), java.time.LocalDateTime.now()).toSeconds()
+            : row.ageInstant() > 0L ? System.currentTimeMillis() / 1000L - row.ageInstant() : row.entry().secondsAgo();
+        age = Math.max(0L, age);
+        long minutes = age / 60L + 1L;
+        // Keep 2 spare minutes: an action close to a step moves on to the next one.
+        for (long step : new long[] {5L, 10L, 15L, 20L, 30L, 40L}) {
+            if (minutes + 2L <= step) return step + "m";
+        }
+        long hours = age / 3600L + 1L;
+        if (hours < 24L) return hours + "h";
+        return (age / 86400L + 1L) + "d";
+    }
+
+    /** The next preset above (delta 1) or below (-1) the current time, which may sit between two. */
+    private static String cycleTime(int delta) {
+        long now = UaTime.toSeconds(activeTime());
+        for (int i = 0; i < TIMES.size(); i++) {
+            String preset = TIMES.get(delta > 0 ? i : TIMES.size() - 1 - i);
+            long seconds = UaTime.toSeconds(preset);
+            if (delta > 0 ? seconds > now : seconds < now) return preset;
+        }
+        return TIMES.get(delta > 0 ? 0 : TIMES.size() - 1);
+    }
+
     private static String activeRadius() {
         String r = Config.get().dockRadius;
         return (r == null || r.isBlank()) ? "100" : r;
@@ -390,10 +420,10 @@ public final class ChatDockOverlay extends AbstractWidget {
 
         this.pills.add(new Pill(
             "Time: " + activeTime(),
-            "Duration (t:" + activeTime() + ")\nLClick: Next (" + cycle(TIMES, activeTime(), 1) + ")\nRClick: Prev (" + cycle(TIMES, activeTime(), -1) + ")",
+            "Duration (t:" + activeTime() + ")\nLClick: Next (" + cycleTime(1) + ")\nRClick: Prev (" + cycleTime(-1) + ")",
             px, y, w1, ph, Tone.NORMAL,
-            () -> { cfg.dockTime = cycle(TIMES, activeTime(), 1); cfg.save(); },
-            () -> { cfg.dockTime = cycle(TIMES, activeTime(), -1); cfg.save(); }
+            () -> { cfg.dockTime = cycleTime(1); cfg.save(); },
+            () -> { cfg.dockTime = cycleTime(-1); cfg.save(); }
         ));
         px += w1 + gap;
 
@@ -617,10 +647,10 @@ public final class ChatDockOverlay extends AbstractWidget {
 
         this.pills.add(new Pill(
             "Time: " + activeTime(),
-            "Duration (t:" + activeTime() + ")\nLClick: Next (" + cycle(TIMES, activeTime(), 1) + ")\nRClick: Prev (" + cycle(TIMES, activeTime(), -1) + ")",
+            "Duration (t:" + activeTime() + ")\nLClick: Next (" + cycleTime(1) + ")\nRClick: Prev (" + cycleTime(-1) + ")",
             px, py, w1, ph, Tone.NORMAL,
-            () -> { cfg.dockTime = cycle(TIMES, activeTime(), 1); cfg.save(); },
-            () -> { cfg.dockTime = cycle(TIMES, activeTime(), -1); cfg.save(); }
+            () -> { cfg.dockTime = cycleTime(1); cfg.save(); },
+            () -> { cfg.dockTime = cycleTime(-1); cfg.save(); }
         ));
         px += w1 + gap;
 
@@ -1266,6 +1296,8 @@ public final class ChatDockOverlay extends AbstractWidget {
                 int idx = this.scrollOffset + rel;
                 if (rel >= 0 && rel < maxVisibleRows() && idx < lookup.rows().size()) {
                     this.selectedRowIdx = idx;
+                    Config.get().dockTime = timeReaching(lookup.rows().get(idx));
+                    Config.get().save();
                     String actor = lookup.rows().get(idx).entry().cleanActor();
                     if (actor != null && !actor.isBlank()) {
                         selectedPlayer = actor;
