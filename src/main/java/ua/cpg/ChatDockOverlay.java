@@ -275,31 +275,22 @@ public final class ChatDockOverlay extends AbstractWidget {
         return new java.util.ArrayList<>(distinct.values());
     }
 
-    /** True when the filter already lets this action through ("block" covers "+block" and "-block"). */
-    private static boolean filterCovers(String filter, String action) {
-        if (filter == null || filter.isEmpty() || action == null) return true;
-        if (filter.equals(action)) return true;
-        String base = action.startsWith("+") || action.startsWith("-") ? action.substring(1) : action;
-        return filter.equals(base);
-    }
-
-    /** Whether someone did both halves of a pair (placed and broke, added and removed ...) in the lookup. */
-    private static boolean didBothSides(Lookup lookup, String actor) {
-        java.util.Set<String> seen = new java.util.HashSet<>();
-        for (Row r : lookup.rows()) {
-            if (!actor.equalsIgnoreCase(r.entry().cleanActor())) continue;
-            String a = Rollback.action(r.entry());
-            if (a != null) seen.add(a);
+    /**
+     * The a: filter for the picked actions: the action itself, the shared base for both halves
+     * of a pair (+block and -block give "block"), or "" (all) when nothing narrower fits.
+     */
+    private static String actionFor(java.util.Set<String> picked) {
+        if (picked.size() == 1) return picked.iterator().next();
+        java.util.Set<String> bases = new java.util.HashSet<>();
+        for (String a : picked) {
+            bases.add(a.startsWith("+") || a.startsWith("-") ? a.substring(1) : a);
         }
-        return seen.contains("+block") && seen.contains("-block")
-            || seen.contains("+container") && seen.contains("-container")
-            || seen.contains("+inventory") && seen.contains("-inventory");
+        return bases.size() == 1 ? bases.iterator().next() : "";
     }
 
     /**
      * Applies the current row selection: the player list (u:a,b), a Time that reaches the oldest
-     * selected row (rounded up) and an Action that still fits, or none (all) when several players
-     * or both sides of an action are involved.
+     * selected row (rounded up) and the Action of the selected rows.
      */
     private static void applySelection(Lookup lookup, int fallbackIdx) {
         java.util.List<Integer> rows = effectiveRows(lookup, fallbackIdx);
@@ -322,52 +313,19 @@ public final class ChatDockOverlay extends AbstractWidget {
             String a = Rollback.action(lookup.rows().get(idx).entry());
             if (a != null) picked.add(a);
         }
-        boolean mixed = actors.size() > 1 || picked.size() > 1;
-        for (String actor : actors) {
-            if (didBothSides(lookup, actor)) mixed = true;
-        }
-        if (mixed) {
-            cfg.dockAction = "";
-        } else if (picked.size() == 1) {
-            String only = picked.iterator().next();
-            if (!filterCovers(cfg.dockAction, only)) {
-                cfg.dockAction = only;
-            }
+        if (!picked.isEmpty()) {
+            cfg.dockAction = actionFor(picked);
         }
         cfg.save();
     }
 
     // ---- mouse buttons: follow the player's own Attack / Use bindings ----
 
-    private static int mouseButtonOf(KeyMapping mapping, int fallback) {
-        String name = mapping == null ? null : mapping.saveString();
-        if (name != null && name.startsWith("key.mouse.")) {
-            String n = name.substring("key.mouse.".length());
-            switch (n) {
-                case "left": return 0;
-                case "right": return 1;
-                case "middle": return 2;
-                default:
-                    try {
-                        return Integer.parseInt(n) - 1;
-                    } catch (NumberFormatException ignored) {
-                        return fallback;
-                    }
-            }
-        }
-        return fallback;
-    }
-
-    private static int primaryButton() {
-        int p = mouseButtonOf(Minecraft.getInstance().options.keyAttack, 0);
-        int u = mouseButtonOf(Minecraft.getInstance().options.keyUse, 1);
-        return p == u ? 0 : p;
-    }
-
-    private static int secondaryButton() {
-        int p = mouseButtonOf(Minecraft.getInstance().options.keyAttack, 0);
-        int u = mouseButtonOf(Minecraft.getInstance().options.keyUse, 1);
-        return p == u ? 1 : u;
+    /** True for a click on the player's Use binding (or plain right click) that is not also Attack. */
+    private static boolean isSecondaryClick(MouseButtonEvent event) {
+        var options = Minecraft.getInstance().options;
+        if (options.keyAttack.matchesMouse(event)) return false;
+        return options.keyUse.matchesMouse(event) || event.button() == InputConstants.MOUSE_BUTTON_RIGHT;
     }
 
     private static String buttonLabel(KeyMapping mapping, String fallback) {
@@ -1417,7 +1375,7 @@ public final class ChatDockOverlay extends AbstractWidget {
             restoreChatFocus();
             return true;
         }
-        boolean right = event.button() == secondaryButton() && event.button() != primaryButton();
+        boolean right = isSecondaryClick(event);
         this.rebuildPills();
 
         // Click inside editable Player input box
@@ -1468,7 +1426,7 @@ public final class ChatDockOverlay extends AbstractWidget {
                 int idx = this.scrollOffset + rel;
                 if (rel >= 0 && rel < maxVisibleRows() && idx < lookup.rows().size()) {
                     // Ctrl (Cmd on macOS) adds or removes a row; a plain click selects just that one.
-                    boolean additive = (event.modifiers() & 10) != 0;
+                    boolean additive = event.hasControlDown();
                     syncSelectionLookup(lookup);
                     if (additive) {
                         if (selectedRows.isEmpty()) {
