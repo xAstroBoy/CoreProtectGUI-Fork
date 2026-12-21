@@ -1,0 +1,21 @@
+# Changelog
+
+## v2.1.0-fork
+
+### Chat Dock: selection
+- **Ctrl+Click multi-select.** Hold Ctrl (Cmd on macOS) and click rows in the Rows tab to add or remove them. A normal click selects just that row.
+- **Multiple players in one command.** Selecting rows from different players builds a single command such as `/co rb u:player1,player2 ...`. Lookup, Rollback and Restore all use it.
+- **Always `u:player` format.** Even a single player is written as `u:player`, so you can append more names. Names you type in the Player box are cleaned up too (`a b`, `u:a,b` or `a,,b` all become `u:a,b`).
+- **Time rounds up to the biggest selected row.** The Time field reaches back to the oldest selected row, using the existing rounding table (5, 10, 15, 20, 30, 40 min, then hours, then days).
+- **Action follows the selection.** If the current Action filter would hide the row you picked, it switches to that row's action. With several players selected, or a player who both broke and placed (or added and removed), the Action filter is cleared so everything is included.
+
+### Chat Dock: Rollback / Restore buttons
+- **Left click runs, right click fills chat** for both Rollback and Restore, with or without `#preview`, in the Rows tab and the RB / RS tab. Before, with `#preview` off the buttons could only fill chat or copy.
+- **Tooltips show your real mouse buttons.** If you remap Attack/Destroy or Use/Place in Controls, the dock reads those bindings and the tooltips name the right buttons, and clicks follow them as well.
+
+### Misc
+- Row tooltip now mentions Ctrl+Click.
+- Version bumped to 2.1.0-fork.
+
+## v2.0.0-fork
+- First fork release for Minecraft 26.3 (Fabric, NeoForge, Forge).

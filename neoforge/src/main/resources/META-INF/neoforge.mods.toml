@@ -5,7 +5,7 @@ issueTrackerURL="https://github.com/xAstroBoy/CoreProtectGUI-Fork/issues"
 
 [[mods]]
 modId="coreprotectgui"
-version="2.0.0-fork+26.3"
+version="2.1.0-fork+26.3"
 displayName="CoreProtectGUI Fork"
 displayURL="https://github.com/xAstroBoy/CoreProtectGUI-Fork"
 logoFile="assets/coreprotectgui/icon.png"

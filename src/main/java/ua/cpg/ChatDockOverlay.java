@@ -6,6 +6,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -80,6 +81,9 @@ public final class ChatDockOverlay extends AbstractWidget {
     private static int activeTab = 0;
     private static boolean restoreMode = false;
     private static String selectedPlayer = "";
+    /** Rows picked with Ctrl+Click in the Rows tab (indices into the last lookup). */
+    private static final java.util.TreeSet<Integer> selectedRows = new java.util.TreeSet<>();
+    private static Lookup selectionLookup;
     private int selectedRowIdx = 0;
     private int scrollOffset = 0;
     private boolean playerBoxFocused = false;
@@ -166,10 +170,9 @@ public final class ChatDockOverlay extends AbstractWidget {
     private void syncDefaultSelectedPlayer() {
         Lookup lookup = CoreProtectGui.lastLookup();
         if (lookup != null && !lookup.rows().isEmpty()) {
-            int idx = Math.clamp(this.selectedRowIdx, 0, lookup.rows().size() - 1);
-            String actor = lookup.rows().get(idx).entry().cleanActor();
-            if (actor != null && !actor.isBlank()) {
-                selectedPlayer = actor;
+            java.util.List<String> actors = actorsOf(lookup, effectiveRows(lookup, this.selectedRowIdx));
+            if (!actors.isEmpty()) {
+                selectedPlayer = String.join(",", actors);
             }
         }
     }
@@ -208,15 +211,15 @@ public final class ChatDockOverlay extends AbstractWidget {
         return (t == null || t.isBlank()) ? "1h" : t;
     }
 
-    /**
-     * The shortest window that still reaches back to this row, rounded up: 5, 10, 15, 20, 30 or
-     * 40 minutes, then whole hours under a day, then whole days. Always a little past the action itself.
-     */
-    private static String timeReaching(Row row) {
+    private static long ageSeconds(Row row) {
         long age = row.hasExactTime()
             ? java.time.Duration.between(row.timestamp(), java.time.LocalDateTime.now()).toSeconds()
             : row.ageInstant() > 0L ? System.currentTimeMillis() / 1000L - row.ageInstant() : row.entry().secondsAgo();
-        age = Math.max(0L, age);
+        return Math.max(0L, age);
+    }
+
+    /** Rounds an age up to 5, 10, 15, 20, 30 or 40 minutes, then whole hours under a day, then whole days. */
+    private static String roundUpTime(long age) {
         long minutes = age / 60L + 1L;
         // Keep 2 spare minutes: an action close to a step moves on to the next one.
         for (long step : new long[] {5L, 10L, 15L, 20L, 30L, 40L}) {
@@ -225,6 +228,164 @@ public final class ChatDockOverlay extends AbstractWidget {
         long hours = age / 3600L + 1L;
         if (hours < 24L) return hours + "h";
         return (age / 86400L + 1L) + "d";
+    }
+
+    /** The shortest window that still reaches back to this row, rounded up. */
+    private static String timeReaching(Row row) {
+        return roundUpTime(ageSeconds(row));
+    }
+
+    // ---- row selection (single click, Ctrl+Click to add or remove) ----
+
+    private static void syncSelectionLookup(Lookup lookup) {
+        if (selectionLookup != lookup) {
+            selectedRows.clear();
+            selectionLookup = lookup;
+        }
+    }
+
+    private static java.util.List<Integer> effectiveRows(Lookup lookup, int fallbackIdx) {
+        java.util.List<Integer> out = new java.util.ArrayList<>();
+        if (lookup == null || lookup.rows().isEmpty()) {
+            return out;
+        }
+        syncSelectionLookup(lookup);
+        int size = lookup.rows().size();
+        for (int idx : selectedRows) {
+            if (idx >= 0 && idx < size) out.add(idx);
+        }
+        if (out.isEmpty()) {
+            out.add(Math.clamp(fallbackIdx, 0, size - 1));
+        }
+        return out;
+    }
+
+    private static boolean isRowSelected(Lookup lookup, int idx, int fallbackIdx) {
+        return effectiveRows(lookup, fallbackIdx).contains(idx);
+    }
+
+    private static java.util.List<String> actorsOf(Lookup lookup, java.util.List<Integer> rows) {
+        java.util.LinkedHashMap<String, String> distinct = new java.util.LinkedHashMap<>();
+        for (int idx : rows) {
+            String actor = lookup.rows().get(idx).entry().cleanActor();
+            if (actor != null && !actor.isBlank()) {
+                distinct.putIfAbsent(actor.toLowerCase(Locale.ROOT), actor);
+            }
+        }
+        return new java.util.ArrayList<>(distinct.values());
+    }
+
+    /** True when the filter already lets this action through ("block" covers "+block" and "-block"). */
+    private static boolean filterCovers(String filter, String action) {
+        if (filter == null || filter.isEmpty() || action == null) return true;
+        if (filter.equals(action)) return true;
+        String base = action.startsWith("+") || action.startsWith("-") ? action.substring(1) : action;
+        return filter.equals(base);
+    }
+
+    /** Whether someone did both halves of a pair (placed and broke, added and removed ...) in the lookup. */
+    private static boolean didBothSides(Lookup lookup, String actor) {
+        java.util.Set<String> seen = new java.util.HashSet<>();
+        for (Row r : lookup.rows()) {
+            if (!actor.equalsIgnoreCase(r.entry().cleanActor())) continue;
+            String a = Rollback.action(r.entry());
+            if (a != null) seen.add(a);
+        }
+        return seen.contains("+block") && seen.contains("-block")
+            || seen.contains("+container") && seen.contains("-container")
+            || seen.contains("+inventory") && seen.contains("-inventory");
+    }
+
+    /**
+     * Applies the current row selection: the player list (u:a,b), a Time that reaches the oldest
+     * selected row (rounded up) and an Action that still fits, or none (all) when several players
+     * or both sides of an action are involved.
+     */
+    private static void applySelection(Lookup lookup, int fallbackIdx) {
+        java.util.List<Integer> rows = effectiveRows(lookup, fallbackIdx);
+        if (rows.isEmpty()) return;
+        Config cfg = Config.get();
+
+        java.util.List<String> actors = actorsOf(lookup, rows);
+        if (!actors.isEmpty()) {
+            selectedPlayer = String.join(",", actors);
+        }
+
+        long oldest = 0L;
+        for (int idx : rows) {
+            oldest = Math.max(oldest, ageSeconds(lookup.rows().get(idx)));
+        }
+        cfg.dockTime = roundUpTime(oldest);
+
+        java.util.Set<String> picked = new java.util.LinkedHashSet<>();
+        for (int idx : rows) {
+            String a = Rollback.action(lookup.rows().get(idx).entry());
+            if (a != null) picked.add(a);
+        }
+        boolean mixed = actors.size() > 1 || picked.size() > 1;
+        for (String actor : actors) {
+            if (didBothSides(lookup, actor)) mixed = true;
+        }
+        if (mixed) {
+            cfg.dockAction = "";
+        } else if (picked.size() == 1) {
+            String only = picked.iterator().next();
+            if (!filterCovers(cfg.dockAction, only)) {
+                cfg.dockAction = only;
+            }
+        }
+        cfg.save();
+    }
+
+    // ---- mouse buttons: follow the player's own Attack / Use bindings ----
+
+    private static int mouseButtonOf(KeyMapping mapping, int fallback) {
+        String name = mapping == null ? null : mapping.saveString();
+        if (name != null && name.startsWith("key.mouse.")) {
+            String n = name.substring("key.mouse.".length());
+            switch (n) {
+                case "left": return 0;
+                case "right": return 1;
+                case "middle": return 2;
+                default:
+                    try {
+                        return Integer.parseInt(n) - 1;
+                    } catch (NumberFormatException ignored) {
+                        return fallback;
+                    }
+            }
+        }
+        return fallback;
+    }
+
+    private static int primaryButton() {
+        int p = mouseButtonOf(Minecraft.getInstance().options.keyAttack, 0);
+        int u = mouseButtonOf(Minecraft.getInstance().options.keyUse, 1);
+        return p == u ? 0 : p;
+    }
+
+    private static int secondaryButton() {
+        int p = mouseButtonOf(Minecraft.getInstance().options.keyAttack, 0);
+        int u = mouseButtonOf(Minecraft.getInstance().options.keyUse, 1);
+        return p == u ? 1 : u;
+    }
+
+    private static String buttonLabel(KeyMapping mapping, String fallback) {
+        String name = mapping.saveString();
+        if (name != null && name.startsWith("key.mouse.")) {
+            return mapping.getTranslatedKeyMessage().getString();
+        }
+        return fallback;
+    }
+
+    /** Swaps the LClick / RClick placeholders in a tooltip for the keys this player actually uses. */
+    private static String keyTip(String tip) {
+        if (tip == null || (!tip.contains("LClick") && !tip.contains("RClick"))) {
+            return tip;
+        }
+        var options = Minecraft.getInstance().options;
+        return tip.replace("LClick", buttonLabel(options.keyAttack, "LClick"))
+            .replace("RClick", buttonLabel(options.keyUse, "RClick"));
     }
 
     /** The next preset above (delta 1) or below (-1) the current time, which may sit between two. */
@@ -258,10 +419,22 @@ public final class ChatDockOverlay extends AbstractWidget {
         return list.get(Math.floorMod(idx + delta, list.size()));
     }
 
+    /** "a b", "u:a,b" or "a,,b" all become "a,b": the form CoreProtect wants for u:. */
+    private static String normalizeUsers(String raw) {
+        if (raw == null || raw.isBlank()) return "";
+        java.util.LinkedHashMap<String, String> distinct = new java.util.LinkedHashMap<>();
+        for (String token : raw.split("[,\\s]+")) {
+            String name = token.startsWith("u:") ? token.substring(2) : token;
+            if (!name.isBlank()) distinct.putIfAbsent(name.toLowerCase(Locale.ROOT), name);
+        }
+        return String.join(",", distinct.values());
+    }
+
     private static String buildCmd(String verb, String actor, boolean preview) {
         StringBuilder sb = new StringBuilder("co ").append(verb);
-        if (actor != null && !actor.isBlank()) {
-            sb.append(" u:").append(actor);
+        String users = normalizeUsers(actor);
+        if (!users.isEmpty()) {
+            sb.append(" u:").append(users);
         }
         sb.append(" t:").append(activeTime());
         sb.append(" r:").append(activeRadius());
@@ -474,7 +647,7 @@ public final class ChatDockOverlay extends AbstractWidget {
         int bx = x + 4;
         boolean prev = activePreview();
 
-        String copyLbl = target.isEmpty() ? "Copy User" : ("Copy: " + trim(target, 11));
+        String copyLbl = target.isEmpty() ? "Copy User" : target.contains(",") ? ("Copy: " + target.split(",").length + " users") : ("Copy: " + trim(target, 11));
         String lookupCmd = buildCmd("l", target, false);
         String rbCmd = buildCmd("rb", target, prev);
         String rsCmd = buildCmd("rs", target, prev);
@@ -492,8 +665,8 @@ public final class ChatDockOverlay extends AbstractWidget {
         String[] tips = {
             target.isEmpty() ? "Select a row first" : ("Copy username: " + target),
             "LClick: Run /" + lookupCmd + "\nRClick: Fill in chat",
-            (prev ? "Preview Rollback\nLClick: Run /" + rbCmd + "\nRClick: Fill in chat" : "Rollback\nLClick: Fill /" + rbCmd + "\nRClick: Copy command"),
-            (prev ? "Preview Restore\nLClick: Run /" + rsCmd + "\nRClick: Fill in chat" : "Restore\nLClick: Fill /" + rsCmd + "\nRClick: Copy command"),
+            (prev ? "Preview Rollback" : "Rollback") + "\nLClick: Run /" + rbCmd + "\nRClick: Fill in chat",
+            (prev ? "Preview Restore" : "Restore") + "\nLClick: Run /" + rsCmd + "\nRClick: Fill in chat",
             "LClick: Copy /" + rbCmd + "\nRClick: Copy /" + rsCmd,
             "Open full CoreProtect table window"
         };
@@ -501,16 +674,16 @@ public final class ChatDockOverlay extends AbstractWidget {
         Runnable[] lefts = {
             () -> { if (!target.isEmpty()) copyText(target); },
             () -> sendCommand(lookupCmd),
-            () -> { if (prev) sendCommand(rbCmd); else Mc.setScreen(new ChatScreen("/" + rbCmd, false)); },
-            () -> { if (prev) sendCommand(rsCmd); else Mc.setScreen(new ChatScreen("/" + rsCmd, false)); },
+            () -> sendCommand(rbCmd),
+            () -> sendCommand(rsCmd),
             () -> copyText("/" + rbCmd),
             CoreProtectGui::openLastOrHistory
         };
         Runnable[] rights = {
             () -> { if (!target.isEmpty()) copyText(target); },
             () -> Mc.setScreen(new ChatScreen("/" + lookupCmd, false)),
-            () -> { if (prev) Mc.setScreen(new ChatScreen("/" + rbCmd, false)); else copyText("/" + rbCmd); },
-            () -> { if (prev) Mc.setScreen(new ChatScreen("/" + rsCmd, false)); else copyText("/" + rsCmd); },
+            () -> Mc.setScreen(new ChatScreen("/" + rbCmd, false)),
+            () -> Mc.setScreen(new ChatScreen("/" + rsCmd, false)),
             () -> copyText("/" + rsCmd),
             CoreProtectGui::openLastOrHistory
         };
@@ -727,10 +900,10 @@ public final class ChatDockOverlay extends AbstractWidget {
 
         this.pills.add(new Pill(
             prev ? ("Preview " + (restoreMode ? "RS" : "RB")) : modeName,
-            prev ? ("LClick: Run /" + cmd + "\nRClick: Fill in chat") : ("LClick: Fill /" + cmd + "\nRClick: Copy command"),
+            "LClick: Run /" + cmd + "\nRClick: Fill in chat",
             bx, r1, w, ah, prev ? Tone.ACCENT : (restoreMode ? Tone.SUCCESS : Tone.DANGER),
-            () -> { if (prev) sendCommand(cmd); else Mc.setScreen(new ChatScreen("/" + cmd, false)); },
-            () -> { if (prev) Mc.setScreen(new ChatScreen("/" + cmd, false)); else copyText("/" + cmd); }
+            () -> sendCommand(cmd),
+            () -> Mc.setScreen(new ChatScreen("/" + cmd, false))
         ));
         bx += w + gap;
 
@@ -794,10 +967,9 @@ public final class ChatDockOverlay extends AbstractWidget {
 
     private String currentSelectedActor(Lookup lookup) {
         if (lookup != null && !lookup.rows().isEmpty()) {
-            int idx = Math.clamp(this.selectedRowIdx, 0, lookup.rows().size() - 1);
-            String actor = lookup.rows().get(idx).entry().cleanActor();
-            if (actor != null && !actor.isBlank()) {
-                return actor;
+            java.util.List<String> actors = actorsOf(lookup, effectiveRows(lookup, this.selectedRowIdx));
+            if (!actors.isEmpty()) {
+                return String.join(",", actors);
             }
         }
         return selectedPlayer == null ? "" : selectedPlayer;
@@ -943,7 +1115,7 @@ public final class ChatDockOverlay extends AbstractWidget {
             int sh = Math.round(h * s);
             int sw = Math.round(w * s);
             int tipY = (y + sh + 46 < this.screenH) ? (y + sh + 14) : Math.max(14, y - 14);
-            Draw.tooltipNow(graphics, font, Component.literal(hoveredTip), Math.min(mouseX, x + sw - 120), tipY);
+            Draw.tooltipNow(graphics, font, Component.literal(keyTip(hoveredTip)), Math.min(mouseX, x + sw - 120), tipY);
         }
     }
 
@@ -986,7 +1158,7 @@ public final class ChatDockOverlay extends AbstractWidget {
             LogEntry e = row.entry();
             int ry = rowsTop + i * ROW_H;
             int textY = ry + 6;
-            boolean selected = (idx == this.selectedRowIdx);
+            boolean selected = isRowSelected(lookup, idx, this.selectedRowIdx);
             boolean hovered = mouseX >= x + 3 && mouseX < x + w - 3 && mouseY >= ry && mouseY < ry + ROW_H;
 
             int actCol = ActionColours.of(e);
@@ -1043,7 +1215,7 @@ public final class ChatDockOverlay extends AbstractWidget {
                 if (!target.isBlank()) tip.append(' ').append(target);
                 if (row.hasExactTime()) tip.append('\n').append(row.exactTimeLocal());
                 if (row.hasLocation()) tip.append('\n').append(row.location());
-                tip.append("\nClick to select · Double-click to copy username");
+                tip.append("\nClick to select · Ctrl+Click to add more · Double-click to copy username");
                 hoveredTip = tip.toString();
             }
         }
@@ -1245,7 +1417,7 @@ public final class ChatDockOverlay extends AbstractWidget {
             restoreChatFocus();
             return true;
         }
-        boolean right = event.button() == 1;
+        boolean right = event.button() == secondaryButton() && event.button() != primaryButton();
         this.rebuildPills();
 
         // Click inside editable Player input box
@@ -1295,15 +1467,27 @@ public final class ChatDockOverlay extends AbstractWidget {
                 int rel = (int)((my - listTop) / ROW_H);
                 int idx = this.scrollOffset + rel;
                 if (rel >= 0 && rel < maxVisibleRows() && idx < lookup.rows().size()) {
-                    this.selectedRowIdx = idx;
-                    Config.get().dockTime = timeReaching(lookup.rows().get(idx));
-                    Config.get().save();
-                    String actor = lookup.rows().get(idx).entry().cleanActor();
-                    if (actor != null && !actor.isBlank()) {
-                        selectedPlayer = actor;
-                        if (doubled) {
-                            copyText(actor);
+                    // Ctrl (Cmd on macOS) adds or removes a row; a plain click selects just that one.
+                    boolean additive = (event.modifiers() & 10) != 0;
+                    syncSelectionLookup(lookup);
+                    if (additive) {
+                        if (selectedRows.isEmpty()) {
+                            selectedRows.add(Math.clamp(this.selectedRowIdx, 0, lookup.rows().size() - 1));
                         }
+                        if (!selectedRows.remove(idx)) {
+                            selectedRows.add(idx);
+                        } else if (selectedRows.isEmpty()) {
+                            selectedRows.add(idx);
+                        }
+                    } else {
+                        selectedRows.clear();
+                        selectedRows.add(idx);
+                    }
+                    this.selectedRowIdx = idx;
+                    applySelection(lookup, idx);
+                    String actor = lookup.rows().get(idx).entry().cleanActor();
+                    if (doubled && !additive && actor != null && !actor.isBlank()) {
+                        copyText(actor);
                     }
                     return true;
                 }
