@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Chat Dock command buttons now match Rollback / Restore: left click runs, right click fills chat. Apply and Undo were reversed; Cancel, Run Lookup, Inspect, Near and Status ran on both clicks.
 - Fixed Ctrl+Click multi-select in the Chat Dock.
 - Fixed left and right clicks on dock buttons being swapped.
 - The Action filter now matches the selected rows only: one action gives that action, both halves of a pair give `block` / `container` / `inventory`, and unrelated actions give all. Other rows in the lookup and the number of players no longer matter.
