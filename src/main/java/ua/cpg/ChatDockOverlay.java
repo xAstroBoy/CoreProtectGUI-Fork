@@ -657,17 +657,17 @@ public final class ChatDockOverlay extends AbstractWidget {
             int pw = (avail - gap * 2) / 3;
             int pw3 = avail - (pw * 2 + gap * 2);
             int px = x + 4;
-            this.pills.add(new Pill("Apply (/co apply)", "Apply active #preview rollback/restore\nLClick: Fill /co apply (no autosend)\nRClick: Run /co apply", px, nextY, pw, 15, Tone.SUCCESS,
-                () -> Mc.setScreen(new ChatScreen("/co apply", false)),
-                () -> sendCommand("co apply")));
+            this.pills.add(new Pill("Apply (/co apply)", "Apply active #preview rollback/restore\nLClick: Run /co apply\nRClick: Fill in chat", px, nextY, pw, 15, Tone.SUCCESS,
+                () -> sendCommand("co apply"),
+                () -> Mc.setScreen(new ChatScreen("/co apply", false))));
             px += pw + gap;
             this.pills.add(new Pill("Cancel (/co cancel)", "Cancel active #preview\nLClick: Run /co cancel\nRClick: Fill in chat", px, nextY, pw, 15, Tone.DANGER,
                 () -> sendCommand("co cancel"),
                 () -> Mc.setScreen(new ChatScreen("/co cancel", false))));
             px += pw + gap;
-            this.pills.add(new Pill("Undo (/co undo)", "Undo last rollback/restore\nLClick: Fill /co undo (no autosend)\nRClick: Run /co undo", px, nextY, pw3, 15, Tone.NORMAL,
-                () -> Mc.setScreen(new ChatScreen("/co undo", false)),
-                () -> sendCommand("co undo")));
+            this.pills.add(new Pill("Undo (/co undo)", "Undo last rollback/restore\nLClick: Run /co undo\nRClick: Fill in chat", px, nextY, pw3, 15, Tone.NORMAL,
+                () -> sendCommand("co undo"),
+                () -> Mc.setScreen(new ChatScreen("/co undo", false))));
             nextY += 20;
         }
 
@@ -815,7 +815,8 @@ public final class ChatDockOverlay extends AbstractWidget {
         int w4 = avail - (w * 3 + gap * 3);
         int bx = x + 4;
 
-        this.pills.add(new Pill("Run Lookup", "Run /" + cmd, bx, ay, w, ah, Tone.ACCENT, () -> sendCommand(cmd)));
+        this.pills.add(new Pill("Run Lookup", "LClick: Run /" + cmd + "\nRClick: Fill in chat", bx, ay, w, ah, Tone.ACCENT, () -> sendCommand(cmd),
+            () -> Mc.setScreen(new ChatScreen("/" + cmd, false))));
         bx += w + gap;
         this.pills.add(new Pill("Fill Chat", "Open chat with /" + cmd, bx, ay, w, ah, Tone.NORMAL, () -> Mc.setScreen(new ChatScreen("/" + cmd, false))));
         bx += w + gap;
@@ -869,13 +870,13 @@ public final class ChatDockOverlay extends AbstractWidget {
 
         int r2 = r1 + 22;
         bx = x + 4;
-        this.pills.add(new Pill("Apply", "LClick: Fill /co apply (no autosend)\nRClick: Run /co apply", bx, r2, w, ah, Tone.SUCCESS,
-            () -> Mc.setScreen(new ChatScreen("/co apply", false)), () -> sendCommand("co apply")));
+        this.pills.add(new Pill("Apply", "LClick: Run /co apply\nRClick: Fill in chat", bx, r2, w, ah, Tone.SUCCESS,
+            () -> sendCommand("co apply"), () -> Mc.setScreen(new ChatScreen("/co apply", false))));
         bx += w + gap;
-        this.pills.add(new Pill("Cancel", "Run /co cancel", bx, r2, w, ah, Tone.DANGER, () -> sendCommand("co cancel")));
+        this.pills.add(new Pill("Cancel", "LClick: Run /co cancel\nRClick: Fill in chat", bx, r2, w, ah, Tone.DANGER, () -> sendCommand("co cancel"), () -> Mc.setScreen(new ChatScreen("/co cancel", false))));
         bx += w + gap;
-        this.pills.add(new Pill("Undo", "LClick: Fill /co undo (no autosend)\nRClick: Run /co undo", bx, r2, w, ah, Tone.NORMAL,
-            () -> Mc.setScreen(new ChatScreen("/co undo", false)), () -> sendCommand("co undo")));
+        this.pills.add(new Pill("Undo", "LClick: Run /co undo\nRClick: Fill in chat", bx, r2, w, ah, Tone.NORMAL,
+            () -> sendCommand("co undo"), () -> Mc.setScreen(new ChatScreen("/co undo", false))));
         bx += w + gap;
         this.pills.add(new Pill("Full Form", "Open full " + modeName + " GUI prefilled", bx, r2, w4, ah, Tone.NORMAL,
             () -> Mc.setScreen((restoreMode ? new RestoreScreen(this.parent) : new RollbackScreen(this.parent))
@@ -893,8 +894,9 @@ public final class ChatDockOverlay extends AbstractWidget {
         boolean inspOn = CoreProtectGui.isInspectorEnabled();
         this.pills.add(new Pill(
             inspOn ? "Inspect: ON" : "Inspect (/co i)",
-            "Toggle CoreProtect Inspector (/co i)",
-            bx, r1, w, ah, inspOn ? Tone.SUCCESS : Tone.NORMAL, () -> sendCommand("co i")
+            "LClick: Toggle /co i\nRClick: Fill in chat",
+            bx, r1, w, ah, inspOn ? Tone.SUCCESS : Tone.NORMAL, () -> sendCommand("co i"),
+            () -> Mc.setScreen(new ChatScreen("/co i", false))
         ));
         bx += w + gap;
         this.pills.add(new Pill(
@@ -912,7 +914,7 @@ public final class ChatDockOverlay extends AbstractWidget {
             }
         ));
         bx += w + gap;
-        this.pills.add(new Pill("Near (/co near)", "Lookup nearby block changes", bx, r1, w3, ah, Tone.NORMAL, () -> sendCommand("co near")));
+        this.pills.add(new Pill("Near (/co near)", "Lookup nearby block changes\nLClick: Run /co near\nRClick: Fill in chat", bx, r1, w3, ah, Tone.NORMAL, () -> sendCommand("co near"), () -> Mc.setScreen(new ChatScreen("/co near", false))));
 
         int r2 = r1 + 22;
         bx = x + 4;
@@ -920,7 +922,7 @@ public final class ChatDockOverlay extends AbstractWidget {
         bx += w + gap;
         this.pills.add(new Pill("Commands", "Open all CoreProtect commands", bx, r2, w, ah, Tone.NORMAL, () -> Mc.setScreen(new CommandsScreen(this.parent))));
         bx += w + gap;
-        this.pills.add(new Pill("Status", "Run /co status in chat", bx, r2, w3, ah, Tone.NORMAL, () -> sendCommand("co status")));
+        this.pills.add(new Pill("Status", "LClick: Run /co status\nRClick: Fill in chat", bx, r2, w3, ah, Tone.NORMAL, () -> sendCommand("co status"), () -> Mc.setScreen(new ChatScreen("/co status", false))));
     }
 
     private String currentSelectedActor(Lookup lookup) {
