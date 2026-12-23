@@ -267,7 +267,7 @@ public final class ChatDockOverlay extends AbstractWidget {
     private static java.util.List<String> actorsOf(Lookup lookup, java.util.List<Integer> rows) {
         java.util.LinkedHashMap<String, String> distinct = new java.util.LinkedHashMap<>();
         for (int idx : rows) {
-            String actor = lookup.rows().get(idx).entry().cleanActor();
+            String actor = lookup.rows().get(idx).entry().actor();
             if (actor != null && !actor.isBlank()) {
                 distinct.putIfAbsent(actor.toLowerCase(Locale.ROOT), actor);
             }
@@ -1445,7 +1445,7 @@ public final class ChatDockOverlay extends AbstractWidget {
                     }
                     this.selectedRowIdx = idx;
                     applySelection(lookup, idx);
-                    String actor = lookup.rows().get(idx).entry().cleanActor();
+                    String actor = lookup.rows().get(idx).entry().actor();
                     if (doubled && !additive && actor != null && !actor.isBlank()) {
                         copyText(actor);
                     }

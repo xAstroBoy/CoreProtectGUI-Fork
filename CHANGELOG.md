@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Non-player causes keep their # in commands (u:#piston, u:#tnt) in row menus, Chat Dock selections and the Rollback / Restore forms.
 - Chat Dock command buttons now match Rollback / Restore: left click runs, right click fills chat. Apply and Undo were reversed; Cancel, Run Lookup, Inspect, Near and Status ran on both clicks.
 - Fixed Ctrl+Click multi-select in the Chat Dock.
 - Fixed left and right clicks on dock buttons being swapped.

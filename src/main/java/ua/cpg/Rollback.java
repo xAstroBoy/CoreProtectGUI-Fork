@@ -66,7 +66,7 @@ public final class Rollback {
     }
 
     public static String broadCommand(Row row, String verb, String time, String radius, boolean preview) {
-        String actor = row.entry().cleanActor();
+        String actor = row.entry().actor();
         if (actor == null || actor.isBlank()) {
             return null;
         }

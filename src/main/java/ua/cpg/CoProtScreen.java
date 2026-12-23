@@ -3757,7 +3757,7 @@ public final class CoProtScreen extends Screen implements PageLoader.Host, LiveT
                     Component.literal("Open in Rollback GUI (r:100)"),
                     Component.literal("Prefill Rollback form for " + entry.cleanActor()),
                     true,
-                    () -> Mc.setScreen(new RollbackScreen(this).prefill(entry.cleanActor(), Rollback.cleanAgeDuration(row), "100"))
+                    () -> Mc.setScreen(new RollbackScreen(this).prefill(entry.actor(), Rollback.cleanAgeDuration(row), "100"))
                 )
             );
             choices.add(
@@ -3765,7 +3765,7 @@ public final class CoProtScreen extends Screen implements PageLoader.Host, LiveT
                     Component.literal("Open in Restore GUI (r:100)"),
                     Component.literal("Prefill Restore form for " + entry.cleanActor()),
                     true,
-                    () -> Mc.setScreen(new RestoreScreen(this).prefill(entry.cleanActor(), Rollback.cleanAgeDuration(row), "100"))
+                    () -> Mc.setScreen(new RestoreScreen(this).prefill(entry.actor(), Rollback.cleanAgeDuration(row), "100"))
                 )
             );
         }
