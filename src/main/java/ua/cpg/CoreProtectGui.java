@@ -351,10 +351,10 @@ public final class CoreProtectGui {
 
                 if (CoProtParser.isStatusLine(cleaned)) {
                     String statusBody = CoProtParser.statusBody(cleaned);
-                    if ("Inspector now enabled.".equals(statusBody)) {
+                    if ("Inspector now enabled.".equals(statusBody) || "Inspector already enabled.".equals(statusBody)) {
                         inspectorEnabled = true;
                         dockRevealed = false;
-                    } else if ("Inspector now disabled.".equals(statusBody)) {
+                    } else if ("Inspector now disabled.".equals(statusBody) || "Inspector already disabled.".equals(statusBody)) {
                         inspectorEnabled = false;
                         dockRevealed = false;
                     }
@@ -658,7 +658,8 @@ public final class CoreProtectGui {
                     autoInspectServer = srv;
                     autoInspectDelay = 0;
                     if (!inspectorEnabled) {
-                        mc.getConnection().sendCommand("co i");
+                        // The server can keep the inspector on across a reconnect, where a plain "co i" would turn it off.
+                        mc.getConnection().sendCommand("co i on");
                     }
                 }
             }

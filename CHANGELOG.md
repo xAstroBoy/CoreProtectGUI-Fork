@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- "Auto /co i on join" no longer turns the inspector off when the server had kept it on: it now sends `/co i on`.
+- Right click on the dock's small `/co i` button fills chat, like the other buttons. It used to switch "Auto /co i on join", which was easy to do by accident; that option stays in the Tools tab and in the settings.
 - Non-player causes keep their # in commands (u:#piston, u:#tnt) in row menus, Chat Dock selections and the Rollback / Restore forms.
 - Chat Dock command buttons now match Rollback / Restore: left click runs, right click fills chat. Apply and Undo were reversed; Cancel, Run Lookup, Inspect, Near and Status ran on both clicks.
 - Fixed Ctrl+Click multi-select in the Chat Dock.

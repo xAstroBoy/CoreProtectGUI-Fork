@@ -495,17 +495,10 @@ public final class ChatDockOverlay extends AbstractWidget {
         this.pills.add(new Pill(
             inspOn ? "i:ON" : "/co i",
             (inspOn ? "Inspector: ON\n" : "Inspector: OFF\n")
-                + "LClick: Toggle /co i\nRClick: Auto /co i on join (" + (cfg.autoInspect ? "ON" : "OFF") + ")",
-            coIX, y + 3, coIW, 13, inspOn ? Tone.SUCCESS : (cfg.autoInspect ? Tone.ACCENT : Tone.NORMAL),
+                + "LClick: Toggle /co i\nRClick: Fill in chat",
+            coIX, y + 3, coIW, 13, inspOn ? Tone.SUCCESS : Tone.NORMAL,
             () -> sendCommand("co i"),
-            () -> {
-                cfg.autoInspect = !cfg.autoInspect;
-                cfg.save();
-                CoreProtectGui.notice("Auto /co i on join: " + (cfg.autoInspect ? "ON" : "OFF"));
-                if (cfg.autoInspect && !CoreProtectGui.isInspectorEnabled()) {
-                    sendCommand("co i");
-                }
-            }
+            () -> Mc.setScreen(new ChatScreen("/co i", false))
         ));
 
         if (cfg.chatDockCollapsed) {
@@ -909,7 +902,7 @@ public final class ChatDockOverlay extends AbstractWidget {
                 cfg.autoInspect = !cfg.autoInspect;
                 cfg.save();
                 if (cfg.autoInspect && !CoreProtectGui.isInspectorEnabled()) {
-                    sendCommand("co i");
+                    sendCommand("co i on");
                 }
             }
         ));
