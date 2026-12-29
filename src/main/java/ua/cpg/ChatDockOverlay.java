@@ -271,21 +271,8 @@ public final class ChatDockOverlay extends AbstractWidget {
     }
 
     /**
-     * The a: filter for the picked actions: the action itself, the shared base for both halves
-     * of a pair (+block and -block give "block"), or "" (all) when nothing narrower fits.
-     */
-    private static String actionFor(java.util.Set<String> picked) {
-        if (picked.size() == 1) return picked.iterator().next();
-        java.util.Set<String> bases = new java.util.HashSet<>();
-        for (String a : picked) {
-            bases.add(a.startsWith("+") || a.startsWith("-") ? a.substring(1) : a);
-        }
-        return bases.size() == 1 ? bases.iterator().next() : "";
-    }
-
-    /**
-     * Applies the current row selection: the player list (u:a,b), a Time that reaches the oldest
-     * selected row (rounded up) and the Action of the selected rows.
+     * Applies the current row selection: the player list (u:a,b) and a Time that reaches the oldest
+     * selected row (rounded up). The Action stays what the player chose, All by default.
      */
     private static void applySelection(Lookup lookup, int fallbackIdx) {
         java.util.List<Integer> rows = effectiveRows(lookup, fallbackIdx);
@@ -302,15 +289,6 @@ public final class ChatDockOverlay extends AbstractWidget {
             oldest = Math.max(oldest, ageSeconds(lookup.rows().get(idx)));
         }
         cfg.dockTime = roundUpTime(oldest);
-
-        java.util.Set<String> picked = new java.util.LinkedHashSet<>();
-        for (int idx : rows) {
-            String a = Rollback.action(lookup.rows().get(idx).entry());
-            if (a != null) picked.add(a);
-        }
-        if (!picked.isEmpty()) {
-            cfg.dockAction = actionFor(picked);
-        }
         cfg.save();
     }
 
