@@ -55,6 +55,14 @@ jobs:
           cp forge/build/libs/*-forge.jar dist/
           ls -lh dist/
 
+      # Runs after the 26.3 jars are collected, because clean empties build/libs.
+      - name: Build Fabric 26.4
+        run: |
+          ./gradlew clean build --no-daemon --console=plain -Pminecraft_version=26.4 -Pminecraft_dep='~26.4' -Pfabric_api_version=0.169.4+26.4 -Pversion=2.1.0-fork+26.4
+          cp build/libs/coreprotectgui-fork-2.1.0-fork+26.4.jar dist/coreprotectgui-fork-2.1.0-fork+26.4-fabric.jar
+          unzip -p dist/coreprotectgui-fork-2.1.0-fork+26.4-fabric.jar fabric.mod.json | grep -E '"(version|minecraft)"'
+          ls -lh dist/
+
       - name: Upload Artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -69,7 +77,7 @@ jobs:
           name: Latest Build
           make_latest: true
           files: dist/*.jar
-          body: "Automated build from `main` (`${{ github.sha }}`). Includes Fabric, NeoForge, and Forge 26.3 jars."
+          body: "Automated build from `main` (`${{ github.sha }}`). Includes Fabric, NeoForge, and Forge 26.3 jars, plus Fabric 26.4."
 
       # Without this the release keeps the date and the source code of the day it was first made.
       - name: Give the Latest Release Today's Date and Code

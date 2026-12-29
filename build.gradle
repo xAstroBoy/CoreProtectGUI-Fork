@@ -26,6 +26,17 @@ dependencies {
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 }
 
+// The mod metadata follows the Minecraft version being built.
+tasks.named('processResources') {
+    def mcDep = project.minecraft_dep
+    def modVersion = project.version.toString()
+    inputs.property 'mcDep', mcDep
+    inputs.property 'modVersion', modVersion
+    filesMatching('fabric.mod.json') {
+        filter { line -> line.replace('"~26.3"', '"' + mcDep + '"').replace('"2.0.0+26.3"', '"' + modVersion + '"') }
+    }
+}
+
 tasks.named('compileJava') {
     dependsOn tasks.named('compileStubsJava')
     classpath = classpath + sourceSets.stubs.output
