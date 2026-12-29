@@ -1,0 +1,926 @@
+Fetching distribution.
+Downloading https://services.gradle.org/distributions/gradle-9.9.4-bin.zip
+............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%............90%.............100%
+
+Welcome to Gradle 9.9.4!
+
+Here are the highlights of this release:
+ - Performance improvements for Kotlin DSL compilation
+ - Test filtering for non-method JUnit Platform tests
+ - Wrapper settings preserved on upgrade
+ - Predefined groups in the Problems API
+
+For more details see https://docs.gradle.org/9.9.4/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.9.4/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :
+Fabric Loom: 1.20.2
+
+> Task :compileStubsJava
+> Task :processStubsResources NO-SOURCE
+> Task :stubsClasses
+
+> Task :compileJava
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ThemedCheckbox.java:12: error: cannot find symbol
+import net.minecraft.client.renderer.RenderPipelines;
+                                    ^
+  symbol:   class RenderPipelines
+  location: package net.minecraft.client.renderer
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Atlas.java:6: error: cannot find symbol
+import net.minecraft.client.renderer.RenderPipelines;
+                                    ^
+  symbol:   class RenderPipelines
+  location: package net.minecraft.client.renderer
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ThemedToggle.java:8: error: cannot find symbol
+import net.minecraft.client.renderer.RenderPipelines;
+                                    ^
+  symbol:   class RenderPipelines
+  location: package net.minecraft.client.renderer
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Draw.java:4: error: cannot find symbol
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+                                          ^
+  symbol:   class RenderPipeline
+  location: package com.mojang.renderpearl.api.pipeline
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Draw.java:16: error: cannot find symbol
+import net.minecraft.client.renderer.RenderPipelines;
+                                    ^
+  symbol:   class RenderPipelines
+  location: package net.minecraft.client.renderer
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/DialogScreen.java:137: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/DialogScreen.java:141: error: method extractBackground in class Screen cannot be applied to given types;
+                super.extractBackground(graphics, mouseX, mouseY, partialTick);
+                     ^
+  required: GuiGraphicsExtractor
+  found:    GuiGraphicsExtractor,int,int,float
+  reason: actual and formal argument lists differ in length
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/DialogScreen.java:151: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/DialogScreen.java:157: error: method extractRenderState in class Screen cannot be applied to given types;
+        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+             ^
+  required: GuiGraphicsExtractor
+  found:    GuiGraphicsExtractor,int,int,float
+  reason: actual and formal argument lists differ in length
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ThemedCheckbox.java:18: error: ThemedCheckbox is not abstract and does not override abstract method extractContents(GuiGraphicsExtractor) in AbstractButton
+final class ThemedCheckbox extends AbstractButton {
+      ^
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ThemedCheckbox.java:67: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ThemedCheckbox.java:76: error: cannot find symbol
+            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, box, box, ARGB.white(this.alpha));
+                                ^
+  symbol:   variable RenderPipelines
+  location: class ThemedCheckbox
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ThemedButton.java:173: error: cannot find symbol
+        boolean pressed = this.isHovered && this.active && Minecraft().mouseHandler.isLeftPressed();
+                                                                                   ^
+  symbol:   method isLeftPressed()
+  location: variable mouseHandler of type MouseHandler
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ThemedButton.java:241: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ThemedButton.java:260: error: method extractContents in class Plain cannot be applied to given types;
+                super.extractContents(graphics, mouseX, mouseY, partialTick);
+                     ^
+  required: GuiGraphicsExtractor
+  found:    GuiGraphicsExtractor,int,int,float
+  reason: actual and formal argument lists differ in length
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ThemedButton.java:274: error: method extractContents in class Plain cannot be applied to given types;
+                super.extractContents(graphics, mouseX, mouseY, partialTick);
+                     ^
+  required: GuiGraphicsExtractor
+  found:    GuiGraphicsExtractor,int,int,float
+  reason: actual and formal argument lists differ in length
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ThemedButton.java:284: error: method extractContents in class Plain cannot be applied to given types;
+                super.extractContents(graphics, mouseX, mouseY, partialTick);
+                     ^
+  required: GuiGraphicsExtractor
+  found:    GuiGraphicsExtractor,int,int,float
+  reason: actual and formal argument lists differ in length
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/SettingRow.java:17: error: SettingRow is not abstract and does not override abstract method extractWidgetRenderState(GuiGraphicsExtractor) in AbstractWidget
+final class SettingRow extends AbstractWidget {
+      ^
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/SettingRow.java:93: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ThemedEditBox.java:122: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ThemedEditBox.java:146: error: method extractWidgetRenderState in class EditBox cannot be applied to given types;
+            super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTick);
+                 ^
+  required: GuiGraphicsExtractor
+  found:    GuiGraphicsExtractor,int,int,float
+  reason: actual and formal argument lists differ in length
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/RowList.java:18: error: RowList is not abstract and does not override abstract method extractWidgetRenderState(GuiGraphicsExtractor) in AbstractWidget
+public final class RowList<T> extends AbstractWidget {
+             ^
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/RowList.java:268: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/WidgetScroller.java:57: error: visible has protected access in AbstractWidget
+            widget.visible = y >= this.top && y + widget.getHeight() <= this.bottom;
+                  ^
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Atlas.java:106: error: cannot find symbol
+            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, id, x, y, w, h);
+                                ^
+  symbol:   variable RenderPipelines
+  location: class Atlas
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Atlas.java:112: error: cannot find symbol
+            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, id, x, y, w, h, colour);
+                                ^
+  symbol:   variable RenderPipelines
+  location: class Atlas
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Atlas.java:422: error: cannot find symbol
+                            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, EMBLEM, 232, 170, ec, 0, 0, ey, 1, 170, solid);
+                                                ^
+  symbol:   variable RenderPipelines
+  location: class Atlas
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Atlas.java:763: error: cannot find symbol
+                        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, this.id, this.w, this.h, u, 0, x, y + dy, 1, hh, colour);
+                                            ^
+  symbol:   variable RenderPipelines
+  location: class Slice
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Atlas.java:768: error: cannot find symbol
+                    graphics.blitSprite(RenderPipelines.GUI_TEXTURED, this.id, this.w, this.h, u, 0, x, y, 1, t, colour);
+                                        ^
+  symbol:   variable RenderPipelines
+  location: class Slice
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Atlas.java:773: error: cannot find symbol
+                        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, this.id, this.w, this.h, u, this.top, x, y + dy, 1, hh, colour);
+                                            ^
+  symbol:   variable RenderPipelines
+  location: class Slice
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Atlas.java:776: error: cannot find symbol
+                    graphics.blitSprite(RenderPipelines.GUI_TEXTURED, this.id, this.w, this.h, u, this.h - b, x, y + height - b, 1, b, colour);
+                                        ^
+  symbol:   variable RenderPipelines
+  location: class Slice
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/TimePickScreen.java:232: error: visible has protected access in AbstractWidget
+        if (this.writtenBox.visible && !this.clockError.isEmpty()) {
+                           ^
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/CoreProtectGui.java:435: error: no suitable method found for visit((style,tex[...](); },Style)
+        message.visit((style, text) -> {
+               ^
+    method FormattedText.<T#1>visit(ContentConsumer<T#1>,T#1) is not applicable
+      (cannot infer type-variable(s) T#1
+        (argument mismatch; incompatible parameter types in lambda expression))
+    method FormattedText.<T#2>visit(StyledContentConsumer<T#2>,T#2,Style) is not applicable
+      (cannot infer type-variable(s) T#2
+        (actual and formal argument lists differ in length))
+  where T#1,T#2 are type-variables:
+    T#1 extends Object declared in method <T#1>visit(ContentConsumer<T#1>,T#1)
+    T#2 extends Object declared in method <T#2>visit(StyledContentConsumer<T#2>,T#2,Style)
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/CoreProtectGui.java:450: error: no suitable method found for visit((style,tex[...](); },Style)
+        message.visit((style, text) -> {
+               ^
+    method FormattedText.<T#1>visit(ContentConsumer<T#1>,T#1) is not applicable
+      (cannot infer type-variable(s) T#1
+        (argument mismatch; incompatible parameter types in lambda expression))
+    method FormattedText.<T#2>visit(StyledContentConsumer<T#2>,T#2,Style) is not applicable
+      (cannot infer type-variable(s) T#2
+        (actual and formal argument lists differ in length))
+  where T#1,T#2 are type-variables:
+    T#1 extends Object declared in method <T#1>visit(ContentConsumer<T#1>,T#1)
+    T#2 extends Object declared in method <T#2>visit(StyledContentConsumer<T#2>,T#2,Style)
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/CoreProtectGui.java:465: error: no suitable method found for visit((style,tex[...](); },Style)
+        message.visit((style, text) -> {
+               ^
+    method FormattedText.<T#1>visit(ContentConsumer<T#1>,T#1) is not applicable
+      (cannot infer type-variable(s) T#1
+        (argument mismatch; incompatible parameter types in lambda expression))
+    method FormattedText.<T#2>visit(StyledContentConsumer<T#2>,T#2,Style) is not applicable
+      (cannot infer type-variable(s) T#2
+        (actual and formal argument lists differ in length))
+  where T#1,T#2 are type-variables:
+    T#1 extends Object declared in method <T#1>visit(ContentConsumer<T#1>,T#1)
+    T#2 extends Object declared in method <T#2>visit(StyledContentConsumer<T#2>,T#2,Style)
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/CoreProtectGui.java:480: error: no suitable method found for visit((style,tex[...](); },Style)
+        message.visit((style, text) -> {
+               ^
+    method FormattedText.<T#1>visit(ContentConsumer<T#1>,T#1) is not applicable
+      (cannot infer type-variable(s) T#1
+        (argument mismatch; incompatible parameter types in lambda expression))
+    method FormattedText.<T#2>visit(StyledContentConsumer<T#2>,T#2,Style) is not applicable
+      (cannot infer type-variable(s) T#2
+        (actual and formal argument lists differ in length))
+  where T#1,T#2 are type-variables:
+    T#1 extends Object declared in method <T#1>visit(ContentConsumer<T#1>,T#1)
+    T#2 extends Object declared in method <T#2>visit(StyledContentConsumer<T#2>,T#2,Style)
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/CoreProtectGui.java:495: error: no suitable method found for visit((style,tex[...](); },Style)
+        message.visit((style, text) -> {
+               ^
+    method FormattedText.<T#1>visit(ContentConsumer<T#1>,T#1) is not applicable
+      (cannot infer type-variable(s) T#1
+        (argument mismatch; incompatible parameter types in lambda expression))
+    method FormattedText.<T#2>visit(StyledContentConsumer<T#2>,T#2,Style) is not applicable
+      (cannot infer type-variable(s) T#2
+        (actual and formal argument lists differ in length))
+  where T#1,T#2 are type-variables:
+    T#1 extends Object declared in method <T#1>visit(ContentConsumer<T#1>,T#1)
+    T#2 extends Object declared in method <T#2>visit(StyledContentConsumer<T#2>,T#2,Style)
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/CoreProtectGui.java:511: error: no suitable method found for visit((style,tex[...](); },Style)
+        message.visit((style, text) -> {
+               ^
+    method FormattedText.<T#1>visit(ContentConsumer<T#1>,T#1) is not applicable
+      (cannot infer type-variable(s) T#1
+        (argument mismatch; incompatible parameter types in lambda expression))
+    method FormattedText.<T#2>visit(StyledContentConsumer<T#2>,T#2,Style) is not applicable
+      (cannot infer type-variable(s) T#2
+        (actual and formal argument lists differ in length))
+  where T#1,T#2 are type-variables:
+    T#1 extends Object declared in method <T#1>visit(ContentConsumer<T#1>,T#1)
+    T#2 extends Object declared in method <T#2>visit(StyledContentConsumer<T#2>,T#2,Style)
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/CoreProtectGui.java:526: error: no suitable method found for visit((style,tex[...](); },Style)
+        message.visit((style, text) -> {
+               ^
+    method FormattedText.<T#1>visit(ContentConsumer<T#1>,T#1) is not applicable
+      (cannot infer type-variable(s) T#1
+        (argument mismatch; incompatible parameter types in lambda expression))
+    method FormattedText.<T#2>visit(StyledContentConsumer<T#2>,T#2,Style) is not applicable
+      (cannot infer type-variable(s) T#2
+        (actual and formal argument lists differ in length))
+  where T#1,T#2 are type-variables:
+    T#1 extends Object declared in method <T#1>visit(ContentConsumer<T#1>,T#1)
+    T#2 extends Object declared in method <T#2>visit(StyledContentConsumer<T#2>,T#2,Style)
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Row.java:114: error: no suitable method found for visit((style,tex[...](); },Style)
+            this.itemInfo.visit((style, text) -> {
+                         ^
+    method FormattedText.<T#1>visit(ContentConsumer<T#1>,T#1) is not applicable
+      (cannot infer type-variable(s) T#1
+        (argument mismatch; incompatible parameter types in lambda expression))
+    method FormattedText.<T#2>visit(StyledContentConsumer<T#2>,T#2,Style) is not applicable
+      (cannot infer type-variable(s) T#2
+        (actual and formal argument lists differ in length))
+  where T#1,T#2 are type-variables:
+    T#1 extends Object declared in method <T#1>visit(ContentConsumer<T#1>,T#1)
+    T#2 extends Object declared in method <T#2>visit(StyledContentConsumer<T#2>,T#2,Style)
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ThemedToggle.java:13: error: ThemedToggle is not abstract and does not override abstract method extractContents(GuiGraphicsExtractor) in AbstractButton
+final class ThemedToggle extends AbstractButton {
+      ^
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ThemedToggle.java:54: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ThemedToggle.java:69: error: cannot find symbol
+            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, lit ? TRACK_LIT : TRACK, x, top, w, h, tint);
+                                ^
+  symbol:   variable RenderPipelines
+  location: class ThemedToggle
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ThemedToggle.java:70: error: cannot find symbol
+            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, active && lit ? KNOB_LIT : KNOB, knobLeft(t, x, w, 8, 0), top, 8, h);
+                                ^
+  symbol:   variable RenderPipelines
+  location: class ThemedToggle
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/CellGrid.java:16: error: CellGrid is not abstract and does not override abstract method extractWidgetRenderState(GuiGraphicsExtractor) in AbstractWidget
+public final class CellGrid<T> extends AbstractWidget {
+             ^
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/CellGrid.java:249: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ThemedSlider.java:185: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ThemedSlider.java:191: error: method extractWidgetRenderState in class AbstractSliderButton cannot be applied to given types;
+            super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTick);
+                 ^
+  required: GuiGraphicsExtractor
+  found:    GuiGraphicsExtractor,int,int,float
+  reason: actual and formal argument lists differ in length
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ConfigScreen.java:541: error: visible has protected access in AbstractWidget
+                widget.visible = visible && i != this.editingRow;
+                      ^
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ConfigScreen.java:542: error: visible has protected access in AbstractWidget
+                widget.active = widget.visible;
+                                      ^
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ConfigScreen.java:550: error: visible has protected access in AbstractWidget
+            this.valueInput.visible = visible;
+                           ^
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ConfigScreen.java:569: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ConfigScreen.java:571: error: method extractBackground in class Screen cannot be applied to given types;
+        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+             ^
+  required: GuiGraphicsExtractor
+  found:    GuiGraphicsExtractor,int,int,float
+  reason: actual and formal argument lists differ in length
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ConfigScreen.java:609: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ConfigScreen.java:620: error: method extractRenderState in class Screen cannot be applied to given types;
+        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+             ^
+  required: GuiGraphicsExtractor
+  found:    GuiGraphicsExtractor,int,int,float
+  reason: actual and formal argument lists differ in length
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ConfigScreen.java:873: error: ConfigScreen.RowFocus is not abstract and does not override abstract method extractWidgetRenderState(GuiGraphicsExtractor) in AbstractWidget
+    private final class RowFocus extends AbstractWidget {
+                  ^
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ConfigScreen.java:881: error: method does not override or implement a method from a supertype
+        @Override
+        ^
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/CoProtScreen.java:420: error: visible has protected access in AbstractWidget
+                if (theme.textured() && field.box().visible) {
+                                                   ^
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/CoProtScreen.java:427: error: visible has protected access in AbstractWidget
+                } else if (field.box().visible) {
+                                      ^
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/CoProtScreen.java:1357: error: visible has protected access in AbstractWidget
+                widget.visible = !this.helpOpen;
+                      ^
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/CoProtScreen.java:1498: error: visible has protected access in AbstractWidget
+            widget.visible = floatingShown(this.filtersOpen, this.helpOpen);
+                  ^
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/CoProtScreen.java:1502: error: visible has protected access in AbstractWidget
+            widget.visible = floatingShown(this.menuOpen, this.helpOpen);
+                  ^
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/CoProtScreen.java:1549: error: method extractRenderState in class AbstractWidget cannot be applied to given types;
+                    widget.extractRenderState(graphics, mouseX, mouseY, partialTick);
+                          ^
+  required: GuiGraphicsExtractor
+  found:    GuiGraphicsExtractor,int,int,float
+  reason: actual and formal argument lists differ in length
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/CoProtScreen.java:1557: error: method extractRenderState in class AbstractWidget cannot be applied to given types;
+                    widget.extractRenderState(graphics, mouseX, mouseY, partialTick);
+                          ^
+  required: GuiGraphicsExtractor
+  found:    GuiGraphicsExtractor,int,int,float
+  reason: actual and formal argument lists differ in length
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/CoProtScreen.java:1651: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/CoProtScreen.java:1655: error: method extractBackground in class Screen cannot be applied to given types;
+            super.extractBackground(graphics, mouseX, mouseY, partialTick);
+                 ^
+  required: GuiGraphicsExtractor
+  found:    GuiGraphicsExtractor,int,int,float
+  reason: actual and formal argument lists differ in length
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/CoProtScreen.java:1825: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/CoProtScreen.java:1833: error: method extractRenderState in class Screen cannot be applied to given types;
+        super.extractRenderState(graphics, underPopup ? -1 : mouseX, underPopup ? -1 : mouseY, partialTick);
+             ^
+  required: GuiGraphicsExtractor
+  found:    GuiGraphicsExtractor,int,int,float
+  reason: actual and formal argument lists differ in length
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Names.java:215: error: incompatible types: ResourceKey<Item> cannot be converted to Item
+                Item bucket = fluid.getType().getBucket();
+                                                       ^
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ChatDockOverlay.java:29: error: ChatDockOverlay is not abstract and does not override abstract method extractWidgetRenderState(GuiGraphicsExtractor) in AbstractWidget
+public final class ChatDockOverlay extends AbstractWidget {
+             ^
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ChatDockOverlay.java:947: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ColourScreen.java:326: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ColourScreen.java:328: error: method extractBackground in class Screen cannot be applied to given types;
+        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+             ^
+  required: GuiGraphicsExtractor
+  found:    GuiGraphicsExtractor,int,int,float
+  reason: actual and formal argument lists differ in length
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ColourScreen.java:418: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ColourScreen.java:426: error: method extractRenderState in class Screen cannot be applied to given types;
+        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+             ^
+  required: GuiGraphicsExtractor
+  found:    GuiGraphicsExtractor,int,int,float
+  reason: actual and formal argument lists differ in length
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ColourScreen.java:435: error: method extractRenderState in class AbstractWidget cannot be applied to given types;
+            placed.widget().extractRenderState(graphics, mouseX, viewMouseY, partialTick);
+                           ^
+  required: GuiGraphicsExtractor
+  found:    GuiGraphicsExtractor,int,int,float
+  reason: actual and formal argument lists differ in length
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Draw.java:123: error: cannot find symbol
+                    RenderPipelines.GUI_TEXTURED,
+                    ^
+  symbol:   variable RenderPipelines
+  location: class Draw
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Draw.java:137: error: cannot find symbol
+                RenderPipelines.GUI_TEXTURED,
+                ^
+  symbol:   variable RenderPipelines
+  location: class Draw
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Draw.java:138: error: INWORLD_HEADER_SEPARATOR has private access in Screen
+                world ? Screen.INWORLD_HEADER_SEPARATOR : Screen.HEADER_SEPARATOR,
+                              ^
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Draw.java:149: error: cannot find symbol
+                RenderPipelines.GUI_TEXTURED,
+                ^
+  symbol:   variable RenderPipelines
+  location: class Draw
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Draw.java:150: error: INWORLD_FOOTER_SEPARATOR has private access in Screen
+                world ? Screen.INWORLD_FOOTER_SEPARATOR : Screen.FOOTER_SEPARATOR,
+                              ^
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Draw.java:173: error: cannot find symbol
+        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, !active ? BUTTON_DISABLED : (lit ? BUTTON_HIGHLIGHTED : BUTTON), x, y, width, height);
+                            ^
+  symbol:   variable RenderPipelines
+  location: class Draw
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Draw.java:177: error: cannot find symbol
+        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SCROLLER_BACKGROUND, x, top, width, bottom - top);
+                            ^
+  symbol:   variable RenderPipelines
+  location: class Draw
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Draw.java:178: error: cannot find symbol
+        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SCROLLER, x, thumbTop, width, thumbHeight);
+                            ^
+  symbol:   variable RenderPipelines
+  location: class Draw
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Draw.java:182: error: cannot find symbol
+        RenderPipeline pipeline = RenderPipelines.GUI_TEXTURED;
+        ^
+  symbol:   class RenderPipeline
+  location: class Draw
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Draw.java:182: error: cannot find symbol
+        RenderPipeline pipeline = RenderPipelines.GUI_TEXTURED;
+                                  ^
+  symbol:   variable RenderPipelines
+  location: class Draw
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Draw.java:199: error: cannot find symbol
+            RenderPipelines.GUI_TEXTURED,
+            ^
+  symbol:   variable RenderPipelines
+  location: class Draw
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/AdvancedScreen.java:302: error: visible has protected access in AbstractWidget
+            if (field.box().isFocused() && field.box().visible) {
+                                                      ^
+/home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/AdvancedScreen.java:375: error: visible has protected access in AbstractWidget
+            box.visible = visible;
+               ^
+Note: /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Highlights.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+89 errors
+
+> Task :compileJava FAILED
+
+[Incubating] Problems report is available at: file:///home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
+> Compilation failed; see the compiler output below.
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ThemedCheckbox.java:12: error: cannot find symbol
+  import net.minecraft.client.renderer.RenderPipelines;
+                                      ^
+    symbol:   class RenderPipelines
+    location: package net.minecraft.client.renderer
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Atlas.java:6: error: cannot find symbol
+  import net.minecraft.client.renderer.RenderPipelines;
+                                      ^
+    symbol:   class RenderPipelines
+    location: package net.minecraft.client.renderer
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ThemedToggle.java:8: error: cannot find symbol
+  import net.minecraft.client.renderer.RenderPipelines;
+                                      ^
+    symbol:   class RenderPipelines
+    location: package net.minecraft.client.renderer
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Draw.java:4: error: cannot find symbol
+  import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+                                            ^
+    symbol:   class RenderPipeline
+    location: package com.mojang.renderpearl.api.pipeline
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Draw.java:16: error: cannot find symbol
+  import net.minecraft.client.renderer.RenderPipelines;
+                                      ^
+    symbol:   class RenderPipelines
+    location: package net.minecraft.client.renderer
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/DialogScreen.java:137: error: method does not override or implement a method from a supertype
+      @Override
+      ^
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/DialogScreen.java:141: error: method extractBackground in class Screen cannot be applied to given types;
+                  super.extractBackground(graphics, mouseX, mouseY, partialTick);
+                       ^
+    required: GuiGraphicsExtractor
+    found:    GuiGraphicsExtractor,int,int,float
+    reason: actual and formal argument lists differ in length
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/DialogScreen.java:151: error: method does not override or implement a method from a supertype
+      @Override
+      ^
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/DialogScreen.java:157: error: method extractRenderState in class Screen cannot be applied to given types;
+          super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+               ^
+    required: GuiGraphicsExtractor
+    found:    GuiGraphicsExtractor,int,int,float
+    reason: actual and formal argument lists differ in length
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ThemedCheckbox.java:18: error: ThemedCheckbox is not abstract and does not override abstract method extractContents(GuiGraphicsExtractor) in AbstractButton
+  final class ThemedCheckbox extends AbstractButton {
+        ^
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ThemedCheckbox.java:67: error: method does not override or implement a method from a supertype
+      @Override
+      ^
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ThemedCheckbox.java:76: error: cannot find symbol
+              graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, box, box, ARGB.white(this.alpha));
+                                  ^
+    symbol:   variable RenderPipelines
+    location: class ThemedCheckbox
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ThemedButton.java:173: error: cannot find symbol
+          boolean pressed = this.isHovered && this.active && Minecraft().mouseHandler.isLeftPressed();
+                                                                                     ^
+    symbol:   method isLeftPressed()
+    location: variable mouseHandler of type MouseHandler
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ThemedButton.java:241: error: method does not override or implement a method from a supertype
+      @Override
+      ^
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ThemedButton.java:260: error: method extractContents in class Plain cannot be applied to given types;
+                  super.extractContents(graphics, mouseX, mouseY, partialTick);
+                       ^
+    required: GuiGraphicsExtractor
+    found:    GuiGraphicsExtractor,int,int,float
+    reason: actual and formal argument lists differ in length
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ThemedButton.java:274: error: method extractContents in class Plain cannot be applied to given types;
+                  super.extractContents(graphics, mouseX, mouseY, partialTick);
+                       ^
+    required: GuiGraphicsExtractor
+    found:    GuiGraphicsExtractor,int,int,float
+    reason: actual and formal argument lists differ in length
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ThemedButton.java:284: error: method extractContents in class Plain cannot be applied to given types;
+                  super.extractContents(graphics, mouseX, mouseY, partialTick);
+                       ^
+    required: GuiGraphicsExtractor
+    found:    GuiGraphicsExtractor,int,int,float
+    reason: actual and formal argument lists differ in length
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/SettingRow.java:17: error: SettingRow is not abstract and does not override abstract method extractWidgetRenderState(GuiGraphicsExtractor) in AbstractWidget
+  final class SettingRow extends AbstractWidget {
+        ^
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/SettingRow.java:93: error: method does not override or implement a method from a supertype
+      @Override
+      ^
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ThemedEditBox.java:122: error: method does not override or implement a method from a supertype
+      @Override
+      ^
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ThemedEditBox.java:146: error: method extractWidgetRenderState in class EditBox cannot be applied to given types;
+              super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTick);
+                   ^
+    required: GuiGraphicsExtractor
+    found:    GuiGraphicsExtractor,int,int,float
+    reason: actual and formal argument lists differ in length
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/RowList.java:18: error: RowList is not abstract and does not override abstract method extractWidgetRenderState(GuiGraphicsExtractor) in AbstractWidget
+  public final class RowList<T> extends AbstractWidget {
+               ^
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/RowList.java:268: error: method does not override or implement a method from a supertype
+      @Override
+      ^
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/WidgetScroller.java:57: error: visible has protected access in AbstractWidget
+              widget.visible = y >= this.top && y + widget.getHeight() <= this.bottom;
+                    ^
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Atlas.java:106: error: cannot find symbol
+              graphics.blitSprite(RenderPipelines.GUI_TEXTURED, id, x, y, w, h);
+                                  ^
+    symbol:   variable RenderPipelines
+    location: class Atlas
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Atlas.java:112: error: cannot find symbol
+              graphics.blitSprite(RenderPipelines.GUI_TEXTURED, id, x, y, w, h, colour);
+                                  ^
+    symbol:   variable RenderPipelines
+    location: class Atlas
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Atlas.java:422: error: cannot find symbol
+                              graphics.blitSprite(RenderPipelines.GUI_TEXTURED, EMBLEM, 232, 170, ec, 0, 0, ey, 1, 170, solid);
+                                                  ^
+    symbol:   variable RenderPipelines
+    location: class Atlas
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Atlas.java:763: error: cannot find symbol
+                          graphics.blitSprite(RenderPipelines.GUI_TEXTURED, this.id, this.w, this.h, u, 0, x, y + dy, 1, hh, colour);
+                                              ^
+    symbol:   variable RenderPipelines
+    location: class Slice
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Atlas.java:768: error: cannot find symbol
+                      graphics.blitSprite(RenderPipelines.GUI_TEXTURED, this.id, this.w, this.h, u, 0, x, y, 1, t, colour);
+                                          ^
+    symbol:   variable RenderPipelines
+    location: class Slice
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Atlas.java:773: error: cannot find symbol
+                          graphics.blitSprite(RenderPipelines.GUI_TEXTURED, this.id, this.w, this.h, u, this.top, x, y + dy, 1, hh, colour);
+                                              ^
+    symbol:   variable RenderPipelines
+    location: class Slice
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Atlas.java:776: error: cannot find symbol
+                      graphics.blitSprite(RenderPipelines.GUI_TEXTURED, this.id, this.w, this.h, u, this.h - b, x, y + height - b, 1, b, colour);
+                                          ^
+    symbol:   variable RenderPipelines
+    location: class Slice
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/TimePickScreen.java:232: error: visible has protected access in AbstractWidget
+          if (this.writtenBox.visible && !this.clockError.isEmpty()) {
+                             ^
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/CoreProtectGui.java:435: error: no suitable method found for visit((style,tex[...](); },Style)
+          message.visit((style, text) -> {
+                 ^
+      method FormattedText.<T#1>visit(ContentConsumer<T#1>,T#1) is not applicable
+        (cannot infer type-variable(s) T#1
+          (argument mismatch; incompatible parameter types in lambda expression))
+      method FormattedText.<T#2>visit(StyledContentConsumer<T#2>,T#2,Style) is not applicable
+        (cannot infer type-variable(s) T#2
+          (actual and formal argument lists differ in length))
+    where T#1,T#2 are type-variables:
+      T#1 extends Object declared in method <T#1>visit(ContentConsumer<T#1>,T#1)
+      T#2 extends Object declared in method <T#2>visit(StyledContentConsumer<T#2>,T#2,Style)
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/CoreProtectGui.java:450: error: no suitable method found for visit((style,tex[...](); },Style)
+          message.visit((style, text) -> {
+                 ^
+      method FormattedText.<T#1>visit(ContentConsumer<T#1>,T#1) is not applicable
+        (cannot infer type-variable(s) T#1
+          (argument mismatch; incompatible parameter types in lambda expression))
+      method FormattedText.<T#2>visit(StyledContentConsumer<T#2>,T#2,Style) is not applicable
+        (cannot infer type-variable(s) T#2
+          (actual and formal argument lists differ in length))
+    where T#1,T#2 are type-variables:
+      T#1 extends Object declared in method <T#1>visit(ContentConsumer<T#1>,T#1)
+      T#2 extends Object declared in method <T#2>visit(StyledContentConsumer<T#2>,T#2,Style)
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/CoreProtectGui.java:465: error: no suitable method found for visit((style,tex[...](); },Style)
+          message.visit((style, text) -> {
+                 ^
+      method FormattedText.<T#1>visit(ContentConsumer<T#1>,T#1) is not applicable
+        (cannot infer type-variable(s) T#1
+          (argument mismatch; incompatible parameter types in lambda expression))
+      method FormattedText.<T#2>visit(StyledContentConsumer<T#2>,T#2,Style) is not applicable
+        (cannot infer type-variable(s) T#2
+          (actual and formal argument lists differ in length))
+    where T#1,T#2 are type-variables:
+      T#1 extends Object declared in method <T#1>visit(ContentConsumer<T#1>,T#1)
+      T#2 extends Object declared in method <T#2>visit(StyledContentConsumer<T#2>,T#2,Style)
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/CoreProtectGui.java:480: error: no suitable method found for visit((style,tex[...](); },Style)
+          message.visit((style, text) -> {
+                 ^
+      method FormattedText.<T#1>visit(ContentConsumer<T#1>,T#1) is not applicable
+        (cannot infer type-variable(s) T#1
+          (argument mismatch; incompatible parameter types in lambda expression))
+      method FormattedText.<T#2>visit(StyledContentConsumer<T#2>,T#2,Style) is not applicable
+        (cannot infer type-variable(s) T#2
+          (actual and formal argument lists differ in length))
+    where T#1,T#2 are type-variables:
+      T#1 extends Object declared in method <T#1>visit(ContentConsumer<T#1>,T#1)
+      T#2 extends Object declared in method <T#2>visit(StyledContentConsumer<T#2>,T#2,Style)
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/CoreProtectGui.java:495: error: no suitable method found for visit((style,tex[...](); },Style)
+          message.visit((style, text) -> {
+                 ^
+      method FormattedText.<T#1>visit(ContentConsumer<T#1>,T#1) is not applicable
+        (cannot infer type-variable(s) T#1
+          (argument mismatch; incompatible parameter types in lambda expression))
+      method FormattedText.<T#2>visit(StyledContentConsumer<T#2>,T#2,Style) is not applicable
+        (cannot infer type-variable(s) T#2
+          (actual and formal argument lists differ in length))
+    where T#1,T#2 are type-variables:
+      T#1 extends Object declared in method <T#1>visit(ContentConsumer<T#1>,T#1)
+      T#2 extends Object declared in method <T#2>visit(StyledContentConsumer<T#2>,T#2,Style)
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/CoreProtectGui.java:511: error: no suitable method found for visit((style,tex[...](); },Style)
+          message.visit((style, text) -> {
+                 ^
+      method FormattedText.<T#1>visit(ContentConsumer<T#1>,T#1) is not applicable
+        (cannot infer type-variable(s) T#1
+          (argument mismatch; incompatible parameter types in lambda expression))
+      method FormattedText.<T#2>visit(StyledContentConsumer<T#2>,T#2,Style) is not applicable
+        (cannot infer type-variable(s) T#2
+          (actual and formal argument lists differ in length))
+    where T#1,T#2 are type-variables:
+      T#1 extends Object declared in method <T#1>visit(ContentConsumer<T#1>,T#1)
+      T#2 extends Object declared in method <T#2>visit(StyledContentConsumer<T#2>,T#2,Style)
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/CoreProtectGui.java:526: error: no suitable method found for visit((style,tex[...](); },Style)
+          message.visit((style, text) -> {
+                 ^
+      method FormattedText.<T#1>visit(ContentConsumer<T#1>,T#1) is not applicable
+        (cannot infer type-variable(s) T#1
+          (argument mismatch; incompatible parameter types in lambda expression))
+      method FormattedText.<T#2>visit(StyledContentConsumer<T#2>,T#2,Style) is not applicable
+        (cannot infer type-variable(s) T#2
+          (actual and formal argument lists differ in length))
+    where T#1,T#2 are type-variables:
+      T#1 extends Object declared in method <T#1>visit(ContentConsumer<T#1>,T#1)
+      T#2 extends Object declared in method <T#2>visit(StyledContentConsumer<T#2>,T#2,Style)
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Row.java:114: error: no suitable method found for visit((style,tex[...](); },Style)
+              this.itemInfo.visit((style, text) -> {
+                           ^
+      method FormattedText.<T#1>visit(ContentConsumer<T#1>,T#1) is not applicable
+        (cannot infer type-variable(s) T#1
+          (argument mismatch; incompatible parameter types in lambda expression))
+      method FormattedText.<T#2>visit(StyledContentConsumer<T#2>,T#2,Style) is not applicable
+        (cannot infer type-variable(s) T#2
+          (actual and formal argument lists differ in length))
+    where T#1,T#2 are type-variables:
+      T#1 extends Object declared in method <T#1>visit(ContentConsumer<T#1>,T#1)
+      T#2 extends Object declared in method <T#2>visit(StyledContentConsumer<T#2>,T#2,Style)
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ThemedToggle.java:13: error: ThemedToggle is not abstract and does not override abstract method extractContents(GuiGraphicsExtractor) in AbstractButton
+  final class ThemedToggle extends AbstractButton {
+        ^
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ThemedToggle.java:54: error: method does not override or implement a method from a supertype
+      @Override
+      ^
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ThemedToggle.java:69: error: cannot find symbol
+              graphics.blitSprite(RenderPipelines.GUI_TEXTURED, lit ? TRACK_LIT : TRACK, x, top, w, h, tint);
+                                  ^
+    symbol:   variable RenderPipelines
+    location: class ThemedToggle
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ThemedToggle.java:70: error: cannot find symbol
+              graphics.blitSprite(RenderPipelines.GUI_TEXTURED, active && lit ? KNOB_LIT : KNOB, knobLeft(t, x, w, 8, 0), top, 8, h);
+                                  ^
+    symbol:   variable RenderPipelines
+    location: class ThemedToggle
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/CellGrid.java:16: error: CellGrid is not abstract and does not override abstract method extractWidgetRenderState(GuiGraphicsExtractor) in AbstractWidget
+  public final class CellGrid<T> extends AbstractWidget {
+               ^
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/CellGrid.java:249: error: method does not override or implement a method from a supertype
+      @Override
+      ^
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ThemedSlider.java:185: error: method does not override or implement a method from a supertype
+      @Override
+      ^
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ThemedSlider.java:191: error: method extractWidgetRenderState in class AbstractSliderButton cannot be applied to given types;
+              super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTick);
+                   ^
+    required: GuiGraphicsExtractor
+    found:    GuiGraphicsExtractor,int,int,float
+    reason: actual and formal argument lists differ in length
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ConfigScreen.java:541: error: visible has protected access in AbstractWidget
+                  widget.visible = visible && i != this.editingRow;
+                        ^
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ConfigScreen.java:542: error: visible has protected access in AbstractWidget
+                  widget.active = widget.visible;
+                                        ^
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ConfigScreen.java:550: error: visible has protected access in AbstractWidget
+              this.valueInput.visible = visible;
+                             ^
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ConfigScreen.java:569: error: method does not override or implement a method from a supertype
+      @Override
+      ^
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ConfigScreen.java:571: error: method extractBackground in class Screen cannot be applied to given types;
+          super.extractBackground(graphics, mouseX, mouseY, partialTick);
+               ^
+    required: GuiGraphicsExtractor
+    found:    GuiGraphicsExtractor,int,int,float
+    reason: actual and formal argument lists differ in length
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ConfigScreen.java:609: error: method does not override or implement a method from a supertype
+      @Override
+      ^
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ConfigScreen.java:620: error: method extractRenderState in class Screen cannot be applied to given types;
+          super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+               ^
+    required: GuiGraphicsExtractor
+    found:    GuiGraphicsExtractor,int,int,float
+    reason: actual and formal argument lists differ in length
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ConfigScreen.java:873: error: ConfigScreen.RowFocus is not abstract and does not override abstract method extractWidgetRenderState(GuiGraphicsExtractor) in AbstractWidget
+      private final class RowFocus extends AbstractWidget {
+                    ^
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ConfigScreen.java:881: error: method does not override or implement a method from a supertype
+          @Override
+          ^
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/CoProtScreen.java:420: error: visible has protected access in AbstractWidget
+                  if (theme.textured() && field.box().visible) {
+                                                     ^
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/CoProtScreen.java:427: error: visible has protected access in AbstractWidget
+                  } else if (field.box().visible) {
+                                        ^
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/CoProtScreen.java:1357: error: visible has protected access in AbstractWidget
+                  widget.visible = !this.helpOpen;
+                        ^
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/CoProtScreen.java:1498: error: visible has protected access in AbstractWidget
+              widget.visible = floatingShown(this.filtersOpen, this.helpOpen);
+                    ^
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/CoProtScreen.java:1502: error: visible has protected access in AbstractWidget
+              widget.visible = floatingShown(this.menuOpen, this.helpOpen);
+                    ^
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/CoProtScreen.java:1549: error: method extractRenderState in class AbstractWidget cannot be applied to given types;
+                      widget.extractRenderState(graphics, mouseX, mouseY, partialTick);
+                            ^
+    required: GuiGraphicsExtractor
+    found:    GuiGraphicsExtractor,int,int,float
+    reason: actual and formal argument lists differ in length
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/CoProtScreen.java:1557: error: method extractRenderState in class AbstractWidget cannot be applied to given types;
+                      widget.extractRenderState(graphics, mouseX, mouseY, partialTick);
+                            ^
+    required: GuiGraphicsExtractor
+    found:    GuiGraphicsExtractor,int,int,float
+    reason: actual and formal argument lists differ in length
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/CoProtScreen.java:1651: error: method does not override or implement a method from a supertype
+      @Override
+      ^
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/CoProtScreen.java:1655: error: method extractBackground in class Screen cannot be applied to given types;
+              super.extractBackground(graphics, mouseX, mouseY, partialTick);
+                   ^
+    required: GuiGraphicsExtractor
+    found:    GuiGraphicsExtractor,int,int,float
+    reason: actual and formal argument lists differ in length
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/CoProtScreen.java:1825: error: method does not override or implement a method from a supertype
+      @Override
+      ^
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/CoProtScreen.java:1833: error: method extractRenderState in class Screen cannot be applied to given types;
+          super.extractRenderState(graphics, underPopup ? -1 : mouseX, underPopup ? -1 : mouseY, partialTick);
+               ^
+    required: GuiGraphicsExtractor
+    found:    GuiGraphicsExtractor,int,int,float
+    reason: actual and formal argument lists differ in length
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Names.java:215: error: incompatible types: ResourceKey<Item> cannot be converted to Item
+                  Item bucket = fluid.getType().getBucket();
+                                                         ^
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ChatDockOverlay.java:29: error: ChatDockOverlay is not abstract and does not override abstract method extractWidgetRenderState(GuiGraphicsExtractor) in AbstractWidget
+  public final class ChatDockOverlay extends AbstractWidget {
+               ^
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ChatDockOverlay.java:947: error: method does not override or implement a method from a supertype
+      @Override
+      ^
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ColourScreen.java:326: error: method does not override or implement a method from a supertype
+      @Override
+      ^
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ColourScreen.java:328: error: method extractBackground in class Screen cannot be applied to given types;
+          super.extractBackground(graphics, mouseX, mouseY, partialTick);
+               ^
+    required: GuiGraphicsExtractor
+    found:    GuiGraphicsExtractor,int,int,float
+    reason: actual and formal argument lists differ in length
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ColourScreen.java:418: error: method does not override or implement a method from a supertype
+      @Override
+      ^
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ColourScreen.java:426: error: method extractRenderState in class Screen cannot be applied to given types;
+          super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+               ^
+    required: GuiGraphicsExtractor
+    found:    GuiGraphicsExtractor,int,int,float
+    reason: actual and formal argument lists differ in length
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/ColourScreen.java:435: error: method extractRenderState in class AbstractWidget cannot be applied to given types;
+              placed.widget().extractRenderState(graphics, mouseX, viewMouseY, partialTick);
+                             ^
+    required: GuiGraphicsExtractor
+    found:    GuiGraphicsExtractor,int,int,float
+    reason: actual and formal argument lists differ in length
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Draw.java:123: error: cannot find symbol
+                      RenderPipelines.GUI_TEXTURED,
+                      ^
+    symbol:   variable RenderPipelines
+    location: class Draw
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Draw.java:137: error: cannot find symbol
+                  RenderPipelines.GUI_TEXTURED,
+                  ^
+    symbol:   variable RenderPipelines
+    location: class Draw
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Draw.java:138: error: INWORLD_HEADER_SEPARATOR has private access in Screen
+                  world ? Screen.INWORLD_HEADER_SEPARATOR : Screen.HEADER_SEPARATOR,
+                                ^
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Draw.java:149: error: cannot find symbol
+                  RenderPipelines.GUI_TEXTURED,
+                  ^
+    symbol:   variable RenderPipelines
+    location: class Draw
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Draw.java:150: error: INWORLD_FOOTER_SEPARATOR has private access in Screen
+                  world ? Screen.INWORLD_FOOTER_SEPARATOR : Screen.FOOTER_SEPARATOR,
+                                ^
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Draw.java:173: error: cannot find symbol
+          graphics.blitSprite(RenderPipelines.GUI_TEXTURED, !active ? BUTTON_DISABLED : (lit ? BUTTON_HIGHLIGHTED : BUTTON), x, y, width, height);
+                              ^
+    symbol:   variable RenderPipelines
+    location: class Draw
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Draw.java:177: error: cannot find symbol
+          graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SCROLLER_BACKGROUND, x, top, width, bottom - top);
+                              ^
+    symbol:   variable RenderPipelines
+    location: class Draw
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Draw.java:178: error: cannot find symbol
+          graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SCROLLER, x, thumbTop, width, thumbHeight);
+                              ^
+    symbol:   variable RenderPipelines
+    location: class Draw
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Draw.java:182: error: cannot find symbol
+          RenderPipeline pipeline = RenderPipelines.GUI_TEXTURED;
+          ^
+    symbol:   class RenderPipeline
+    location: class Draw
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Draw.java:182: error: cannot find symbol
+          RenderPipeline pipeline = RenderPipelines.GUI_TEXTURED;
+                                    ^
+    symbol:   variable RenderPipelines
+    location: class Draw
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Draw.java:199: error: cannot find symbol
+              RenderPipelines.GUI_TEXTURED,
+              ^
+    symbol:   variable RenderPipelines
+    location: class Draw
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/AdvancedScreen.java:302: error: visible has protected access in AbstractWidget
+              if (field.box().isFocused() && field.box().visible) {
+                                                        ^
+  /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/AdvancedScreen.java:375: error: visible has protected access in AbstractWidget
+              box.visible = visible;
+                 ^
+  Note: /home/runner/work/CoreProtectGUI-Fork/CoreProtectGUI-Fork/src/main/java/ua/cpg/Highlights.java uses or overrides a deprecated API.
+  Note: Recompile with -Xlint:deprecation for details.
+  Note: Some input files use unchecked or unsafe operations.
+  Note: Recompile with -Xlint:unchecked for details.
+  89 errors
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 33s
+2 actionable tasks: 2 executed

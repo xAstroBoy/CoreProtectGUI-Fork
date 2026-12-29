@@ -1,0 +1,1619 @@
+=== com.mojang.blaze3d.pipeline.RenderPipeline
+Compiled from "RenderPipeline.java"
+public class com.mojang.blaze3d.pipeline.RenderPipeline {
+  protected com.mojang.blaze3d.pipeline.RenderPipeline(net.minecraft.resources.Identifier, java.util.Map<com.mojang.renderpearl.api.pipeline.ShaderType, net.minecraft.resources.Identifier>, net.minecraft.client.renderer.ShaderDefines, java.util.Collection<com.mojang.renderpearl.api.pipeline.BindGroupLayout>, com.mojang.renderpearl.api.pipeline.ColorTargetState[], com.mojang.renderpearl.api.pipeline.DepthStencilState, com.mojang.renderpearl.api.pipeline.PolygonMode, boolean, com.mojang.blaze3d.vertex.VertexFormat[], com.mojang.renderpearl.api.pipeline.PrimitiveTopology, int);
+  public java.lang.String toString();
+  public com.mojang.renderpearl.api.pipeline.PolygonMode getPolygonMode();
+  public boolean isCull();
+  public java.util.List<com.mojang.renderpearl.api.pipeline.ColorTargetState> getColorTargetStates();
+  public com.mojang.renderpearl.api.pipeline.DepthStencilState getDepthStencilState();
+  public net.minecraft.resources.Identifier getLocation();
+  public java.util.List<com.mojang.blaze3d.vertex.VertexFormat> getVertexFormatBindings();
+  public com.mojang.blaze3d.vertex.VertexFormat getVertexFormatBinding(int);
+  public com.mojang.renderpearl.api.pipeline.PrimitiveTopology getPrimitiveTopology();
+  public java.util.Map<com.mojang.renderpearl.api.pipeline.ShaderType, net.minecraft.resources.Identifier> getShaders();
+  public net.minecraft.client.renderer.ShaderDefines getShaderDefines();
+  public java.util.List<com.mojang.renderpearl.api.pipeline.BindGroupLayout> getBindGroupLayouts();
+  public boolean wantsDepthTexture();
+  public int pushConstantSize();
+  public static com.mojang.blaze3d.pipeline.RenderPipeline$Builder builder(com.mojang.blaze3d.pipeline.RenderPipeline$Snippet...);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline fromSnippets(java.lang.String, com.mojang.blaze3d.pipeline.RenderPipeline$Snippet...);
+}
+=== com.mojang.renderpearl.api.pipeline.BindGroupLayout$Builder
+Compiled from "BindGroupLayout.java"
+public class com.mojang.renderpearl.api.pipeline.BindGroupLayout$Builder {
+  public com.mojang.renderpearl.api.pipeline.BindGroupLayout$Builder withUniform(java.lang.String, com.mojang.renderpearl.api.pipeline.UniformType);
+  public com.mojang.renderpearl.api.pipeline.BindGroupLayout$Builder withUniform(java.lang.String, com.mojang.renderpearl.api.pipeline.UniformType, com.mojang.renderpearl.api.GpuFormat);
+  public com.mojang.renderpearl.api.pipeline.BindGroupLayout build();
+}
+=== com.mojang.renderpearl.api.pipeline.BindGroupLayout$UniformDescription
+Compiled from "BindGroupLayout.java"
+public final class com.mojang.renderpearl.api.pipeline.BindGroupLayout$UniformDescription extends java.lang.Record {
+  public com.mojang.renderpearl.api.pipeline.BindGroupLayout$UniformDescription(java.lang.String, com.mojang.renderpearl.api.pipeline.UniformType);
+  public com.mojang.renderpearl.api.pipeline.BindGroupLayout$UniformDescription(java.lang.String, com.mojang.renderpearl.api.GpuFormat);
+  public com.mojang.renderpearl.api.pipeline.BindGroupLayout$UniformDescription(java.lang.String, com.mojang.renderpearl.api.pipeline.UniformType, com.mojang.renderpearl.api.GpuFormat);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public java.lang.String name();
+  public com.mojang.renderpearl.api.pipeline.UniformType type();
+  public com.mojang.renderpearl.api.GpuFormat gpuFormat();
+}
+=== com.mojang.renderpearl.api.pipeline.BindGroupLayout
+Compiled from "BindGroupLayout.java"
+public final class com.mojang.renderpearl.api.pipeline.BindGroupLayout extends java.lang.Record {
+  public com.mojang.renderpearl.api.pipeline.BindGroupLayout(java.util.List<com.mojang.renderpearl.api.pipeline.BindGroupLayout$UniformDescription>);
+  public static com.mojang.renderpearl.api.pipeline.BindGroupLayout$Builder builder();
+  public static java.util.List<com.mojang.renderpearl.api.pipeline.BindGroupLayout$UniformDescription> flattenUniforms(java.util.List<com.mojang.renderpearl.api.pipeline.BindGroupLayout>);
+  public static void ensureCompatible(java.util.List<com.mojang.renderpearl.api.pipeline.BindGroupLayout>);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public java.util.List<com.mojang.renderpearl.api.pipeline.BindGroupLayout$UniformDescription> uniforms();
+}
+=== com.mojang.renderpearl.api.pipeline.BlendEquation
+Compiled from "BlendEquation.java"
+public final class com.mojang.renderpearl.api.pipeline.BlendEquation extends java.lang.Record {
+  public com.mojang.renderpearl.api.pipeline.BlendEquation(com.mojang.renderpearl.api.pipeline.BlendFactor, com.mojang.renderpearl.api.pipeline.BlendFactor, com.mojang.renderpearl.api.pipeline.BlendOp);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public com.mojang.renderpearl.api.pipeline.BlendFactor sourceFactor();
+  public com.mojang.renderpearl.api.pipeline.BlendFactor destFactor();
+  public com.mojang.renderpearl.api.pipeline.BlendOp op();
+}
+=== com.mojang.renderpearl.api.pipeline.BlendFactor
+Compiled from "BlendFactor.java"
+public final class com.mojang.renderpearl.api.pipeline.BlendFactor extends java.lang.Enum<com.mojang.renderpearl.api.pipeline.BlendFactor> {
+  public static final com.mojang.renderpearl.api.pipeline.BlendFactor CONSTANT_ALPHA;
+  public static final com.mojang.renderpearl.api.pipeline.BlendFactor CONSTANT_COLOR;
+  public static final com.mojang.renderpearl.api.pipeline.BlendFactor DST_ALPHA;
+  public static final com.mojang.renderpearl.api.pipeline.BlendFactor DST_COLOR;
+  public static final com.mojang.renderpearl.api.pipeline.BlendFactor ONE;
+  public static final com.mojang.renderpearl.api.pipeline.BlendFactor ONE_MINUS_CONSTANT_ALPHA;
+  public static final com.mojang.renderpearl.api.pipeline.BlendFactor ONE_MINUS_CONSTANT_COLOR;
+  public static final com.mojang.renderpearl.api.pipeline.BlendFactor ONE_MINUS_DST_ALPHA;
+  public static final com.mojang.renderpearl.api.pipeline.BlendFactor ONE_MINUS_DST_COLOR;
+  public static final com.mojang.renderpearl.api.pipeline.BlendFactor ONE_MINUS_SRC_ALPHA;
+  public static final com.mojang.renderpearl.api.pipeline.BlendFactor ONE_MINUS_SRC_COLOR;
+  public static final com.mojang.renderpearl.api.pipeline.BlendFactor SRC_ALPHA;
+  public static final com.mojang.renderpearl.api.pipeline.BlendFactor SRC_ALPHA_SATURATE;
+  public static final com.mojang.renderpearl.api.pipeline.BlendFactor SRC_COLOR;
+  public static final com.mojang.renderpearl.api.pipeline.BlendFactor ZERO;
+  public static com.mojang.renderpearl.api.pipeline.BlendFactor[] values();
+  public static com.mojang.renderpearl.api.pipeline.BlendFactor valueOf(java.lang.String);
+}
+=== com.mojang.renderpearl.api.pipeline.BlendFunction
+Compiled from "BlendFunction.java"
+public final class com.mojang.renderpearl.api.pipeline.BlendFunction extends java.lang.Record {
+  public static final com.mojang.renderpearl.api.pipeline.BlendFunction LIGHTNING;
+  public static final com.mojang.renderpearl.api.pipeline.BlendFunction GLINT;
+  public static final com.mojang.renderpearl.api.pipeline.BlendFunction OVERLAY;
+  public static final com.mojang.renderpearl.api.pipeline.BlendFunction TRANSLUCENT;
+  public static final com.mojang.renderpearl.api.pipeline.BlendFunction TRANSLUCENT_PREMULTIPLIED_ALPHA;
+  public static final com.mojang.renderpearl.api.pipeline.BlendFunction ADDITIVE;
+  public static final com.mojang.renderpearl.api.pipeline.BlendFunction ENTITY_OUTLINE_BLIT;
+  public static final com.mojang.renderpearl.api.pipeline.BlendFunction INVERT;
+  public static final com.mojang.renderpearl.api.pipeline.BlendFunction MAX;
+  public com.mojang.renderpearl.api.pipeline.BlendFunction(com.mojang.renderpearl.api.pipeline.BlendFactor, com.mojang.renderpearl.api.pipeline.BlendFactor, com.mojang.renderpearl.api.pipeline.BlendOp, com.mojang.renderpearl.api.pipeline.BlendFactor, com.mojang.renderpearl.api.pipeline.BlendFactor, com.mojang.renderpearl.api.pipeline.BlendOp);
+  public com.mojang.renderpearl.api.pipeline.BlendFunction(com.mojang.renderpearl.api.pipeline.BlendFactor, com.mojang.renderpearl.api.pipeline.BlendFactor, com.mojang.renderpearl.api.pipeline.BlendFactor, com.mojang.renderpearl.api.pipeline.BlendFactor);
+  public com.mojang.renderpearl.api.pipeline.BlendFunction(com.mojang.renderpearl.api.pipeline.BlendEquation);
+  public com.mojang.renderpearl.api.pipeline.BlendFunction(com.mojang.renderpearl.api.pipeline.BlendFactor, com.mojang.renderpearl.api.pipeline.BlendFactor, com.mojang.renderpearl.api.pipeline.BlendOp);
+  public com.mojang.renderpearl.api.pipeline.BlendFunction(com.mojang.renderpearl.api.pipeline.BlendFactor, com.mojang.renderpearl.api.pipeline.BlendFactor);
+  public com.mojang.renderpearl.api.pipeline.BlendFunction(com.mojang.renderpearl.api.pipeline.BlendEquation, com.mojang.renderpearl.api.pipeline.BlendEquation);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public com.mojang.renderpearl.api.pipeline.BlendEquation color();
+  public com.mojang.renderpearl.api.pipeline.BlendEquation alpha();
+}
+=== com.mojang.renderpearl.api.pipeline.BlendOp
+Compiled from "BlendOp.java"
+public final class com.mojang.renderpearl.api.pipeline.BlendOp extends java.lang.Enum<com.mojang.renderpearl.api.pipeline.BlendOp> {
+  public static final com.mojang.renderpearl.api.pipeline.BlendOp ADD;
+  public static final com.mojang.renderpearl.api.pipeline.BlendOp SUBTRACT;
+  public static final com.mojang.renderpearl.api.pipeline.BlendOp REVERSE_SUBTRACT;
+  public static final com.mojang.renderpearl.api.pipeline.BlendOp MIN;
+  public static final com.mojang.renderpearl.api.pipeline.BlendOp MAX;
+  public static com.mojang.renderpearl.api.pipeline.BlendOp[] values();
+  public static com.mojang.renderpearl.api.pipeline.BlendOp valueOf(java.lang.String);
+}
+=== com.mojang.renderpearl.api.pipeline.ColorTargetState$WriteMask
+Compiled from "ColorTargetState.java"
+public interface com.mojang.renderpearl.api.pipeline.ColorTargetState$WriteMask extends java.lang.annotation.Annotation {
+}
+=== com.mojang.renderpearl.api.pipeline.ColorTargetState
+Compiled from "ColorTargetState.java"
+public final class com.mojang.renderpearl.api.pipeline.ColorTargetState extends java.lang.Record {
+  public static final int WRITE_RED;
+  public static final int WRITE_GREEN;
+  public static final int WRITE_BLUE;
+  public static final int WRITE_ALPHA;
+  public static final int WRITE_COLOR;
+  public static final int WRITE_ALL;
+  public static final int WRITE_NONE;
+  public static final com.mojang.renderpearl.api.pipeline.ColorTargetState DEFAULT;
+  public static final int MAX_COLOR_TARGETS;
+  public com.mojang.renderpearl.api.pipeline.ColorTargetState(com.mojang.renderpearl.api.pipeline.BlendFunction);
+  public com.mojang.renderpearl.api.pipeline.ColorTargetState(java.util.Optional<com.mojang.renderpearl.api.pipeline.BlendFunction>, int);
+  public boolean writeRed();
+  public boolean writeGreen();
+  public boolean writeBlue();
+  public boolean writeAlpha();
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public java.util.Optional<com.mojang.renderpearl.api.pipeline.BlendFunction> blendFunction();
+  public int writeMask();
+}
+=== com.mojang.renderpearl.api.pipeline.CompareOp
+Compiled from "CompareOp.java"
+public final class com.mojang.renderpearl.api.pipeline.CompareOp extends java.lang.Enum<com.mojang.renderpearl.api.pipeline.CompareOp> {
+  public static final com.mojang.renderpearl.api.pipeline.CompareOp ALWAYS_PASS;
+  public static final com.mojang.renderpearl.api.pipeline.CompareOp LESS_THAN;
+  public static final com.mojang.renderpearl.api.pipeline.CompareOp LESS_THAN_OR_EQUAL;
+  public static final com.mojang.renderpearl.api.pipeline.CompareOp EQUAL;
+  public static final com.mojang.renderpearl.api.pipeline.CompareOp NOT_EQUAL;
+  public static final com.mojang.renderpearl.api.pipeline.CompareOp GREATER_THAN_OR_EQUAL;
+  public static final com.mojang.renderpearl.api.pipeline.CompareOp GREATER_THAN;
+  public static final com.mojang.renderpearl.api.pipeline.CompareOp NEVER_PASS;
+  public static com.mojang.renderpearl.api.pipeline.CompareOp[] values();
+  public static com.mojang.renderpearl.api.pipeline.CompareOp valueOf(java.lang.String);
+}
+=== com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline$CreateInfo$AttribBinding
+Compiled from "CompiledRenderPipeline.java"
+public final class com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline$CreateInfo$AttribBinding extends java.lang.Record {
+  public com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline$CreateInfo$AttribBinding(int, int, int, com.mojang.renderpearl.api.GpuFormat);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public int bufferSlot();
+  public int location();
+  public int offset();
+  public com.mojang.renderpearl.api.GpuFormat format();
+}
+=== com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline$CreateInfo$Uniform
+Compiled from "CompiledRenderPipeline.java"
+public final class com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline$CreateInfo$Uniform extends java.lang.Record {
+  public com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline$CreateInfo$Uniform(java.lang.String, int, int, com.mojang.renderpearl.api.pipeline.UniformType, com.mojang.renderpearl.api.GpuFormat);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public java.lang.String name();
+  public int inputAttachmentIndex();
+  public int binding();
+  public com.mojang.renderpearl.api.pipeline.UniformType type();
+  public com.mojang.renderpearl.api.GpuFormat gpuFormat();
+}
+=== com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline$CreateInfo$VertexBuffer
+Compiled from "CompiledRenderPipeline.java"
+public final class com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline$CreateInfo$VertexBuffer extends java.lang.Record {
+  public com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline$CreateInfo$VertexBuffer(int, int, int);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public int bufferSlot();
+  public int stride();
+  public int stepRate();
+}
+=== com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline$CreateInfo
+Compiled from "CompiledRenderPipeline.java"
+public final class com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline$CreateInfo extends java.lang.Record {
+  public static int MIN_VERTEX_STRIDE_ALIGNMENT;
+  public static int MAX_VERTEX_BUFFERS;
+  public static int MAX_VERTEX_ATTRIBS;
+  public com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline$CreateInfo(java.lang.String, java.util.List<com.mojang.renderpearl.api.pipeline.SpvModule>, java.util.List<com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline$CreateInfo$VertexBuffer>, java.util.List<com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline$CreateInfo$AttribBinding>, java.util.List<com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline$CreateInfo$Uniform>, int, com.mojang.renderpearl.api.pipeline.DepthStencilState, com.mojang.renderpearl.api.pipeline.PolygonMode, boolean, java.util.List<com.mojang.renderpearl.api.pipeline.ColorTargetState>, com.mojang.renderpearl.api.pipeline.PrimitiveTopology, com.mojang.renderpearl.api.pipeline.RenderPassLayout$Subpass);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public java.lang.String name();
+  public java.util.List<com.mojang.renderpearl.api.pipeline.SpvModule> shaders();
+  public java.util.List<com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline$CreateInfo$VertexBuffer> vertexBuffers();
+  public java.util.List<com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline$CreateInfo$AttribBinding> attribBindings();
+  public java.util.List<com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline$CreateInfo$Uniform> uniforms();
+  public int pushConstantsSize();
+  public com.mojang.renderpearl.api.pipeline.DepthStencilState depthStencilState();
+  public com.mojang.renderpearl.api.pipeline.PolygonMode polygonMode();
+  public boolean cull();
+  public java.util.List<com.mojang.renderpearl.api.pipeline.ColorTargetState> colorTargetStates();
+  public com.mojang.renderpearl.api.pipeline.PrimitiveTopology primitiveTopology();
+  public com.mojang.renderpearl.api.pipeline.RenderPassLayout$Subpass subpass();
+}
+=== com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline$Pending
+Compiled from "CompiledRenderPipeline.java"
+public interface com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline$Pending {
+  public static final com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline$Pending NULL;
+  public abstract com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline finishCompile();
+}
+=== com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline
+Compiled from "CompiledRenderPipeline.java"
+public interface com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline extends com.mojang.renderpearl.util.UncheckedAutoCloseable {
+  public abstract boolean isClosed();
+}
+=== com.mojang.renderpearl.api.pipeline.DepthStencilState
+Compiled from "DepthStencilState.java"
+public final class com.mojang.renderpearl.api.pipeline.DepthStencilState extends java.lang.Record {
+  public static final com.mojang.renderpearl.api.pipeline.DepthStencilState DEFAULT;
+  public com.mojang.renderpearl.api.pipeline.DepthStencilState(com.mojang.renderpearl.api.pipeline.StencilTest);
+  public com.mojang.renderpearl.api.pipeline.DepthStencilState(com.mojang.renderpearl.api.pipeline.CompareOp, boolean);
+  public com.mojang.renderpearl.api.pipeline.DepthStencilState(com.mojang.renderpearl.api.pipeline.CompareOp, boolean, float, float);
+  public com.mojang.renderpearl.api.pipeline.DepthStencilState(com.mojang.renderpearl.api.pipeline.CompareOp, boolean, com.mojang.renderpearl.api.pipeline.StencilTest);
+  public com.mojang.renderpearl.api.pipeline.DepthStencilState(com.mojang.renderpearl.api.pipeline.CompareOp, boolean, float, float, com.mojang.renderpearl.api.pipeline.StencilTest);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public com.mojang.renderpearl.api.pipeline.CompareOp depthTest();
+  public boolean writeDepth();
+  public float depthBiasScaleFactor();
+  public float depthBiasConstant();
+  public com.mojang.renderpearl.api.pipeline.StencilTest stencilTest();
+}
+=== com.mojang.renderpearl.api.pipeline.IndexType
+Compiled from "IndexType.java"
+public final class com.mojang.renderpearl.api.pipeline.IndexType extends java.lang.Enum<com.mojang.renderpearl.api.pipeline.IndexType> {
+  public static final com.mojang.renderpearl.api.pipeline.IndexType SHORT;
+  public static final com.mojang.renderpearl.api.pipeline.IndexType INT;
+  public final int bytes;
+  public static com.mojang.renderpearl.api.pipeline.IndexType[] values();
+  public static com.mojang.renderpearl.api.pipeline.IndexType valueOf(java.lang.String);
+  public static com.mojang.renderpearl.api.pipeline.IndexType least(int);
+}
+=== com.mojang.renderpearl.api.pipeline.PolygonMode
+Compiled from "PolygonMode.java"
+public final class com.mojang.renderpearl.api.pipeline.PolygonMode extends java.lang.Enum<com.mojang.renderpearl.api.pipeline.PolygonMode> {
+  public static final com.mojang.renderpearl.api.pipeline.PolygonMode FILL;
+  public static final com.mojang.renderpearl.api.pipeline.PolygonMode WIREFRAME;
+  public static com.mojang.renderpearl.api.pipeline.PolygonMode[] values();
+  public static com.mojang.renderpearl.api.pipeline.PolygonMode valueOf(java.lang.String);
+}
+=== com.mojang.renderpearl.api.pipeline.PrimitiveTopology
+Compiled from "PrimitiveTopology.java"
+public final class com.mojang.renderpearl.api.pipeline.PrimitiveTopology extends java.lang.Enum<com.mojang.renderpearl.api.pipeline.PrimitiveTopology> {
+  public static final com.mojang.renderpearl.api.pipeline.PrimitiveTopology LINES;
+  public static final com.mojang.renderpearl.api.pipeline.PrimitiveTopology DEBUG_LINES;
+  public static final com.mojang.renderpearl.api.pipeline.PrimitiveTopology DEBUG_LINE_STRIP;
+  public static final com.mojang.renderpearl.api.pipeline.PrimitiveTopology POINTS;
+  public static final com.mojang.renderpearl.api.pipeline.PrimitiveTopology TRIANGLES;
+  public static final com.mojang.renderpearl.api.pipeline.PrimitiveTopology TRIANGLE_STRIP;
+  public static final com.mojang.renderpearl.api.pipeline.PrimitiveTopology TRIANGLE_FAN;
+  public static final com.mojang.renderpearl.api.pipeline.PrimitiveTopology QUADS;
+  public final int primitiveLength;
+  public final int primitiveStride;
+  public final boolean connectedPrimitives;
+  public static com.mojang.renderpearl.api.pipeline.PrimitiveTopology[] values();
+  public static com.mojang.renderpearl.api.pipeline.PrimitiveTopology valueOf(java.lang.String);
+  public int indexCount(int);
+}
+=== com.mojang.renderpearl.api.pipeline.RenderPassLayout$Builder$Attachment
+Compiled from "RenderPassLayout.java"
+public final class com.mojang.renderpearl.api.pipeline.RenderPassLayout$Builder$Attachment extends java.lang.Record {
+  public com.mojang.renderpearl.api.pipeline.RenderPassLayout$Builder$Attachment(com.mojang.renderpearl.api.GpuFormat);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public com.mojang.renderpearl.api.GpuFormat format();
+}
+=== com.mojang.renderpearl.api.pipeline.RenderPassLayout$Builder$Subpass
+Compiled from "RenderPassLayout.java"
+public class com.mojang.renderpearl.api.pipeline.RenderPassLayout$Builder$Subpass {
+  public com.mojang.renderpearl.api.pipeline.RenderPassLayout$Builder$Subpass(com.mojang.renderpearl.api.pipeline.RenderPassLayout$Builder, java.lang.String, int);
+  public int index();
+  public com.mojang.renderpearl.api.pipeline.RenderPassLayout$Builder$Subpass withInputAttachments(java.util.List<com.mojang.renderpearl.api.pipeline.RenderPassLayout$Builder$Attachment>);
+  public com.mojang.renderpearl.api.pipeline.RenderPassLayout$Builder$Subpass withInputAttachment(com.mojang.renderpearl.api.pipeline.RenderPassLayout$Builder$Attachment);
+  public com.mojang.renderpearl.api.pipeline.RenderPassLayout$Builder$Subpass withInputAttachment(com.mojang.renderpearl.api.pipeline.RenderPassLayout$Builder$Attachment, int);
+  public com.mojang.renderpearl.api.pipeline.RenderPassLayout$Builder$Subpass withColorAttachments(java.util.List<com.mojang.renderpearl.api.pipeline.RenderPassLayout$Builder$Attachment>);
+  public com.mojang.renderpearl.api.pipeline.RenderPassLayout$Builder$Subpass withColorAttachment(com.mojang.renderpearl.api.pipeline.RenderPassLayout$Builder$Attachment);
+  public com.mojang.renderpearl.api.pipeline.RenderPassLayout$Builder$Subpass withColorAttachment(com.mojang.renderpearl.api.pipeline.RenderPassLayout$Builder$Attachment, int);
+  public com.mojang.renderpearl.api.pipeline.RenderPassLayout$Builder$Subpass withDepthAttachment(com.mojang.renderpearl.api.pipeline.RenderPassLayout$Builder$Attachment);
+}
+=== com.mojang.renderpearl.api.pipeline.RenderPassLayout$Builder
+Compiled from "RenderPassLayout.java"
+public class com.mojang.renderpearl.api.pipeline.RenderPassLayout$Builder {
+  public com.mojang.renderpearl.api.pipeline.RenderPassLayout$Builder(java.lang.String);
+  public com.mojang.renderpearl.api.pipeline.RenderPassLayout build();
+  public com.mojang.renderpearl.api.pipeline.RenderPassLayout$Builder$Attachment withAttachment(com.mojang.renderpearl.api.GpuFormat);
+  public java.util.List<com.mojang.renderpearl.api.pipeline.RenderPassLayout$Builder$Attachment> withAttachments(com.mojang.renderpearl.api.GpuFormat, int);
+  public com.mojang.renderpearl.api.pipeline.RenderPassLayout$Builder$Subpass withSubpass(java.lang.String);
+}
+=== com.mojang.renderpearl.api.pipeline.RenderPassLayout$Subpass
+Compiled from "RenderPassLayout.java"
+public class com.mojang.renderpearl.api.pipeline.RenderPassLayout$Subpass {
+  public java.lang.String name();
+  public com.mojang.renderpearl.api.pipeline.RenderPassLayout renderPassLayout();
+  public int index();
+  public it.unimi.dsi.fastutil.bytes.ByteList inputAttachments();
+  public it.unimi.dsi.fastutil.bytes.ByteList colorAttachments();
+  public int depthStencilAttachment();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+}
+=== com.mojang.renderpearl.api.pipeline.RenderPassLayout
+Compiled from "RenderPassLayout.java"
+public class com.mojang.renderpearl.api.pipeline.RenderPassLayout {
+  public static final int MAXIMUM_ATTACHMENTS;
+  public static final int MAXIMUM_SUBPASSES;
+  public static final int MAX_COLOR_ATTACHMENTS;
+  public static final int MAX_INPUT_ATTACHMENTS;
+  public static final int ATTACHMENT_UNUSED;
+  public static com.mojang.renderpearl.api.pipeline.RenderPassLayout$Builder builder(java.lang.String);
+  public static com.mojang.renderpearl.api.pipeline.RenderPassLayout simple(java.lang.String, com.mojang.renderpearl.api.GpuFormat, int);
+  public static com.mojang.renderpearl.api.pipeline.RenderPassLayout simple(java.lang.String, com.mojang.renderpearl.api.GpuFormat, int, com.mojang.renderpearl.api.GpuFormat);
+  public static com.mojang.renderpearl.api.pipeline.RenderPassLayout simple(java.lang.String, com.mojang.renderpearl.api.GpuFormat, com.mojang.renderpearl.api.GpuFormat...);
+  public java.lang.String name();
+  public java.util.List<com.mojang.renderpearl.api.GpuFormat> attachmentFormats();
+  public java.util.List<com.mojang.renderpearl.api.pipeline.RenderPassLayout$Subpass> subpasses();
+  public com.mojang.renderpearl.api.pipeline.RenderPassLayout$Subpass subpass(int);
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+}
+=== com.mojang.renderpearl.api.pipeline.ShaderType
+Compiled from "ShaderType.java"
+public final class com.mojang.renderpearl.api.pipeline.ShaderType extends java.lang.Enum<com.mojang.renderpearl.api.pipeline.ShaderType> {
+  public static final com.mojang.renderpearl.api.pipeline.ShaderType VERTEX;
+  public static final com.mojang.renderpearl.api.pipeline.ShaderType FRAGMENT;
+  public static com.mojang.renderpearl.api.pipeline.ShaderType[] values();
+  public static com.mojang.renderpearl.api.pipeline.ShaderType valueOf(java.lang.String);
+  public java.lang.String getName();
+  public java.lang.String getExtension();
+}
+=== com.mojang.renderpearl.api.pipeline.SpvModule$Reflection$Descriptor
+Compiled from "SpvModule.java"
+public interface com.mojang.renderpearl.api.pipeline.SpvModule$Reflection$Descriptor {
+  public abstract java.lang.String name();
+  public abstract com.mojang.renderpearl.api.pipeline.SpvModule$Reflection$Type type();
+  public abstract int resourceType();
+  public abstract int descriptorSetIndex();
+  public abstract void descriptorSetIndex(int);
+  public abstract int binding();
+  public abstract void binding(int);
+  public abstract int inputAttachmentIndex();
+}
+=== com.mojang.renderpearl.api.pipeline.SpvModule$Reflection$InterfaceVariable
+Compiled from "SpvModule.java"
+public interface com.mojang.renderpearl.api.pipeline.SpvModule$Reflection$InterfaceVariable {
+  public abstract java.lang.String name();
+  public abstract com.mojang.renderpearl.api.pipeline.SpvModule$Reflection$Type type();
+  public abstract int location();
+  public abstract void location(int);
+  public default boolean hasDecoration(int);
+  public abstract int decoration(int);
+}
+=== com.mojang.renderpearl.api.pipeline.SpvModule$Reflection$PushConstant
+Compiled from "SpvModule.java"
+public interface com.mojang.renderpearl.api.pipeline.SpvModule$Reflection$PushConstant {
+  public abstract int size();
+}
+=== com.mojang.renderpearl.api.pipeline.SpvModule$Reflection$Type
+Compiled from "SpvModule.java"
+public interface com.mojang.renderpearl.api.pipeline.SpvModule$Reflection$Type {
+  public abstract int baseType();
+  public abstract int dimensions();
+  public abstract int vectorSize();
+  public abstract int arrayDimensions();
+  public abstract int arrayLength(int);
+}
+=== com.mojang.renderpearl.api.pipeline.SpvModule$Reflection
+Compiled from "SpvModule.java"
+public interface com.mojang.renderpearl.api.pipeline.SpvModule$Reflection {
+  public abstract java.util.List<com.mojang.renderpearl.api.pipeline.SpvModule$Reflection$InterfaceVariable> inputs();
+  public abstract java.util.List<com.mojang.renderpearl.api.pipeline.SpvModule$Reflection$InterfaceVariable> outputs();
+  public abstract java.util.List<com.mojang.renderpearl.api.pipeline.SpvModule$Reflection$Descriptor> descriptors(int);
+  public abstract java.util.List<com.mojang.renderpearl.api.pipeline.SpvModule$Reflection$Descriptor> descriptors();
+  public abstract java.util.List<com.mojang.renderpearl.api.pipeline.SpvModule$Reflection$PushConstant> pushConstants();
+}
+=== com.mojang.renderpearl.api.pipeline.SpvModule
+Compiled from "SpvModule.java"
+public interface com.mojang.renderpearl.api.pipeline.SpvModule extends com.mojang.renderpearl.util.UncheckedAutoCloseable {
+  public abstract java.lang.String name();
+  public abstract java.nio.ByteBuffer spv();
+  public abstract com.mojang.renderpearl.api.pipeline.ShaderType type();
+  public abstract java.lang.String entryPoint();
+  public abstract com.mojang.renderpearl.api.pipeline.SpvModule$Reflection reflect() throws com.mojang.renderpearl.util.ShaderCompileException;
+  public abstract com.mojang.renderpearl.api.pipeline.SpvModule$Reflection getReflectionInfoIfAvailable();
+}
+=== com.mojang.renderpearl.api.pipeline.StencilTest$Op
+Compiled from "StencilTest.java"
+public final class com.mojang.renderpearl.api.pipeline.StencilTest$Op extends java.lang.Enum<com.mojang.renderpearl.api.pipeline.StencilTest$Op> {
+  public static final com.mojang.renderpearl.api.pipeline.StencilTest$Op KEEP;
+  public static final com.mojang.renderpearl.api.pipeline.StencilTest$Op ZERO;
+  public static final com.mojang.renderpearl.api.pipeline.StencilTest$Op REPLACE;
+  public static final com.mojang.renderpearl.api.pipeline.StencilTest$Op INCREMENT_CLAMP;
+  public static final com.mojang.renderpearl.api.pipeline.StencilTest$Op DECREEMENT_CLAMP;
+  public static final com.mojang.renderpearl.api.pipeline.StencilTest$Op INVERT;
+  public static final com.mojang.renderpearl.api.pipeline.StencilTest$Op INCREMENT_WRAP;
+  public static final com.mojang.renderpearl.api.pipeline.StencilTest$Op DECREMENT_WRAP;
+  public static com.mojang.renderpearl.api.pipeline.StencilTest$Op[] values();
+  public static com.mojang.renderpearl.api.pipeline.StencilTest$Op valueOf(java.lang.String);
+}
+=== com.mojang.renderpearl.api.pipeline.StencilTest$PerFace
+Compiled from "StencilTest.java"
+public final class com.mojang.renderpearl.api.pipeline.StencilTest$PerFace extends java.lang.Record {
+  public com.mojang.renderpearl.api.pipeline.StencilTest$PerFace(com.mojang.renderpearl.api.pipeline.StencilTest$Op, com.mojang.renderpearl.api.pipeline.StencilTest$Op, com.mojang.renderpearl.api.pipeline.StencilTest$Op, com.mojang.renderpearl.api.pipeline.CompareOp, byte, byte, byte);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public com.mojang.renderpearl.api.pipeline.StencilTest$Op fail();
+  public com.mojang.renderpearl.api.pipeline.StencilTest$Op pass();
+  public com.mojang.renderpearl.api.pipeline.StencilTest$Op depthFail();
+  public com.mojang.renderpearl.api.pipeline.CompareOp compare();
+  public byte compareMask();
+  public byte writeMask();
+  public byte reference();
+}
+=== com.mojang.renderpearl.api.pipeline.StencilTest
+Compiled from "StencilTest.java"
+public final class com.mojang.renderpearl.api.pipeline.StencilTest extends java.lang.Record {
+  public com.mojang.renderpearl.api.pipeline.StencilTest(com.mojang.renderpearl.api.pipeline.StencilTest$PerFace, com.mojang.renderpearl.api.pipeline.StencilTest$PerFace);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public com.mojang.renderpearl.api.pipeline.StencilTest$PerFace front();
+  public com.mojang.renderpearl.api.pipeline.StencilTest$PerFace back();
+}
+=== com.mojang.renderpearl.api.pipeline.UniformType
+Compiled from "UniformType.java"
+public final class com.mojang.renderpearl.api.pipeline.UniformType extends java.lang.Enum<com.mojang.renderpearl.api.pipeline.UniformType> {
+  public static final com.mojang.renderpearl.api.pipeline.UniformType COMBINED_IMAGE_SAMPLER;
+  public static final com.mojang.renderpearl.api.pipeline.UniformType UNIFORM_BUFFER;
+  public static final com.mojang.renderpearl.api.pipeline.UniformType TEXEL_BUFFER;
+  public static final com.mojang.renderpearl.api.pipeline.UniformType INPUT_ATTACHMENT;
+  public static com.mojang.renderpearl.api.pipeline.UniformType[] values();
+  public static com.mojang.renderpearl.api.pipeline.UniformType valueOf(java.lang.String);
+}
+=== com.mojang.renderpearl.api.pipeline.package-info
+Compiled from "package-info.java"
+interface com.mojang.renderpearl.api.pipeline.package-info {
+}
+=== com.mojang.renderpearl.backend.api.BackendRenderPipeline
+Compiled from "BackendRenderPipeline.java"
+public interface com.mojang.renderpearl.backend.api.BackendRenderPipeline extends com.mojang.renderpearl.util.UncheckedAutoCloseable {
+  public abstract boolean isClosed();
+}
+=== com.mojang.renderpearl.backend.opengl.GlRenderPipeline
+Compiled from "GlRenderPipeline.java"
+public final class com.mojang.renderpearl.backend.opengl.GlRenderPipeline implements com.mojang.renderpearl.backend.api.BackendRenderPipeline {
+  public boolean isClosed();
+  public void close();
+  public com.mojang.renderpearl.backend.opengl.GlProgram program();
+  public com.mojang.renderpearl.backend.opengl.VertexArray vertexArray();
+  public void bind();
+  public int primitiveTopology();
+}
+=== com.mojang.renderpearl.backend.vulkan.VulkanRenderPipeline
+Compiled from "VulkanRenderPipeline.java"
+public final class com.mojang.renderpearl.backend.vulkan.VulkanRenderPipeline implements com.mojang.renderpearl.backend.api.BackendRenderPipeline,com.mojang.renderpearl.backend.vulkan.Destroyable {
+  public com.mojang.renderpearl.backend.vulkan.VulkanRenderPipeline(com.mojang.renderpearl.backend.vulkan.VulkanDevice, long, long, long, it.unimi.dsi.fastutil.longs.LongList, java.util.List<com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline$CreateInfo$Uniform>);
+  public boolean isClosed();
+  public void close();
+  public static com.mojang.renderpearl.backend.vulkan.VulkanRenderPipeline compile(com.mojang.renderpearl.backend.vulkan.VulkanDevice, com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline$CreateInfo);
+  public void destroy();
+  public com.mojang.renderpearl.backend.vulkan.VulkanDevice device();
+  public long vkPipeline();
+  public long pipelineLayout();
+  public long descriptorSetLayout();
+  public java.util.List<com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline$CreateInfo$Uniform> uniforms();
+  public int maxUniformBinding();
+}
+=== com.mojang.renderpearl.frontend.FrontendRenderPipeline
+Compiled from "FrontendRenderPipeline.java"
+public final class com.mojang.renderpearl.frontend.FrontendRenderPipeline extends java.lang.Record implements com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline {
+  public com.mojang.renderpearl.frontend.FrontendRenderPipeline(java.lang.String, com.mojang.renderpearl.backend.api.BackendRenderPipeline, it.unimi.dsi.fastutil.ints.IntList, it.unimi.dsi.fastutil.objects.Object2IntMap<java.lang.String>, java.util.List<com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline$CreateInfo$Uniform>, java.util.List<com.mojang.renderpearl.api.pipeline.ColorTargetState>, boolean, int, com.mojang.renderpearl.api.pipeline.RenderPassLayout$Subpass);
+  public boolean isClosed();
+  public void close();
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public java.lang.String name();
+  public com.mojang.renderpearl.backend.api.BackendRenderPipeline backendRenderPipeline();
+  public it.unimi.dsi.fastutil.ints.IntList usedVertexBufferSlots();
+  public it.unimi.dsi.fastutil.objects.Object2IntMap<java.lang.String> uniformIndices();
+  public java.util.List<com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline$CreateInfo$Uniform> uniforms();
+  public java.util.List<com.mojang.renderpearl.api.pipeline.ColorTargetState> colorTargetStates();
+  public boolean wantsDepthTexture();
+  public int pushConstantSize();
+  public com.mojang.renderpearl.api.pipeline.RenderPassLayout$Subpass subpass();
+}
+=== net.minecraft.client.Minecraft
+Compiled from "Minecraft.java"
+public class net.minecraft.client.Minecraft extends net.minecraft.util.thread.ReentrantBlockableEventLoop<java.lang.Runnable> implements com.mojang.blaze3d.platform.WindowEventHandler {
+  public static final net.minecraft.resources.Identifier DEFAULT_FONT;
+  public static final java.lang.String UPDATE_DRIVERS_ADVICE;
+  public final net.minecraft.client.renderer.extract.LevelExtractor levelExtractor;
+  public final net.minecraft.client.renderer.LevelRenderer levelRenderer;
+  public final net.minecraft.client.particle.ParticleEngine particleEngine;
+  public final net.minecraft.client.gui.Font font;
+  public final net.minecraft.client.gui.Font fontFilterFishy;
+  public final net.minecraft.client.renderer.GameRenderer gameRenderer;
+  public final net.minecraft.client.gui.Gui gui;
+  public final net.minecraft.client.Options options;
+  public final net.minecraft.client.gui.components.debug.DebugScreenEntryList debugEntries;
+  public final net.minecraft.client.MouseHandler mouseHandler;
+  public final net.minecraft.client.KeyboardHandler keyboardHandler;
+  public final java.io.File gameDirectory;
+  public net.minecraft.client.multiplayer.MultiPlayerGameMode gameMode;
+  public net.minecraft.client.multiplayer.ClientLevel level;
+  public net.minecraft.client.player.LocalPlayer player;
+  public net.minecraft.world.entity.Entity crosshairPickEntity;
+  public net.minecraft.world.phys.HitResult hitResult;
+  protected int missTime;
+  public boolean multiDrawIndirect;
+  public boolean wireframe;
+  public boolean smartCull;
+  public net.minecraft.client.Minecraft(net.minecraft.client.main.GameConfig);
+  public boolean hasShiftDown();
+  public boolean hasControlDown();
+  public boolean hasAltDown();
+  public boolean isGameLoadFinished();
+  public void updateTitle();
+  public boolean isOfflineDeveloperMode();
+  public static net.minecraft.util.ModCheck checkModStatus();
+  public void clearResourcePacksOnError(java.lang.Throwable, net.minecraft.network.chat.Component, net.minecraft.client.GameLoadCookie);
+  public void triggerResourcePackRecovery(java.lang.Exception);
+  public void run();
+  public java.lang.String getLaunchedVersion();
+  public void delayCrash(net.minecraft.CrashReport);
+  public void emergencySaveAndCrash(net.minecraft.CrashReport);
+  public static void saveReport(java.io.File, net.minecraft.CrashReport);
+  public static int saveReport(java.io.File, net.minecraft.CrashReport, int);
+  public static void crash(net.minecraft.client.Minecraft, java.io.File, net.minecraft.CrashReport, int);
+  public static int saveReportAndShutdownSoundManager(net.minecraft.client.Minecraft, java.io.File, net.minecraft.CrashReport, int);
+  public boolean isEnforceUnicode();
+  public java.util.concurrent.CompletableFuture<java.lang.Void> reloadResourcePacks();
+  public net.minecraft.world.level.storage.LevelStorageSource getLevelSource();
+  public void exitWorldAndClose();
+  public void close();
+  public void renderFrame(boolean);
+  public void framebufferSizeChanged();
+  public void resizeGui();
+  public void cursorEntered();
+  public void fullscreenStateChanged(boolean);
+  public int getFps();
+  public long getFrameTimeNs();
+  public void sendLowDiskSpaceWarning();
+  public boolean debugClientMetricsStart(java.util.function.Consumer<net.minecraft.network.chat.Component>);
+  public void stop();
+  public boolean isRunning();
+  public void pauseGame(boolean);
+  public net.minecraft.client.sounds.MusicManager getMusicManager();
+  public void tick();
+  public boolean isMultiplayerServer();
+  public net.minecraft.client.telemetry.ClientTelemetryManager getTelemetryManager();
+  public net.minecraft.util.profiling.metrics.profiling.MetricsRecorder getMetricsRecorder();
+  public double getGpuUtilization();
+  public net.minecraft.client.multiplayer.ProfileKeyPairManager getProfileKeyPairManager();
+  public net.minecraft.client.gui.screens.worldselection.WorldOpenFlows createWorldOpenFlows();
+  public void doWorldLoad(net.minecraft.world.level.storage.LevelStorageSource$LevelStorageAccess, net.minecraft.server.packs.repository.PackRepository, net.minecraft.server.WorldStem, java.util.Optional<net.minecraft.world.level.gamerules.GameRules>, boolean);
+  public void setLevel(net.minecraft.client.multiplayer.ClientLevel);
+  public void disconnectFromWorld(net.minecraft.network.chat.Component);
+  public void disconnectWithSavingScreen();
+  public void disconnectWithProgressScreen();
+  public void disconnectWithProgressScreen(boolean);
+  public void disconnect(net.minecraft.client.gui.screens.Screen, boolean);
+  public void disconnect(net.minecraft.client.gui.screens.Screen, boolean, boolean);
+  public void clearDownloadedResourcePacks();
+  public void clearClientLevel(net.minecraft.client.gui.screens.Screen);
+  public void setScreenAndShow(net.minecraft.client.gui.screens.Screen);
+  public boolean telemetryOptInExtra();
+  public boolean extraTelemetryAvailable();
+  public boolean allowsTelemetry();
+  public boolean allowsMultiplayer();
+  public boolean allowsRealms();
+  public boolean friendsEnabled();
+  public boolean handleGlobalKeyPress(com.mojang.blaze3d.platform.InputConstants$Key, boolean);
+  public boolean allowFriendRequests();
+  public boolean allowChatOnlyWithFriend();
+  public com.mojang.authlib.minecraft.BanDetails multiplayerBan();
+  public boolean isNameBanned();
+  public boolean isBlocked(java.util.UUID);
+  public boolean isFriendOnlyRestricted(java.util.UUID);
+  public net.minecraft.client.multiplayer.chat.ChatAbilities computeChatAbilities();
+  public final boolean isDemo();
+  public final boolean canSwitchGameMode();
+  public boolean canUseRestrictedDebugFeatures();
+  public net.minecraft.client.multiplayer.ClientPacketListener getConnection();
+  public net.minecraft.CrashReport fillReport(net.minecraft.CrashReport);
+  public static void fillReport(net.minecraft.client.Minecraft, net.minecraft.client.resources.language.LanguageManager, java.lang.String, net.minecraft.client.Options, net.minecraft.CrashReport);
+  public static net.minecraft.client.Minecraft getInstance();
+  public java.util.concurrent.CompletableFuture<java.lang.Void> delayTextureReload();
+  public void updateReportEnvironment(net.minecraft.client.multiplayer.chat.report.ReportEnvironment);
+  public net.minecraft.client.multiplayer.ServerData getCurrentServer();
+  public boolean isLocalServer();
+  public boolean hasSingleplayerServer();
+  public net.minecraft.client.server.IntegratedServer getSingleplayerServer();
+  public boolean isLocalPlayer(java.util.UUID);
+  public net.minecraft.client.User getUser();
+  public com.mojang.authlib.services.ProfileResult getProfileResult();
+  public com.mojang.authlib.GameProfile getGameProfile();
+  public java.net.Proxy getProxy();
+  public net.minecraft.client.renderer.texture.TextureManager getTextureManager();
+  public net.minecraft.client.renderer.ShaderManager getShaderManager();
+  public net.minecraft.server.packs.resources.ResourceManager getResourceManager();
+  public net.minecraft.server.packs.repository.PackRepository getResourcePackRepository();
+  public net.minecraft.server.packs.VanillaPackResources getVanillaPackResources();
+  public net.minecraft.client.resources.server.DownloadedPackSource getDownloadedPackSource();
+  public java.nio.file.Path getResourcePackDirectory();
+  public net.minecraft.client.resources.language.LanguageManager getLanguageManager();
+  public boolean isPaused();
+  public net.minecraft.client.renderer.GpuWarnlistManager getGpuWarnlistManager();
+  public net.minecraft.client.sounds.SoundManager getSoundManager();
+  public net.minecraft.sounds.Music getSituationalMusic();
+  public float getMusicVolume();
+  public net.minecraft.server.Services services();
+  public net.minecraft.client.resources.SkinManager getSkinManager();
+  public net.minecraft.world.entity.Entity getCameraEntity();
+  public void setCameraEntity(net.minecraft.world.entity.Entity);
+  public boolean shouldEntityAppearGlowing(net.minecraft.world.entity.Entity);
+  public java.lang.Thread getRunningThread();
+  public java.lang.Runnable wrapRunnable(java.lang.Runnable);
+  protected boolean shouldRun(java.lang.Runnable);
+  public net.minecraft.client.renderer.entity.EntityRenderDispatcher getEntityRenderDispatcher();
+  public net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher getBlockEntityRenderDispatcher();
+  public net.minecraft.client.renderer.MapRenderer getMapRenderer();
+  public com.mojang.datafixers.DataFixer getFixerUpper();
+  public net.minecraft.client.DeltaTracker getDeltaTracker();
+  public net.minecraft.client.color.block.BlockColors getBlockColors();
+  public boolean showOnlyReducedInfo();
+  public net.minecraft.client.tutorial.Tutorial getTutorial();
+  public boolean isWindowActive();
+  public net.minecraft.client.HotbarManager getHotbarManager();
+  public net.minecraft.client.resources.model.ModelManager getModelManager();
+  public net.minecraft.client.resources.model.sprite.AtlasManager getAtlasManager();
+  public net.minecraft.client.resources.palette.PalettedTextureManager getPalettedTextureManager();
+  public net.minecraft.client.resources.MapTextureManager getMapTextureManager();
+  public net.minecraft.network.chat.Component grabPanoramixScreenshot(java.io.File);
+  public net.minecraft.client.gui.screens.social.PlayerSocialManager getPlayerSocialManager();
+  public com.mojang.blaze3d.platform.Window getWindow();
+  public com.mojang.blaze3d.platform.TextInputManager textInputManager();
+  public void onTextInputFocusChange(net.minecraft.client.gui.components.events.GuiEventListener, boolean);
+  public com.mojang.renderpearl.api.device.GpuSurface windowSurface();
+  public com.mojang.blaze3d.platform.FramerateLimitTracker getFramerateLimitTracker();
+  public net.minecraft.client.gui.components.DebugScreenOverlay getDebugOverlay();
+  public void updateMaxMipLevel(int);
+  public net.minecraft.client.model.geom.EntityModelSet getEntityModels();
+  public boolean isTextFilteringEnabled();
+  public void prepareForMultiplayer();
+  public net.minecraft.client.InputType getLastInputType();
+  public void setLastInputType(net.minecraft.client.InputType);
+  public net.minecraft.client.GameNarrator getNarrator();
+  public net.minecraft.client.multiplayer.chat.report.ReportingContext getReportingContext();
+  public com.mojang.realmsclient.gui.RealmsDataFetcher realmsDataFetcher();
+  public net.minecraft.client.quickplay.QuickPlayLog quickPlayLog();
+  public net.minecraft.world.level.validation.DirectoryValidator directoryValidator();
+  public net.minecraft.client.renderer.PlayerSkinRenderCache playerSkinRenderCache();
+  public net.minecraft.server.players.ProfileResolver localProfileResolver();
+  public net.minecraft.client.renderer.item.ItemModelResolver getItemModelResolver();
+  public boolean canInterruptScreen();
+  public void invalidateSurfaceConfiguration();
+  public static java.lang.String getLauncherBrand();
+  public net.minecraft.network.PacketProcessor packetProcessor();
+  public net.minecraft.gizmos.Gizmos$TemporaryCollection collectPerTickGizmos();
+  public java.util.Collection<net.minecraft.gizmos.SimpleGizmoCollector$GizmoInstance> getPerTickGizmos();
+  public void showDebugChat(net.minecraft.network.chat.Component);
+}
+=== net.minecraft.client.MouseHandler
+Compiled from "MouseHandler.java"
+public class net.minecraft.client.MouseHandler {
+  public static final long DOUBLE_CLICK_THRESHOLD_MS;
+  protected int lastClickButton;
+  public net.minecraft.client.MouseHandler(net.minecraft.client.Minecraft);
+  public void onButton(long, net.minecraft.client.input.MouseButtonInfo, int);
+  public void fillMousePositionDetails(net.minecraft.CrashReportCategory, com.mojang.blaze3d.platform.Window);
+  public void onScroll(long, double, double);
+  public void onDrop(java.util.List<java.lang.String>);
+  public void onMove(long, double, double, double, double);
+  public void resetInputTypeAnchor();
+  public void onInputTypeChanged(net.minecraft.client.InputType);
+  public void handleAccumulatedMovement();
+  public static double getScaledXPos(com.mojang.blaze3d.platform.Window, double);
+  public double getScaledXPos(com.mojang.blaze3d.platform.Window);
+  public static double getScaledYPos(com.mojang.blaze3d.platform.Window, double);
+  public double getScaledYPos(com.mojang.blaze3d.platform.Window);
+  public void setIgnoreFirstMove();
+  public void resyncMousePosition();
+  public boolean isMouseGrabbed();
+  public void refreshMouseState();
+  public void grabMouse();
+  public void releaseMouse();
+  public void cursorEntered();
+  public void drawDebugMouseInfo(net.minecraft.client.gui.Font, net.minecraft.client.gui.GuiGraphicsExtractor);
+}
+=== net.minecraft.client.StringSplitter$LineComponent
+Compiled from "StringSplitter.java"
+final class net.minecraft.client.StringSplitter$LineComponent extends java.lang.Record implements net.minecraft.network.chat.FormattedText {
+  public <T> java.util.Optional<T> visitUnbounded(net.minecraft.network.chat.FormattedText$ContentConsumer<T>);
+  public <T> java.util.Optional<T> visitUnbounded(net.minecraft.network.chat.FormattedText$StyledContentConsumer<T>, net.minecraft.network.chat.Style);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public java.lang.String contents();
+  public net.minecraft.network.chat.Style style();
+}
+=== net.minecraft.client.gui.Font
+Compiled from "Font.java"
+public class net.minecraft.client.gui.Font {
+  public static final float SHADOW_DEPTH;
+  public final int lineHeight;
+  public net.minecraft.client.gui.Font(net.minecraft.client.gui.Font$Provider);
+  public java.lang.String bidirectionalShaping(java.lang.String);
+  public net.minecraft.client.gui.Font$PreparedText prepare8xTextOutline(net.minecraft.util.FormattedCharSequence, float, float, int);
+  public net.minecraft.client.gui.font.TextRenderable prepareBackground(float, float, float, float, int);
+  public net.minecraft.client.gui.Font$PreparedText prepareText(java.lang.String, float, float, int, boolean, int);
+  public net.minecraft.client.gui.Font$PreparedText prepareText(net.minecraft.util.FormattedCharSequence, float, float, int, boolean, boolean, int);
+  public int width(java.lang.String);
+  public int width(net.minecraft.network.chat.FormattedText);
+  public int width(net.minecraft.util.FormattedCharSequence);
+  public java.lang.String plainSubstrByWidth(java.lang.String, int, boolean);
+  public java.lang.String plainSubstrByWidth(java.lang.String, int);
+  public net.minecraft.network.chat.FormattedText substrByWidth(net.minecraft.network.chat.FormattedText, int);
+  public int wordWrapHeight(net.minecraft.network.chat.FormattedText, int);
+  public java.util.List<net.minecraft.util.FormattedCharSequence> split(net.minecraft.network.chat.FormattedText, int);
+  public java.util.List<net.minecraft.network.chat.FormattedText> splitIgnoringLanguage(net.minecraft.network.chat.FormattedText, int);
+  public boolean isBidirectional();
+  public net.minecraft.client.StringSplitter getSplitter();
+}
+=== net.minecraft.client.gui.Gui
+Compiled from "Gui.java"
+public class net.minecraft.client.gui.Gui {
+  public static final net.minecraft.network.chat.Component SAVING_LEVEL;
+  public final net.minecraft.client.gui.Hud hud;
+  public net.minecraft.client.gui.Gui(net.minecraft.client.Minecraft, net.minecraft.client.gui.Hud, net.minecraft.client.renderer.state.gui.GuiRenderState);
+  public void registerReloadListeners(net.minecraft.server.packs.resources.ReloadableResourceManager);
+  public void tick();
+  public void update(net.minecraft.client.DeltaTracker);
+  public void extractRenderState(net.minecraft.client.DeltaTracker, boolean, boolean);
+  public net.minecraft.client.gui.screens.Screen screen();
+  public void setScreen(net.minecraft.client.gui.screens.Screen);
+  public net.minecraft.client.gui.screens.Overlay overlay();
+  public void setOverlay(net.minecraft.client.gui.screens.Overlay);
+  public boolean isPausing();
+  public net.minecraft.client.resources.SplashManager splashManager();
+  public net.minecraft.client.gui.components.toasts.ToastManager toastManager();
+  public net.minecraft.client.multiplayer.chat.ChatListener chatListener();
+  public void addSocialInteractionsToast();
+  public void setPauseScreen(boolean, boolean);
+  public void handleKeybinds();
+  public void openChatScreen(net.minecraft.client.gui.components.ChatComponent$ChatMethod);
+  public void openChatAndAddText(net.minecraft.client.gui.components.ChatComponent$ChatMethod, java.lang.String);
+  public java.lang.Runnable buildInitialScreens(net.minecraft.client.GameLoadCookie);
+  public boolean canInterruptScreen();
+  public void setClientLevelTeardownInProgress(boolean);
+}
+=== net.minecraft.client.gui.GuiGraphicsExtractor
+Compiled from "GuiGraphicsExtractor.java"
+public class net.minecraft.client.gui.GuiGraphicsExtractor {
+  public net.minecraft.client.gui.GuiGraphicsExtractor(net.minecraft.client.Minecraft, net.minecraft.client.renderer.state.gui.GuiRenderState, int, int);
+  public net.minecraft.client.DeltaTracker deltaTracker();
+  public int mouseX();
+  public int mouseY();
+  public void extractWithoutMouse(java.lang.Runnable);
+  public float partialTicks();
+  public void requestCursor(com.mojang.blaze3d.platform.cursor.CursorType);
+  public void applyCursor(com.mojang.blaze3d.platform.Window);
+  public int guiWidth();
+  public int guiHeight();
+  public org.joml.Matrix3x2fStack pose();
+  public void nextStratum();
+  public void blurBeforeThisStratum();
+  public void enableScissor(int, int, int, int);
+  public void disableScissor();
+  public boolean containsPointInScissor(int, int);
+  public void horizontalLine(int, int, int, int);
+  public void verticalLine(int, int, int, int);
+  public void fill(int, int, int, int, int);
+  public void fill(net.minecraft.client.gui.GuiPipeline, int, int, int, int, int);
+  public void fillGradient(int, int, int, int, int, int);
+  public void fill(net.minecraft.client.gui.GuiPipeline, net.minecraft.client.gui.render.TextureSetup, int, int, int, int);
+  public void outline(int, int, int, int, int);
+  public void textHighlight(int, int, int, int, boolean);
+  public void text(net.minecraft.client.gui.Font, java.lang.String, int, int, int);
+  public void text(net.minecraft.client.gui.Font, java.lang.String, int, int, int, boolean);
+  public void text(net.minecraft.client.gui.Font, net.minecraft.util.FormattedCharSequence, int, int, int);
+  public void text(net.minecraft.client.gui.Font, net.minecraft.util.FormattedCharSequence, int, int, int, boolean);
+  public void text(net.minecraft.client.gui.Font, net.minecraft.network.chat.Component, int, int, int);
+  public void text(net.minecraft.client.gui.Font, net.minecraft.network.chat.Component, int, int, int, boolean);
+  public void centeredText(net.minecraft.client.gui.Font, java.lang.String, int, int, int);
+  public void centeredText(net.minecraft.client.gui.Font, net.minecraft.network.chat.Component, int, int, int);
+  public void centeredText(net.minecraft.client.gui.Font, net.minecraft.util.FormattedCharSequence, int, int, int);
+  public int textWithWordWrap(net.minecraft.client.gui.Font, net.minecraft.network.chat.FormattedText, int, int, int, int);
+  public int textWithWordWrap(net.minecraft.client.gui.Font, net.minecraft.network.chat.FormattedText, int, int, int, int, boolean);
+  public void textWithBackdrop(net.minecraft.client.gui.Font, net.minecraft.network.chat.Component, int, int, int, int);
+  public void blit(net.minecraft.client.gui.GuiPipeline, net.minecraft.resources.Identifier, int, int, float, float, int, int, int, int, int);
+  public void blit(net.minecraft.client.gui.GuiPipeline, net.minecraft.resources.Identifier, int, int, float, float, int, int, int, int);
+  public void blit(net.minecraft.client.gui.GuiPipeline, net.minecraft.resources.Identifier, int, int, float, float, int, int, int, int, int, int);
+  public void blit(net.minecraft.client.gui.GuiPipeline, net.minecraft.resources.Identifier, int, int, float, float, int, int, int, int, int, int, int);
+  public void blit(net.minecraft.resources.Identifier, int, int, int, int, float, float, float, float);
+  public void blit(com.mojang.renderpearl.api.textures.GpuTextureView, com.mojang.renderpearl.api.textures.GpuSampler, int, int, int, int, float, float, float, float);
+  public void blitSprite(net.minecraft.client.gui.GuiPipeline, net.minecraft.resources.Identifier, int, int, int, int);
+  public void blitSprite(net.minecraft.client.gui.GuiPipeline, net.minecraft.resources.Identifier, int, int, int, int, float);
+  public void blitSprite(net.minecraft.client.gui.GuiPipeline, net.minecraft.resources.Identifier, int, int, int, int, int);
+  public void blitSprite(net.minecraft.client.gui.GuiPipeline, net.minecraft.resources.Identifier, int, int, int, int, int, int, int, int);
+  public void blitSprite(net.minecraft.client.gui.GuiPipeline, net.minecraft.resources.Identifier, int, int, int, int, int, int, int, int, int);
+  public void blitSprite(net.minecraft.client.gui.GuiPipeline, net.minecraft.client.renderer.texture.TextureAtlasSprite, int, int, int, int);
+  public void blitSprite(net.minecraft.client.gui.GuiPipeline, net.minecraft.client.renderer.texture.TextureAtlasSprite, int, int, int, int, int);
+  public void item(net.minecraft.world.item.ItemStack, int, int);
+  public void item(net.minecraft.world.item.ItemStack, int, int, int);
+  public void item(net.minecraft.world.entity.LivingEntity, net.minecraft.world.item.ItemStack, int, int, int);
+  public void fakeItem(net.minecraft.world.item.ItemStack, int, int);
+  public void fakeItem(net.minecraft.world.item.ItemStack, int, int, int);
+  public void itemDecorations(net.minecraft.client.gui.Font, net.minecraft.world.item.ItemStack, int, int);
+  public void itemDecorations(net.minecraft.client.gui.Font, net.minecraft.world.item.ItemStack, int, int, java.lang.String);
+  public void map(net.minecraft.client.renderer.state.MapRenderState);
+  public void entity(net.minecraft.client.renderer.entity.state.EntityRenderState, float, org.joml.Vector3fc, org.joml.Quaternionfc, org.joml.Quaternionfc, int, int, int, int);
+  public void skin(net.minecraft.client.model.Model$Simple, net.minecraft.resources.Identifier, float, float, float, float, int, int, int, int);
+  public void book(net.minecraft.client.model.object.book.BookModel, net.minecraft.resources.Identifier, float, float, float, int, int, int, int);
+  public void bannerPattern(net.minecraft.client.model.object.banner.BannerFlagModel, net.minecraft.world.item.DyeColor, net.minecraft.world.level.block.entity.BannerPatternLayers, int, int, int, int);
+  public void profilerChart(java.util.List<net.minecraft.util.profiling.ResultField>, int, int, int, int);
+  public void setTooltipForNextFrame(net.minecraft.network.chat.Component, int, int);
+  public void setTooltipForNextFrame(java.util.List<net.minecraft.util.FormattedCharSequence>, int, int);
+  public void setTooltipForNextFrame(net.minecraft.client.gui.Font, net.minecraft.world.item.ItemStack, int, int);
+  public void setTooltipForNextFrame(net.minecraft.client.gui.Font, net.minecraft.world.item.ItemStack, net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner, int, int);
+  public void setTooltipForNextFrame(net.minecraft.client.gui.Font, java.util.List<net.minecraft.network.chat.Component>, java.util.Optional<net.minecraft.world.inventory.tooltip.TooltipComponent>, int, int);
+  public void setTooltipForNextFrame(net.minecraft.client.gui.Font, java.util.List<net.minecraft.network.chat.Component>, java.util.Optional<net.minecraft.world.inventory.tooltip.TooltipComponent>, int, int, net.minecraft.resources.Identifier);
+  public void setTooltipForNextFrame(net.minecraft.client.gui.Font, java.util.List<net.minecraft.util.FormattedCharSequence>, java.util.Optional<net.minecraft.world.inventory.tooltip.TooltipComponent>, net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner, int, int, boolean, net.minecraft.resources.Identifier);
+  public void setTooltipForNextFrame(net.minecraft.client.gui.Font, java.util.List<net.minecraft.util.FormattedCharSequence>, java.util.Optional<net.minecraft.world.inventory.tooltip.TooltipComponent>, net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner, int, int, boolean, net.minecraft.resources.Identifier, int);
+  public void setTooltipForNextFrame(net.minecraft.client.gui.Font, net.minecraft.network.chat.Component, int, int);
+  public void setTooltipForNextFrame(net.minecraft.client.gui.Font, net.minecraft.network.chat.Component, int, int, net.minecraft.resources.Identifier);
+  public void setComponentTooltipForNextFrame(net.minecraft.client.gui.Font, java.util.List<net.minecraft.network.chat.Component>, int, int);
+  public void setComponentTooltipForNextFrame(net.minecraft.client.gui.Font, java.util.List<net.minecraft.network.chat.Component>, int, int, net.minecraft.resources.Identifier);
+  public void setTooltipForNextFrame(net.minecraft.client.gui.Font, java.util.List<? extends net.minecraft.util.FormattedCharSequence>, int, int);
+  public void setTooltipForNextFrame(net.minecraft.client.gui.Font, java.util.List<? extends net.minecraft.util.FormattedCharSequence>, int, int, net.minecraft.resources.Identifier);
+  public void setTooltipForNextFrame(net.minecraft.client.gui.Font, java.util.List<net.minecraft.util.FormattedCharSequence>, net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner, int, int, boolean);
+  public void tooltip(net.minecraft.client.gui.Font, java.util.List<net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent>, int, int, net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner, net.minecraft.resources.Identifier, int);
+  public void setPreeditOverlay(net.minecraft.client.gui.components.Renderable);
+  public void extractDeferredElements();
+  public net.minecraft.client.renderer.texture.TextureAtlasSprite getSprite(net.minecraft.client.resources.model.sprite.SpriteId);
+  public net.minecraft.client.gui.ActiveTextCollector textRendererForWidget(net.minecraft.client.gui.components.AbstractWidget, net.minecraft.client.gui.GuiGraphicsExtractor$HoveredTextEffects);
+  public net.minecraft.client.gui.ActiveTextCollector textRenderer();
+  public net.minecraft.client.gui.ActiveTextCollector textRenderer(net.minecraft.client.gui.GuiGraphicsExtractor$HoveredTextEffects);
+  public net.minecraft.client.gui.ActiveTextCollector textRenderer(net.minecraft.client.gui.GuiGraphicsExtractor$HoveredTextEffects, java.util.function.Consumer<net.minecraft.network.chat.Style>);
+}
+=== net.minecraft.client.gui.components.AbstractButton
+Compiled from "AbstractButton.java"
+public abstract class net.minecraft.client.gui.components.AbstractButton extends net.minecraft.client.gui.components.AbstractWidget$WithInactiveMessage {
+  protected static final int TEXT_MARGIN;
+  public net.minecraft.client.gui.components.AbstractButton(int, int, int, int, net.minecraft.network.chat.Component);
+  public abstract void onPress(net.minecraft.client.input.InputWithModifiers);
+  protected final void extractWidgetRenderState(net.minecraft.client.gui.GuiGraphicsExtractor);
+  protected abstract void extractContents(net.minecraft.client.gui.GuiGraphicsExtractor);
+  protected void extractDefaultLabel(net.minecraft.client.gui.ActiveTextCollector);
+  protected final void extractDefaultSprite(net.minecraft.client.gui.GuiGraphicsExtractor);
+  public void onClick(net.minecraft.client.input.MouseButtonEvent, boolean);
+  public boolean keyPressed(net.minecraft.client.input.KeyEvent);
+  public void setOverrideRenderHighlightedSprite(java.util.function.Supplier<java.lang.Boolean>);
+}
+=== net.minecraft.client.gui.components.AbstractSliderButton
+Compiled from "AbstractSliderButton.java"
+public abstract class net.minecraft.client.gui.components.AbstractSliderButton extends net.minecraft.client.gui.components.AbstractWidget$WithInactiveMessage {
+  protected static final int TEXT_MARGIN;
+  public static final int DEFAULT_HEIGHT;
+  protected static final int HANDLE_WIDTH;
+  protected double value;
+  protected boolean canChangeValue;
+  public net.minecraft.client.gui.components.AbstractSliderButton(int, int, int, int, net.minecraft.network.chat.Component, double);
+  protected net.minecraft.network.chat.MutableComponent createNarrationMessage();
+  public void updateWidgetNarration(net.minecraft.client.gui.narration.NarrationElementOutput);
+  public void extractWidgetRenderState(net.minecraft.client.gui.GuiGraphicsExtractor);
+  protected void handleCursor(net.minecraft.client.gui.GuiGraphicsExtractor);
+  public void onClick(net.minecraft.client.input.MouseButtonEvent, boolean);
+  public void setFocused(boolean);
+  public boolean keyPressed(net.minecraft.client.input.KeyEvent);
+  protected void setValue(double);
+  protected void onDrag(net.minecraft.client.input.MouseButtonEvent, double, double);
+  public void playDownSound(net.minecraft.client.sounds.SoundManager);
+  public void onRelease(net.minecraft.client.input.MouseButtonEvent);
+  protected abstract void updateMessage();
+  protected abstract void applyValue();
+}
+=== net.minecraft.client.gui.components.AbstractWidget
+Compiled from "AbstractWidget.java"
+public abstract class net.minecraft.client.gui.components.AbstractWidget implements net.minecraft.client.gui.layouts.LayoutElement,net.minecraft.client.gui.components.Renderable,net.minecraft.client.gui.components.events.GuiEventListener,net.minecraft.client.gui.narration.NarratableEntry {
+  protected int width;
+  protected int height;
+  protected net.minecraft.network.chat.Component message;
+  protected boolean isHovered;
+  public boolean active;
+  protected boolean visible;
+  protected float alpha;
+  public net.minecraft.client.gui.components.AbstractWidget(int, int, int, int, net.minecraft.network.chat.Component);
+  public int getHeight();
+  public final void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor);
+  protected void extractTooltipForNextRenderPass(net.minecraft.client.gui.GuiGraphicsExtractor);
+  protected void handleCursor(net.minecraft.client.gui.GuiGraphicsExtractor);
+  public void setTooltip(net.minecraft.client.gui.components.Tooltip);
+  public void setTooltipDelay(java.time.Duration);
+  protected net.minecraft.network.chat.MutableComponent createNarrationMessage();
+  public static net.minecraft.network.chat.MutableComponent wrapDefaultNarrationMessage(net.minecraft.network.chat.Component);
+  protected abstract void extractWidgetRenderState(net.minecraft.client.gui.GuiGraphicsExtractor);
+  protected void extractScrollingStringOverContents(net.minecraft.client.gui.ActiveTextCollector, net.minecraft.network.chat.Component, int);
+  public void onClick(net.minecraft.client.input.MouseButtonEvent, boolean);
+  public void onRelease(net.minecraft.client.input.MouseButtonEvent);
+  protected void onDrag(net.minecraft.client.input.MouseButtonEvent, double, double);
+  protected void onStopHovering();
+  public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent, boolean);
+  public boolean mouseReleased(net.minecraft.client.input.MouseButtonEvent);
+  protected boolean isValidClickButton(net.minecraft.client.input.MouseButtonInfo);
+  public boolean mouseDragged(net.minecraft.client.input.MouseButtonEvent, double, double);
+  public net.minecraft.client.gui.ComponentPath nextFocusPath(net.minecraft.client.gui.navigation.FocusNavigationEvent);
+  public boolean isMouseOver(double, double);
+  public void playDownSound(net.minecraft.client.sounds.SoundManager);
+  public static void playButtonClickSound(net.minecraft.client.sounds.SoundManager);
+  public int getWidth();
+  public void setWidth(int);
+  public void setHeight(int);
+  public void setAlpha(float);
+  public float getAlpha();
+  public void setMessage(net.minecraft.network.chat.Component);
+  public net.minecraft.network.chat.Component getMessage();
+  public boolean isFocused();
+  public boolean isHovered();
+  public boolean isHighlighted();
+  public boolean isActive();
+  public boolean isVisible();
+  public void setVisible(boolean);
+  public void setFocused(boolean);
+  public net.minecraft.client.gui.narration.NarratableEntry$NarrationPriority narrationPriority(net.minecraft.client.gui.narration.NarrationTrigger);
+  public final void updateNarration(net.minecraft.client.gui.narration.NarrationElementOutput);
+  protected abstract void updateWidgetNarration(net.minecraft.client.gui.narration.NarrationElementOutput);
+  protected void updateTooltipNarration(net.minecraft.client.gui.narration.NarrationElementOutput);
+  protected void defaultButtonNarrationText(net.minecraft.client.gui.narration.NarrationElementOutput);
+  public int getX();
+  public void setX(int);
+  public int getY();
+  public void setY(int);
+  public int getRight();
+  public int getBottom();
+  public void visitWidgets(java.util.function.Consumer<net.minecraft.client.gui.components.AbstractWidget>);
+  public void setSize(int, int);
+  public net.minecraft.client.gui.navigation.ScreenRectangle getRectangle();
+  protected boolean areCoordinatesInRectangle(double, double);
+  public void setRectangle(int, int, int, int);
+  public int getTabOrderGroup();
+  public void setTabOrderGroup(int);
+}
+=== net.minecraft.client.gui.components.Button
+Compiled from "Button.java"
+public abstract class net.minecraft.client.gui.components.Button extends net.minecraft.client.gui.components.AbstractButton {
+  public static final int SMALL_WIDTH;
+  public static final int DEFAULT_WIDTH;
+  public static final int BIG_WIDTH;
+  public static final int DEFAULT_HEIGHT;
+  public static final int DEFAULT_SPACING;
+  protected static final net.minecraft.client.gui.components.Button$CreateNarration DEFAULT_NARRATION;
+  protected final net.minecraft.client.gui.components.Button$OnPress onPress;
+  protected final net.minecraft.client.gui.components.Button$CreateNarration createNarration;
+  public static net.minecraft.client.gui.components.Button$Builder<?> builder(net.minecraft.network.chat.Component, net.minecraft.client.gui.components.Button$OnPress);
+  protected net.minecraft.client.gui.components.Button(int, int, int, int, net.minecraft.network.chat.Component, net.minecraft.client.gui.components.Button$OnPress, net.minecraft.client.gui.components.Button$CreateNarration);
+  public void onPress(net.minecraft.client.input.InputWithModifiers);
+  protected net.minecraft.network.chat.MutableComponent createNarrationMessage();
+  public void updateWidgetNarration(net.minecraft.client.gui.narration.NarrationElementOutput);
+}
+=== net.minecraft.client.gui.components.ChatComponent
+Compiled from "ChatComponent.java"
+public class net.minecraft.client.gui.components.ChatComponent {
+  public static final int MESSAGE_BOTTOM_TO_MESSAGE_TOP;
+  public static final net.minecraft.resources.Identifier QUEUE_EXPAND_ID;
+  public static final net.minecraft.resources.Identifier GO_TO_RESTRICTIONS_SCREEN;
+  public net.minecraft.client.gui.components.ChatComponent(net.minecraft.client.Minecraft);
+  public void tick();
+  public void setVisibleMessageFilter(java.util.function.Predicate<net.minecraft.client.multiplayer.chat.GuiMessage>);
+  public void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor, net.minecraft.client.gui.Font, int, net.minecraft.client.gui.components.ChatComponent$DisplayMode, boolean);
+  public void captureClickableText(net.minecraft.client.gui.ActiveTextCollector, int, int, net.minecraft.client.gui.components.ChatComponent$DisplayMode);
+  public void clearMessages(boolean);
+  public void addClientSystemMessage(net.minecraft.network.chat.Component);
+  public void addServerSystemMessage(net.minecraft.network.chat.Component);
+  public void addPlayerMessage(net.minecraft.network.chat.Component, net.minecraft.network.chat.MessageSignature, net.minecraft.client.multiplayer.chat.GuiMessageTag);
+  public void deleteMessage(net.minecraft.network.chat.MessageSignature);
+  public void rescaleChat();
+  public net.minecraft.util.ArrayListDeque<java.lang.String> getRecentChat();
+  public void addRecentChat(java.lang.String);
+  public void resetChatScroll();
+  public void scrollChat(int);
+  public boolean isChatFocused();
+  public static int getWidth(double);
+  public static int getHeight(double);
+  public static double defaultUnfocusedPct();
+  public int getLinesPerPage();
+  public void saveAsDraft(java.lang.String);
+  public void discardDraft();
+  public <T extends net.minecraft.client.gui.screens.ChatScreen> T createScreen(net.minecraft.client.gui.components.ChatComponent$ChatMethod, net.minecraft.client.gui.screens.ChatScreen$ChatConstructor<T>);
+  public void openScreen(net.minecraft.client.gui.components.ChatComponent$ChatMethod, net.minecraft.client.gui.screens.ChatScreen$ChatConstructor<?>);
+  public void preserveCurrentChatScreen();
+  public net.minecraft.client.gui.screens.ChatScreen restoreChatScreen();
+  public net.minecraft.client.gui.components.ChatComponent$State storeState();
+  public void restoreState(net.minecraft.client.gui.components.ChatComponent$State);
+}
+=== net.minecraft.client.gui.components.EditBox
+Compiled from "EditBox.java"
+public class net.minecraft.client.gui.components.EditBox extends net.minecraft.client.gui.components.AbstractWidget {
+  public static final int BACKWARDS;
+  public static final int FORWARDS;
+  public static final int DEFAULT_TEXT_COLOR;
+  public static final net.minecraft.network.chat.Style DEFAULT_HINT_STYLE;
+  public static final net.minecraft.network.chat.Style SEARCH_HINT_STYLE;
+  public net.minecraft.client.gui.components.EditBox(net.minecraft.client.gui.Font, net.minecraft.network.chat.Component);
+  public net.minecraft.client.gui.components.EditBox(net.minecraft.client.gui.Font, int, int, net.minecraft.network.chat.Component);
+  public net.minecraft.client.gui.components.EditBox(net.minecraft.client.gui.Font, int, int, int, int, net.minecraft.network.chat.Component);
+  public net.minecraft.client.gui.components.EditBox(net.minecraft.client.gui.Font, int, int, int, int, net.minecraft.client.gui.components.EditBox, net.minecraft.network.chat.Component);
+  public void setResponder(java.util.function.Consumer<java.lang.String>);
+  public void addFormatter(net.minecraft.client.gui.components.EditBox$TextFormatter);
+  protected net.minecraft.network.chat.MutableComponent createNarrationMessage();
+  public void setValue(java.lang.String);
+  public java.lang.String getValue();
+  public java.lang.String getHighlighted();
+  public void setX(int);
+  public void setY(int);
+  public void insertText(java.lang.String);
+  public void deleteWords(int);
+  public void deleteChars(int);
+  public void deleteCharsToPos(int);
+  public int getWordPosition(int);
+  public void moveCursor(int, boolean);
+  public void moveCursorTo(int, boolean);
+  public void setCursorPosition(int);
+  public void moveCursorToStart(boolean);
+  public void moveCursorToEnd(boolean);
+  public boolean keyPressed(net.minecraft.client.input.KeyEvent);
+  public boolean canConsumeInput();
+  public boolean capturesInput();
+  public boolean charTyped(net.minecraft.client.input.CharacterEvent);
+  public boolean preeditUpdated(net.minecraft.client.input.PreeditEvent);
+  public void onClick(net.minecraft.client.input.MouseButtonEvent, boolean);
+  protected void onDrag(net.minecraft.client.input.MouseButtonEvent, double, double);
+  public void playDownSound(net.minecraft.client.sounds.SoundManager);
+  public void extractWidgetRenderState(net.minecraft.client.gui.GuiGraphicsExtractor);
+  public void setMaxLength(int);
+  public void setMaxWidth(int);
+  public int getCursorPosition();
+  public boolean isBordered();
+  public void setBordered(boolean);
+  public void setTextColor(int);
+  public void setTextColorUneditable(int);
+  public void setFocused(boolean);
+  public net.minecraft.client.gui.ComponentPath nextFocusPath(net.minecraft.client.gui.navigation.FocusNavigationEvent);
+  public void setCanChangeValue(boolean);
+  public void setEditable(boolean);
+  public void setCentered(boolean);
+  public void setTextShadow(boolean);
+  public void setInvertHighlightedTextColor(boolean);
+  public int getInnerWidth();
+  public void setHighlightPos(int);
+  public void setCanLoseFocus(boolean);
+  public void setSuggestion(java.lang.String);
+  public int getScreenX(int);
+  public void updateWidgetNarration(net.minecraft.client.gui.narration.NarrationElementOutput);
+  public void setHint(net.minecraft.network.chat.Component);
+}
+=== net.minecraft.client.gui.components.MultiLineEditBox
+Compiled from "MultiLineEditBox.java"
+public class net.minecraft.client.gui.components.MultiLineEditBox extends net.minecraft.client.gui.components.AbstractTextAreaWidget {
+  public void setCharacterLimit(int);
+  public void setLineLimit(int);
+  public void setValueListener(java.util.function.Consumer<java.lang.String>);
+  public void setValue(java.lang.String);
+  public void setValue(java.lang.String, boolean);
+  public java.lang.String getValue();
+  public void updateWidgetNarration(net.minecraft.client.gui.narration.NarrationElementOutput);
+  public void onClick(net.minecraft.client.input.MouseButtonEvent, boolean);
+  protected void onDrag(net.minecraft.client.input.MouseButtonEvent, double, double);
+  public boolean keyPressed(net.minecraft.client.input.KeyEvent);
+  public boolean charTyped(net.minecraft.client.input.CharacterEvent);
+  public boolean capturesInput();
+  public boolean preeditUpdated(net.minecraft.client.input.PreeditEvent);
+  protected void extractContents(net.minecraft.client.gui.GuiGraphicsExtractor);
+  protected void extractDecorations(net.minecraft.client.gui.GuiGraphicsExtractor);
+  public int getInnerHeight();
+  public void setFocused(boolean);
+  public static net.minecraft.client.gui.components.MultiLineEditBox$Builder builder();
+  public void setTextColor(int);
+}
+=== net.minecraft.client.gui.components.Tooltip
+Compiled from "Tooltip.java"
+public class net.minecraft.client.gui.components.Tooltip implements net.minecraft.client.gui.narration.NarrationSupplier {
+  public static net.minecraft.client.gui.components.Tooltip create(net.minecraft.network.chat.Component);
+  public static net.minecraft.client.gui.components.Tooltip create(net.minecraft.network.chat.Component, net.minecraft.network.chat.Component);
+  public static net.minecraft.client.gui.components.Tooltip create(net.minecraft.network.chat.Component, java.util.Optional<net.minecraft.world.inventory.tooltip.TooltipComponent>, net.minecraft.resources.Identifier);
+  public static net.minecraft.client.gui.components.Tooltip createForItem(java.util.List<net.minecraft.network.chat.Component>, net.minecraft.world.item.ItemStack);
+  public static net.minecraft.client.gui.components.Tooltip createForItem(java.util.List<net.minecraft.network.chat.Component>, net.minecraft.network.chat.Component, net.minecraft.world.item.ItemStack);
+  public java.util.Optional<net.minecraft.world.inventory.tooltip.TooltipComponent> component();
+  public net.minecraft.resources.Identifier style();
+  public int linesBeforeExtraSpace(net.minecraft.client.Minecraft);
+  public boolean besideCursor();
+  public void updateNarration(net.minecraft.client.gui.narration.NarrationElementOutput);
+  public java.util.List<net.minecraft.util.FormattedCharSequence> toCharSequence(net.minecraft.client.Minecraft);
+  public static java.util.List<net.minecraft.util.FormattedCharSequence> splitTooltip(net.minecraft.client.Minecraft, net.minecraft.network.chat.Component);
+}
+=== net.minecraft.client.gui.screens.ChatScreen
+Compiled from "ChatScreen.java"
+public class net.minecraft.client.gui.screens.ChatScreen extends net.minecraft.client.gui.screens.Screen {
+  public static final double MOUSE_SCROLL_SPEED;
+  public static final int USAGE_BACKGROUND_COLOR;
+  protected net.minecraft.client.gui.components.EditBox input;
+  protected java.lang.String initial;
+  protected boolean isDraft;
+  protected net.minecraft.client.gui.screens.ChatScreen$ExitReason exitReason;
+  public net.minecraft.client.gui.screens.ChatScreen(java.lang.String, boolean);
+  public net.minecraft.client.gui.screens.ChatScreen(java.lang.String, boolean, boolean);
+  protected void init();
+  protected void setInitialFocus();
+  public void resize(int, int);
+  public void onClose();
+  public void removed();
+  protected boolean shouldDiscardDraft();
+  public boolean keyPressed(net.minecraft.client.input.KeyEvent);
+  public boolean mouseScrolled(double, double, double, double);
+  public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent, boolean);
+  public void insertText(java.lang.String, boolean);
+  public void moveInHistory(int);
+  public void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor);
+  public void extractBackground(net.minecraft.client.gui.GuiGraphicsExtractor);
+  public boolean isPauseScreen();
+  public boolean isAllowedInPortal();
+  protected void updateNarrationState(net.minecraft.client.gui.narration.NarrationElementOutput);
+  public void handleChatInput(java.lang.String, boolean);
+  public java.lang.String normalizeChatMessage(java.lang.String);
+}
+=== net.minecraft.client.gui.screens.InBedChatScreen
+Compiled from "InBedChatScreen.java"
+public class net.minecraft.client.gui.screens.InBedChatScreen extends net.minecraft.client.gui.screens.ChatScreen {
+  public net.minecraft.client.gui.screens.InBedChatScreen(java.lang.String, boolean);
+  protected void init();
+  public void onClose();
+  public void onPlayerWokeUp();
+}
+=== net.minecraft.client.gui.screens.Screen
+Compiled from "Screen.java"
+public abstract class net.minecraft.client.gui.screens.Screen extends net.minecraft.client.gui.components.events.AbstractContainerEventHandler implements net.minecraft.client.gui.components.Renderable,net.minecraft.client.gui.components.Updatable {
+  public static final net.minecraft.resources.Identifier MENU_BACKGROUND;
+  public static final net.minecraft.resources.Identifier HEADER_SEPARATOR;
+  public static final net.minecraft.resources.Identifier FOOTER_SEPARATOR;
+  public static final net.minecraft.resources.Identifier MENU_LIST_BACKGROUND;
+  public static final net.minecraft.resources.Identifier INWORLD_MENU_LIST_BACKGROUND;
+  protected static final float FADE_IN_TIME;
+  protected final net.minecraft.network.chat.Component title;
+  protected final net.minecraft.client.Minecraft minecraft;
+  public int width;
+  public int height;
+  protected final net.minecraft.client.gui.Font font;
+  protected net.minecraft.client.gui.components.CycleButton<net.minecraft.client.NarratorStatus> narratorButton;
+  protected final java.util.concurrent.Executor screenExecutor;
+  protected net.minecraft.client.gui.screens.Screen(net.minecraft.network.chat.Component);
+  protected net.minecraft.client.gui.screens.Screen(net.minecraft.client.Minecraft, net.minecraft.client.gui.Font, net.minecraft.network.chat.Component);
+  public net.minecraft.network.chat.Component getTitle();
+  public net.minecraft.network.chat.Component getNarrationMessage();
+  public final void extractRenderStateWithTooltipAndSubtitles(net.minecraft.client.gui.GuiGraphicsExtractor);
+  public void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor);
+  public boolean keyPressed(net.minecraft.client.input.KeyEvent);
+  protected void setInitialFocus();
+  protected void setInitialFocus(net.minecraft.client.gui.components.events.GuiEventListener);
+  public void clearFocus();
+  public boolean isInputCaptured();
+  protected void changeFocus(net.minecraft.client.gui.ComponentPath);
+  public boolean shouldCloseOnEsc();
+  public void onClose();
+  protected <T extends net.minecraft.client.gui.components.events.GuiEventListener & net.minecraft.client.gui.components.Renderable & net.minecraft.client.gui.narration.NarratableEntry> T addRenderableWidget(T);
+  protected <T extends net.minecraft.client.gui.components.events.GuiEventListener & net.minecraft.client.gui.narration.NarratableEntry> T addWidget(T);
+  protected void removeWidget(net.minecraft.client.gui.components.events.GuiEventListener);
+  protected void clearWidgets();
+  public static java.util.List<net.minecraft.network.chat.Component> getTooltipFromItem(net.minecraft.client.Minecraft, net.minecraft.world.item.ItemStack);
+  protected void insertText(java.lang.String, boolean);
+  protected static void defaultHandleGameClickEvent(net.minecraft.network.chat.ClickEvent, net.minecraft.client.Minecraft, net.minecraft.client.gui.screens.Screen);
+  protected static void defaultHandleClickEvent(net.minecraft.network.chat.ClickEvent, net.minecraft.client.Minecraft, net.minecraft.client.gui.screens.Screen);
+  protected static boolean clickUrlAction(net.minecraft.client.Minecraft, net.minecraft.client.gui.screens.Screen, java.net.URI);
+  protected static void clickCommandAction(net.minecraft.client.player.LocalPlayer, java.lang.String, net.minecraft.client.gui.screens.Screen);
+  protected final boolean isInitialized();
+  public final void init(int, int);
+  protected void rebuildWidgets();
+  protected void fadeWidgets(float);
+  public java.util.List<? extends net.minecraft.client.gui.components.events.GuiEventListener> children();
+  protected void init();
+  public void tick();
+  public void update(net.minecraft.client.DeltaTracker);
+  public void removed();
+  public void added();
+  public void extractBackground(net.minecraft.client.gui.GuiGraphicsExtractor);
+  protected static void extractBackgroundScreen(net.minecraft.client.gui.GuiGraphicsExtractor, net.minecraft.client.gui.screens.Screen);
+  protected void extractBlurredBackground(net.minecraft.client.gui.GuiGraphicsExtractor);
+  protected void extractPanorama(net.minecraft.client.gui.GuiGraphicsExtractor);
+  protected void extractMenuBackground(net.minecraft.client.gui.GuiGraphicsExtractor);
+  protected void extractMenuBackground(net.minecraft.client.gui.GuiGraphicsExtractor, int, int, int, int);
+  public static void extractMenuBackgroundTexture(net.minecraft.client.gui.GuiGraphicsExtractor, net.minecraft.resources.Identifier, int, int, float, float, int, int);
+  public void extractTransparentBackground(net.minecraft.client.gui.GuiGraphicsExtractor);
+  public void extractListSeparators(net.minecraft.client.gui.GuiGraphicsExtractor, net.minecraft.client.gui.layouts.HeaderAndFooterLayout, int);
+  public static void extractListSeparators(net.minecraft.client.gui.GuiGraphicsExtractor, int, int, int, int, int, boolean);
+  public boolean isPauseScreen();
+  public boolean isInGameUi();
+  public boolean isAllowedInPortal();
+  protected void repositionElements();
+  public void resize(int, int);
+  protected boolean isValidCharacterForName(java.lang.String, int, int);
+  public boolean isMouseOver(double, double);
+  public void onFilesDrop(java.util.List<java.nio.file.Path>);
+  public void scheduleNarration();
+  public void afterMouseMove();
+  public void afterMouseAction();
+  public void afterKeyboardAction();
+  public void handleDelayedNarration();
+  public void triggerImmediateNarration(boolean);
+  protected boolean shouldNarrateNavigation();
+  protected void updateNarrationState(net.minecraft.client.gui.narration.NarrationElementOutput);
+  protected void updateNarratedWidget(net.minecraft.client.gui.narration.NarrationElementOutput);
+  protected net.minecraft.network.chat.Component getUsageNarration();
+  public static net.minecraft.client.gui.screens.Screen$NarratableSearchResult findNarratableWidget(java.util.List<? extends net.minecraft.client.gui.narration.NarratableEntry>, net.minecraft.client.gui.narration.NarratableEntry, net.minecraft.client.gui.narration.NarrationTrigger);
+  public void updateNarratorStatus(boolean, net.minecraft.client.gui.narration.NarrationTrigger);
+  public net.minecraft.client.gui.Font getFont();
+  public boolean showsActiveEffects();
+  public boolean canInterruptWithAnotherScreen();
+  public net.minecraft.client.gui.navigation.ScreenRectangle getRectangle();
+  public net.minecraft.sounds.Music getBackgroundMusic();
+}
+=== net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen$SignLineEditBox
+Compiled from "AbstractSignEditScreen.java"
+class net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen$SignLineEditBox extends net.minecraft.client.gui.components.EditBox {
+  public net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen$SignLineEditBox(net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen, int, int);
+  public void setFocused(boolean);
+  public void insertText(java.lang.String);
+}
+=== net.minecraft.client.gui.screens.inventory.tooltip.ClientActivePlayersTooltip$ActivePlayersTooltip
+Compiled from "ClientActivePlayersTooltip.java"
+public final class net.minecraft.client.gui.screens.inventory.tooltip.ClientActivePlayersTooltip$ActivePlayersTooltip extends java.lang.Record implements net.minecraft.world.inventory.tooltip.TooltipComponent {
+  public net.minecraft.client.gui.screens.inventory.tooltip.ClientActivePlayersTooltip$ActivePlayersTooltip(java.util.List<net.minecraft.client.renderer.PlayerSkinRenderCache$RenderInfo>);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public java.util.List<net.minecraft.client.renderer.PlayerSkinRenderCache$RenderInfo> profiles();
+}
+=== net.minecraft.client.gui.screens.inventory.tooltip.ClientActivePlayersTooltip
+Compiled from "ClientActivePlayersTooltip.java"
+public class net.minecraft.client.gui.screens.inventory.tooltip.ClientActivePlayersTooltip implements net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent {
+  public net.minecraft.client.gui.screens.inventory.tooltip.ClientActivePlayersTooltip(net.minecraft.client.gui.screens.inventory.tooltip.ClientActivePlayersTooltip$ActivePlayersTooltip);
+  public int getHeight(net.minecraft.client.gui.Font);
+  public int getWidth(net.minecraft.client.gui.Font);
+  public void extractImage(net.minecraft.client.gui.Font, int, int, int, int, net.minecraft.client.gui.GuiGraphicsExtractor);
+}
+=== net.minecraft.client.gui.screens.inventory.tooltip.ClientBundleTooltip
+Compiled from "ClientBundleTooltip.java"
+public class net.minecraft.client.gui.screens.inventory.tooltip.ClientBundleTooltip implements net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent {
+  public net.minecraft.client.gui.screens.inventory.tooltip.ClientBundleTooltip(net.minecraft.world.item.component.BundleContents);
+  public int getHeight(net.minecraft.client.gui.Font);
+  public int getWidth(net.minecraft.client.gui.Font);
+  public boolean showTooltipWithItemInHand();
+  public void extractImage(net.minecraft.client.gui.Font, int, int, int, int, net.minecraft.client.gui.GuiGraphicsExtractor);
+}
+=== net.minecraft.client.gui.screens.inventory.tooltip.ClientTextTooltip
+Compiled from "ClientTextTooltip.java"
+public class net.minecraft.client.gui.screens.inventory.tooltip.ClientTextTooltip implements net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent {
+  public net.minecraft.client.gui.screens.inventory.tooltip.ClientTextTooltip(net.minecraft.util.FormattedCharSequence);
+  public int getWidth(net.minecraft.client.gui.Font);
+  public int getHeight(net.minecraft.client.gui.Font);
+  public void extractText(net.minecraft.client.gui.GuiGraphicsExtractor, net.minecraft.client.gui.Font, int, int);
+}
+=== net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent
+Compiled from "ClientTooltipComponent.java"
+public interface net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent {
+  public static net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent create(net.minecraft.util.FormattedCharSequence);
+  public static net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent create(net.minecraft.world.inventory.tooltip.TooltipComponent);
+  public abstract int getHeight(net.minecraft.client.gui.Font);
+  public abstract int getWidth(net.minecraft.client.gui.Font);
+  public default boolean showTooltipWithItemInHand();
+  public default void extractText(net.minecraft.client.gui.GuiGraphicsExtractor, net.minecraft.client.gui.Font, int, int);
+  public default void extractImage(net.minecraft.client.gui.Font, int, int, int, int, net.minecraft.client.gui.GuiGraphicsExtractor);
+}
+=== net.minecraft.client.gui.screens.recipebook.CraftingRecipeBookComponent
+Compiled from "CraftingRecipeBookComponent.java"
+public class net.minecraft.client.gui.screens.recipebook.CraftingRecipeBookComponent extends net.minecraft.client.gui.screens.recipebook.RecipeBookComponent<net.minecraft.world.inventory.AbstractCraftingMenu> {
+  public net.minecraft.client.gui.screens.recipebook.CraftingRecipeBookComponent(net.minecraft.world.inventory.AbstractCraftingMenu);
+  protected boolean isCraftingSlot(net.minecraft.world.inventory.Slot);
+  protected void fillGhostRecipe(net.minecraft.client.gui.screens.recipebook.GhostSlots, net.minecraft.world.item.crafting.display.RecipeDisplay, net.minecraft.util.context.ContextMap);
+  protected net.minecraft.client.gui.components.WidgetSprites getFilterButtonTextures();
+  protected net.minecraft.network.chat.Component getRecipeFilterName();
+  protected void selectMatchingRecipes(net.minecraft.client.gui.screens.recipebook.RecipeCollection, net.minecraft.world.entity.player.StackedItemContents);
+}
+=== net.minecraft.client.gui.screens.recipebook.FurnaceRecipeBookComponent
+Compiled from "FurnaceRecipeBookComponent.java"
+public class net.minecraft.client.gui.screens.recipebook.FurnaceRecipeBookComponent extends net.minecraft.client.gui.screens.recipebook.RecipeBookComponent<net.minecraft.world.inventory.AbstractFurnaceMenu> {
+  public net.minecraft.client.gui.screens.recipebook.FurnaceRecipeBookComponent(net.minecraft.world.inventory.AbstractFurnaceMenu, net.minecraft.network.chat.Component, java.util.List<net.minecraft.client.gui.screens.recipebook.RecipeBookComponent$TabInfo>);
+  protected net.minecraft.client.gui.components.WidgetSprites getFilterButtonTextures();
+  protected boolean isCraftingSlot(net.minecraft.world.inventory.Slot);
+  protected void fillGhostRecipe(net.minecraft.client.gui.screens.recipebook.GhostSlots, net.minecraft.world.item.crafting.display.RecipeDisplay, net.minecraft.util.context.ContextMap);
+  protected net.minecraft.network.chat.Component getRecipeFilterName();
+  protected void selectMatchingRecipes(net.minecraft.client.gui.screens.recipebook.RecipeCollection, net.minecraft.world.entity.player.StackedItemContents);
+}
+=== net.minecraft.client.gui.screens.recipebook.OverlayRecipeComponent
+Compiled from "OverlayRecipeComponent.java"
+public class net.minecraft.client.gui.screens.recipebook.OverlayRecipeComponent extends net.minecraft.client.gui.components.AbstractContainerWidget {
+  public static final int BUTTON_SIZE;
+  public net.minecraft.client.gui.screens.recipebook.OverlayRecipeComponent(net.minecraft.client.gui.screens.recipebook.SlotSelectTime, boolean, net.minecraft.client.gui.screens.recipebook.RecipeBookComponent$RecipePlacer);
+  public void init(net.minecraft.client.gui.screens.recipebook.RecipeButton, net.minecraft.util.context.ContextMap, boolean, int, int);
+  public void focusFirstButton();
+  public net.minecraft.client.gui.screens.recipebook.RecipeButton getOpener();
+  public java.util.List<? extends net.minecraft.client.gui.components.events.GuiEventListener> children();
+  public net.minecraft.client.gui.ComponentPath nextFocusPath(net.minecraft.client.gui.navigation.FocusNavigationEvent);
+  public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent, boolean);
+  protected void extractWidgetRenderState(net.minecraft.client.gui.GuiGraphicsExtractor);
+  public net.minecraft.client.gui.narration.NarratableEntry$NarrationPriority narrationPriority(net.minecraft.client.gui.narration.NarrationTrigger);
+  protected void updateWidgetNarration(net.minecraft.client.gui.narration.NarrationElementOutput);
+  protected int contentHeight();
+}
+=== net.minecraft.client.gui.screens.recipebook.RecipeBookComponent
+Compiled from "RecipeBookComponent.java"
+public abstract class net.minecraft.client.gui.screens.recipebook.RecipeBookComponent<T extends net.minecraft.world.inventory.RecipeBookMenu> extends net.minecraft.client.gui.components.AbstractContainerWidget implements net.minecraft.client.gui.components.Updatable {
+  public static final net.minecraft.client.gui.components.WidgetSprites RECIPE_BUTTON_SPRITES;
+  protected static final net.minecraft.resources.Identifier RECIPE_BOOK_LOCATION;
+  public static final int IMAGE_WIDTH;
+  public static final int IMAGE_HEIGHT;
+  protected net.minecraft.client.gui.components.CycleButton<java.lang.Boolean> filterButton;
+  protected final T menu;
+  protected net.minecraft.client.Minecraft minecraft;
+  public net.minecraft.client.gui.screens.recipebook.RecipeBookComponent(T, java.util.List<net.minecraft.client.gui.screens.recipebook.RecipeBookComponent$TabInfo>);
+  public void init(int, int, net.minecraft.client.Minecraft);
+  protected int contentHeight();
+  public java.util.List<? extends net.minecraft.client.gui.components.events.GuiEventListener> children();
+  public net.minecraft.client.gui.ComponentPath nextFocusPath(net.minecraft.client.gui.navigation.FocusNavigationEvent);
+  protected abstract net.minecraft.client.gui.components.WidgetSprites getFilterButtonTextures();
+  public boolean isWidthTooNarrow();
+  public boolean isActive();
+  public void toggleVisibility();
+  public void setVisible(boolean);
+  public boolean closeOverlay();
+  protected abstract boolean isCraftingSlot(net.minecraft.world.inventory.Slot);
+  public void slotClicked(net.minecraft.client.gui.components.inventory.SlotWidget);
+  protected abstract void selectMatchingRecipes(net.minecraft.client.gui.screens.recipebook.RecipeCollection, net.minecraft.world.entity.player.StackedItemContents);
+  public void tick();
+  public void update(net.minecraft.client.DeltaTracker);
+  protected void extractWidgetRenderState(net.minecraft.client.gui.GuiGraphicsExtractor);
+  public net.minecraft.client.gui.components.Tooltip getGhostSlotTooltip(net.minecraft.world.inventory.Slot);
+  protected abstract net.minecraft.network.chat.Component getRecipeFilterName();
+  public void extractGhostRecipe(net.minecraft.client.gui.GuiGraphicsExtractor, int, int, boolean);
+  public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent, boolean);
+  public boolean mouseDragged(net.minecraft.client.input.MouseButtonEvent, double, double);
+  public boolean repeatLastRecipe(boolean);
+  public boolean hasClickedOutside(double, double, int, int, int, int);
+  public boolean focusSearchBox();
+  public boolean keyPressed(net.minecraft.client.input.KeyEvent);
+  public boolean keyReleased(net.minecraft.client.input.KeyEvent);
+  public boolean charTyped(net.minecraft.client.input.CharacterEvent);
+  public boolean preeditUpdated(net.minecraft.client.input.PreeditEvent);
+  public boolean capturesInput();
+  public void recipesUpdated();
+  public void recipeShown(net.minecraft.world.item.crafting.display.RecipeDisplayId);
+  public void fillGhostRecipe(net.minecraft.world.item.crafting.display.RecipeDisplay);
+  protected abstract void fillGhostRecipe(net.minecraft.client.gui.screens.recipebook.GhostSlots, net.minecraft.world.item.crafting.display.RecipeDisplay, net.minecraft.util.context.ContextMap);
+  protected void sendUpdateSettings();
+  public void updateWidgetNarration(net.minecraft.client.gui.narration.NarrationElementOutput);
+  public java.util.Collection<? extends net.minecraft.client.gui.narration.NarratableEntry> getNarratables();
+}
+=== net.minecraft.client.renderer.item.properties.conditional.HasComponent
+Compiled from "HasComponent.java"
+public final class net.minecraft.client.renderer.item.properties.conditional.HasComponent extends java.lang.Record implements net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperty {
+  public static final com.mojang.serialization.MapCodec<net.minecraft.client.renderer.item.properties.conditional.HasComponent> MAP_CODEC;
+  public net.minecraft.client.renderer.item.properties.conditional.HasComponent(net.minecraft.core.component.DataComponentType<?>, boolean);
+  public boolean get(net.minecraft.world.item.ItemStack, net.minecraft.client.multiplayer.ClientLevel, net.minecraft.world.entity.LivingEntity, int, net.minecraft.world.item.ItemDisplayContext);
+  public com.mojang.serialization.MapCodec<net.minecraft.client.renderer.item.properties.conditional.HasComponent> type();
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public net.minecraft.core.component.DataComponentType<?> componentType();
+  public boolean ignoreDefault();
+}
+=== net.minecraft.client.renderer.pipeline.RenderPipelines
+Compiled from "RenderPipelines.java"
+public class net.minecraft.client.renderer.pipeline.RenderPipelines {
+  public static final float ALPHA_CUTOUT_THRESHOLD_DEFAULT;
+  public static final float ALPHA_CUTOUT_THRESHOLD_CUTOUT_TERRAIN;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline$Snippet GLOBALS_SNIPPET;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline$Snippet OIT_DEPTH_BOUNDS_SNIPPET;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline$Snippet OIT_TRANSMITTANCE_SNIPPET;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline$Snippet OIT_ACCUMULATE_SNIPPET;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline$Snippet GLINT_SNIPPET;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline LEASH;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline GLINT;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline SCREEN_EFFECT;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline ENTITY_OUTLINE_BLIT;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline TRACY_BLIT;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline PANORAMA;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline OUTLINE_CULL;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline OUTLINE_NO_CULL;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline LIGHTMAP;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline$Snippet ANIMATE_SPRITE_SNIPPET;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline ANIMATE_SPRITE_BLIT;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline ANIMATE_SPRITE_INTERPOLATE;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline BLIT_DEPTH_BOUNDS;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline OIT_DEPTH_BOUNDS_CULL;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline BLIT_SKY;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline OIT_COMPOSITE;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline INTEGRATE_DEPTH;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline WATER_MASK;
+  public net.minecraft.client.renderer.pipeline.RenderPipelines();
+  public static java.util.stream.Stream<com.mojang.blaze3d.pipeline.PipelineCache$Key> dynamicPipelinesToPrecompile(net.minecraft.client.renderer.ShaderManager$PipelineCompilationContext);
+  public static java.util.stream.Stream<com.mojang.blaze3d.pipeline.PipelineCache$Key> staticPipelinesToPrecompile();
+  public static <P> com.mojang.blaze3d.pipeline.RenderPipeline dynamicPipeline(P, java.lang.String, java.util.function.Function<P, com.mojang.blaze3d.pipeline.RenderPipeline>);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline terrain(net.minecraft.client.renderer.pipeline.RenderPipelines$TerrainParameters);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline block(net.minecraft.client.renderer.pipeline.RenderPipelines$BlockParameters);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline entity(net.minecraft.client.renderer.pipeline.RenderPipelines$EntityParameters);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline entityShadow(net.minecraft.client.renderer.oit.OitStage);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline item(net.minecraft.client.renderer.pipeline.RenderPipelines$ItemParameters);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline beaconBeam(net.minecraft.client.renderer.pipeline.RenderPipelines$BeaconBeamParameters);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline crumbling(net.minecraft.client.renderer.oit.OitStage);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline text(net.minecraft.client.renderer.pipeline.RenderPipelines$TextParameters);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline additiveVisualEffect(net.minecraft.client.renderer.pipeline.RenderPipelines$AdditiveVisualEffectParameters);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline endPortal(net.minecraft.client.renderer.pipeline.RenderPipelines$EndPortalParameters);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline clouds(net.minecraft.client.renderer.pipeline.RenderPipelines$CloudParameters);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline lines(net.minecraft.client.renderer.pipeline.RenderPipelines$LinesParameters);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline debugPrimitive(net.minecraft.client.renderer.pipeline.RenderPipelines$DebugPrimitiveParameters);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline worldBorder(net.minecraft.client.renderer.oit.OitStage);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline particle(net.minecraft.client.renderer.pipeline.RenderPipelines$ParticleParameters);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline sky(net.minecraft.client.renderer.pipeline.RenderPipelines$SkyParameters);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline blitClouds(net.minecraft.client.renderer.oit.OitStage);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline gui(net.minecraft.client.renderer.pipeline.RenderPipelines$GuiParameters);
+}
+=== net.minecraft.core.component.TypedDataComponent
+Compiled from "TypedDataComponent.java"
+public final class net.minecraft.core.component.TypedDataComponent<T> extends java.lang.Record {
+  public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, net.minecraft.core.component.TypedDataComponent<?>> STREAM_CODEC;
+  public net.minecraft.core.component.TypedDataComponent(net.minecraft.core.component.DataComponentType<T>, T);
+  public static <T> net.minecraft.core.component.TypedDataComponent<T> createUnchecked(net.minecraft.core.component.DataComponentType<T>, java.lang.Object);
+  public void applyTo(net.minecraft.core.component.PatchedDataComponentMap);
+  public <D> com.mojang.serialization.DataResult<D> encodeValue(com.mojang.serialization.DynamicOps<D>);
+  public java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public net.minecraft.core.component.DataComponentType<T> type();
+  public T value();
+}
+=== net.minecraft.network.chat.Component
+Compiled from "Component.java"
+public interface net.minecraft.network.chat.Component extends com.mojang.brigadier.Message,net.minecraft.network.chat.FormattedText {
+  public static final int STRING_SIZE_LIMIT;
+  public abstract net.minecraft.network.chat.Style getStyle();
+  public abstract net.minecraft.network.chat.ComponentContents getContents();
+  public default java.lang.String getString();
+  public abstract java.util.List<net.minecraft.network.chat.Component> getSiblings();
+  public default java.lang.String tryCollapseToString();
+  public default net.minecraft.network.chat.MutableComponent plainCopy();
+  public default net.minecraft.network.chat.MutableComponent copy();
+  public abstract net.minecraft.util.FormattedCharSequence getVisualOrderText();
+  public default <T> java.util.Optional<T> visitUnbounded(net.minecraft.network.chat.FormattedText$StyledContentConsumer<T>, net.minecraft.network.chat.Style);
+  public default <T> java.util.Optional<T> visitUnbounded(net.minecraft.network.chat.FormattedText$ContentConsumer<T>);
+  public static net.minecraft.network.chat.Component nullToEmpty(java.lang.String);
+  public static net.minecraft.network.chat.MutableComponent literal(java.lang.String);
+  public static net.minecraft.network.chat.MutableComponent translatable(java.lang.String);
+  public static net.minecraft.network.chat.MutableComponent translatable(java.lang.String, java.lang.Object...);
+  public static net.minecraft.network.chat.MutableComponent translatableEscape(java.lang.String, java.lang.Object...);
+  public static net.minecraft.network.chat.MutableComponent translatableWithFallback(java.lang.String, java.lang.String);
+  public static net.minecraft.network.chat.MutableComponent translatableWithFallback(java.lang.String, java.lang.String, java.lang.Object...);
+  public static net.minecraft.network.chat.MutableComponent empty();
+  public static net.minecraft.network.chat.MutableComponent keybind(java.lang.String);
+  public static net.minecraft.network.chat.MutableComponent nbt(net.minecraft.util.CompilableString<net.minecraft.commands.arguments.NbtPathArgument$NbtPath>, boolean, boolean, java.util.Optional<net.minecraft.network.chat.Component>, net.minecraft.network.chat.contents.data.DataSource);
+  public static net.minecraft.network.chat.MutableComponent score(net.minecraft.util.CompilableString<net.minecraft.commands.arguments.selector.EntitySelector>, java.lang.String);
+  public static net.minecraft.network.chat.MutableComponent score(java.lang.String, java.lang.String);
+  public static net.minecraft.network.chat.MutableComponent selector(net.minecraft.util.CompilableString<net.minecraft.commands.arguments.selector.EntitySelector>, java.util.Optional<net.minecraft.network.chat.Component>);
+  public static net.minecraft.network.chat.MutableComponent object(net.minecraft.network.chat.contents.objects.ObjectInfo);
+  public static net.minecraft.network.chat.MutableComponent object(net.minecraft.network.chat.contents.objects.ObjectInfo, net.minecraft.network.chat.Component);
+  public static net.minecraft.network.chat.Component translationArg(java.util.Date);
+  public static net.minecraft.network.chat.Component translationArg(com.mojang.brigadier.Message);
+  public static net.minecraft.network.chat.Component translationArg(java.util.UUID);
+  public static net.minecraft.network.chat.Component translationArg(net.minecraft.resources.Identifier);
+  public static net.minecraft.network.chat.Component translationArg(net.minecraft.world.level.ChunkPos);
+  public static net.minecraft.network.chat.Component translationArg(java.net.URI);
+}
+=== net.minecraft.network.chat.FormattedText
+Compiled from "FormattedText.java"
+public interface net.minecraft.network.chat.FormattedText {
+  public static final java.util.Optional<net.minecraft.util.Unit> STOP_ITERATION;
+  public static final int DEFAULT_MAX_ITERATION;
+  public static final net.minecraft.network.chat.FormattedText EMPTY;
+  public abstract <T> java.util.Optional<T> visitUnbounded(net.minecraft.network.chat.FormattedText$ContentConsumer<T>);
+  public abstract <T> java.util.Optional<T> visitUnbounded(net.minecraft.network.chat.FormattedText$StyledContentConsumer<T>, net.minecraft.network.chat.Style);
+  public default <T> java.util.Optional<T> visit(net.minecraft.network.chat.FormattedText$ContentConsumer<T>, T);
+  public default void visitWithoutResult(net.minecraft.network.chat.FormattedText$ContentConsumer<net.minecraft.util.Unit>);
+  public default <T> java.util.Optional<T> visit(net.minecraft.network.chat.FormattedText$StyledContentConsumer<T>, T, net.minecraft.network.chat.Style);
+  public default void visitWithoutResult(net.minecraft.network.chat.FormattedText$StyledContentConsumer<net.minecraft.util.Unit>, net.minecraft.network.chat.Style);
+  public static net.minecraft.network.chat.FormattedText of(java.lang.String);
+  public static net.minecraft.network.chat.FormattedText of(java.lang.String, net.minecraft.network.chat.Style);
+  public static net.minecraft.network.chat.FormattedText composite(net.minecraft.network.chat.FormattedText...);
+  public static net.minecraft.network.chat.FormattedText composite(java.util.List<? extends net.minecraft.network.chat.FormattedText>);
+  public default java.lang.String getString(int);
+}
+=== net.minecraft.network.chat.MutableComponent
+Compiled from "MutableComponent.java"
+public final class net.minecraft.network.chat.MutableComponent implements net.minecraft.network.chat.Component {
+  public static net.minecraft.network.chat.MutableComponent create(net.minecraft.network.chat.ComponentContents);
+  public net.minecraft.network.chat.ComponentContents getContents();
+  public java.util.List<net.minecraft.network.chat.Component> getSiblings();
+  public net.minecraft.network.chat.MutableComponent setStyle(net.minecraft.network.chat.Style);
+  public net.minecraft.network.chat.Style getStyle();
+  public net.minecraft.network.chat.MutableComponent append(java.lang.String);
+  public net.minecraft.network.chat.MutableComponent append(net.minecraft.network.chat.Component);
+  public net.minecraft.network.chat.MutableComponent withStyle(java.util.function.UnaryOperator<net.minecraft.network.chat.Style>);
+  public net.minecraft.network.chat.MutableComponent withStyle(net.minecraft.network.chat.Style);
+  public net.minecraft.network.chat.MutableComponent withStyle(net.minecraft.ChatFormatting...);
+  public net.minecraft.network.chat.MutableComponent withStyle(net.minecraft.ChatFormatting);
+  public net.minecraft.network.chat.MutableComponent withColor(int);
+  public net.minecraft.network.chat.MutableComponent withColor(net.minecraft.network.chat.TextColor);
+  public net.minecraft.network.chat.MutableComponent withoutShadow();
+  public net.minecraft.util.FormattedCharSequence getVisualOrderText();
+  public boolean equals(java.lang.Object);
+  public int hashCode();
+  public java.lang.String toString();
+}
+=== net.minecraft.network.chat.ThrowingComponent
+Compiled from "ThrowingComponent.java"
+public class net.minecraft.network.chat.ThrowingComponent extends java.lang.Exception {
+  public net.minecraft.network.chat.ThrowingComponent(net.minecraft.network.chat.Component);
+  public net.minecraft.network.chat.ThrowingComponent(net.minecraft.network.chat.Component, java.lang.Throwable);
+  public net.minecraft.network.chat.Component getComponent();
+}
+=== net.minecraft.server.gui.PlayerListComponent
+Compiled from "PlayerListComponent.java"
+public class net.minecraft.server.gui.PlayerListComponent extends javax.swing.JList<java.lang.String> {
+  public net.minecraft.server.gui.PlayerListComponent(net.minecraft.server.MinecraftServer);
+  public void tick();
+}
+=== net.minecraft.server.gui.StatsComponent
+Compiled from "StatsComponent.java"
+public class net.minecraft.server.gui.StatsComponent extends javax.swing.JComponent {
+  public net.minecraft.server.gui.StatsComponent(net.minecraft.server.MinecraftServer);
+  public void paint(java.awt.Graphics);
+  public void close();
+}
+=== net.minecraft.server.jsonrpc.api.SchemaComponent
+Compiled from "SchemaComponent.java"
+public final class net.minecraft.server.jsonrpc.api.SchemaComponent<T> extends java.lang.Record {
+  public net.minecraft.server.jsonrpc.api.SchemaComponent(java.lang.String, java.net.URI, net.minecraft.server.jsonrpc.api.Schema<T>);
+  public net.minecraft.server.jsonrpc.api.Schema<T> asRef();
+  public net.minecraft.server.jsonrpc.api.Schema<java.util.List<T>> asArray();
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public java.lang.String name();
+  public java.net.URI ref();
+  public net.minecraft.server.jsonrpc.api.Schema<T> schema();
+}
+=== net.minecraft.world.inventory.tooltip.BundleTooltip
+Compiled from "BundleTooltip.java"
+public final class net.minecraft.world.inventory.tooltip.BundleTooltip extends java.lang.Record implements net.minecraft.world.inventory.tooltip.TooltipComponent {
+  public net.minecraft.world.inventory.tooltip.BundleTooltip(net.minecraft.world.item.component.BundleContents);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public net.minecraft.world.item.component.BundleContents contents();
+}
+=== net.minecraft.world.inventory.tooltip.TooltipComponent
+Compiled from "TooltipComponent.java"
+public interface net.minecraft.world.inventory.tooltip.TooltipComponent {
+}
+=== net.minecraft.world.item.component.ContainerComponent
+Compiled from "ContainerComponent.java"
+public interface net.minecraft.world.item.component.ContainerComponent<T extends net.minecraft.world.item.component.ContainerComponent<T>> {
+  public abstract java.util.stream.Stream<net.minecraft.world.item.ItemStack> itemCopies();
+  public abstract int size();
+  public abstract T copyWithContents(java.util.stream.Stream<net.minecraft.world.item.ItemStack>);
+  public abstract net.minecraft.world.item.component.ContainerComponent$Mutable<T> asMutable();
+}
+=== net.minecraft.world.item.component.InstrumentComponent
+Compiled from "InstrumentComponent.java"
+public final class net.minecraft.world.item.component.InstrumentComponent extends java.lang.Record implements net.minecraft.world.item.component.TooltipProvider {
+  public static final com.mojang.serialization.Codec<net.minecraft.world.item.component.InstrumentComponent> CODEC;
+  public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, net.minecraft.world.item.component.InstrumentComponent> STREAM_CODEC;
+  public net.minecraft.world.item.component.InstrumentComponent(net.minecraft.core.Holder<net.minecraft.world.item.Instrument>);
+  public void addToTooltip(net.minecraft.world.item.Item$TooltipContext, java.util.function.Consumer<net.minecraft.network.chat.Component>, net.minecraft.world.item.TooltipFlag, net.minecraft.core.component.DataComponentGetter);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public net.minecraft.core.Holder<net.minecraft.world.item.Instrument> instrument();
+}
+=== net.minecraft.world.item.crafting.display.SlotDisplay$OnlyWithComponent
+Compiled from "SlotDisplay.java"
+public final class net.minecraft.world.item.crafting.display.SlotDisplay$OnlyWithComponent extends java.lang.Record implements net.minecraft.world.item.crafting.display.SlotDisplay {
+  public static final com.mojang.serialization.MapCodec<net.minecraft.world.item.crafting.display.SlotDisplay$OnlyWithComponent> MAP_CODEC;
+  public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, net.minecraft.world.item.crafting.display.SlotDisplay$OnlyWithComponent> STREAM_CODEC;
+  public static final net.minecraft.world.item.crafting.display.SlotDisplay$Type<net.minecraft.world.item.crafting.display.SlotDisplay$OnlyWithComponent> TYPE;
+  public net.minecraft.world.item.crafting.display.SlotDisplay$OnlyWithComponent(net.minecraft.world.item.crafting.display.SlotDisplay, net.minecraft.core.component.DataComponentType<?>);
+  public <T> java.util.stream.Stream<T> resolve(net.minecraft.util.context.ContextMap, net.minecraft.world.item.crafting.display.DisplayContentsFactory<T>);
+  public net.minecraft.world.item.crafting.display.SlotDisplay$Type<net.minecraft.world.item.crafting.display.SlotDisplay$OnlyWithComponent> type();
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public net.minecraft.world.item.crafting.display.SlotDisplay source();
+  public net.minecraft.core.component.DataComponentType<?> component();
+}

@@ -1,0 +1,7 @@
+/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-api/0.170.1+26.4.1/d78a69488620b6a8b3cd890c750adc2ebd03b312/fabric-api-0.170.1+26.4.1.jar
+/home/runner/.gradle/caches/fabric-loom/minecraftMaven/net/minecraft/minecraft-merged-deobf/26.4.1/minecraft-merged-deobf-26.4.1.jar
+/home/runner/.gradle/caches/fabric-loom/26.4.1/minecraft-client.jar
+/home/runner/.gradle/caches/fabric-loom/26.4.1/minecraft-merged.jar
+/home/runner/.gradle/caches/fabric-loom/26.4.1/minecraft-extracted_server.jar
+/home/runner/.gradle/caches/fabric-loom/26.4.1/minecraft-server.jar
+./.gradle/loom-cache/minecraftMaven/net/minecraft/minecraft-merged-11758013b2/26.4.1/minecraft-merged-11758013b2-26.4.1.jar
