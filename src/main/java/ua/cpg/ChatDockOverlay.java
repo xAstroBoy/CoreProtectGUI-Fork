@@ -28,12 +28,10 @@ import net.minecraft.world.item.Items;
 
 public final class ChatDockOverlay extends AbstractWidget {
     private static final int MIN_W = 320;
-    private static final int MAX_W = 680;
     private static final int COMPACT_SIZE = 26;
     private static final int BOX_ACCENT = 0xFF4AA9D9;
     private static final ItemStack COMPACT_ICON = new ItemStack(Items.DIAMOND_PICKAXE);
     private static final int MIN_ROWS = 1;
-    private static final int MAX_ROWS = 15;
     private static final int HEADER_H = 18;
     private static final int TABS_H = 19;
     private static final int COL_HDR_H = 13;
@@ -102,6 +100,8 @@ public final class ChatDockOverlay extends AbstractWidget {
     private double resizeStartY;
     private int resizeStartW;
     private int resizeStartRows;
+    private int resizeStartH;
+    private float resizeStartScale;
 
     public ChatDockOverlay(Screen parent, int screenW, int screenH) {
         super(
@@ -121,7 +121,7 @@ public final class ChatDockOverlay extends AbstractWidget {
         Config cfg = Config.get();
         if (cfg.chatDockCollapsed) return 1.0F;
         float s = cfg.chatDockScale;
-        return BoxLook.crisp((s < 0.5F || s > 1.25F) ? 0.85F : s);
+        return BoxLook.limit(s <= 0 ? 0.85F : s);
     }
 
     private static float nextScale(int delta) {
@@ -152,14 +152,14 @@ public final class ChatDockOverlay extends AbstractWidget {
         if (Config.get().chatDockCollapsed) {
             return COMPACT_SIZE;
         }
-        int maxAllowed = Math.max(MIN_W, Math.min(MAX_W, Math.round((screenW - 8) / uiScale())));
+        int maxAllowed = Math.max(MIN_W, Math.round((screenW - 8) / uiScale()));
         int saved = Config.get().chatDockW;
         return Math.clamp(saved <= 0 ? 416 : saved, MIN_W, maxAllowed);
     }
 
     private static int maxVisibleRows() {
         int saved = Config.get().chatDockRows;
-        return Math.clamp(saved <= 0 ? 6 : saved, MIN_ROWS, MAX_ROWS);
+        return Math.max(MIN_ROWS, saved <= 0 ? 6 : saved);
     }
 
     private void syncDefaultSelectedPlayer() {
@@ -1416,6 +1416,8 @@ public final class ChatDockOverlay extends AbstractWidget {
             this.resizeStartY = smy;
             this.resizeStartW = this.getWidth();
             this.resizeStartRows = maxVisibleRows();
+            this.resizeStartH = this.getHeight();
+            this.resizeStartScale = uiScale();
             return true;
         }
         if (my >= this.getY() && my < this.getY() + HEADER_H) {
@@ -1470,11 +1472,19 @@ public final class ChatDockOverlay extends AbstractWidget {
         }
         if (this.resizing) {
             Config cfg = Config.get();
-            float s = uiScale();
-            int maxAllowed = Math.max(MIN_W, Math.min(MAX_W, Math.round((this.screenW - this.getX() - 4) / s)));
-            cfg.chatDockW = Math.clamp((int)Math.round(this.resizeStartW + (event.x() - this.resizeStartX) / s), MIN_W, maxAllowed);
-            int deltaRows = (int)Math.round((event.y() - this.resizeStartY) / (ROW_H * s));
-            cfg.chatDockRows = Math.clamp(this.resizeStartRows + deltaRows, MIN_ROWS, MAX_ROWS);
+            // Only the width shrinks the whole dock. Dragging up removes rows first, then shrinks it too.
+            double dx = event.x() - this.resizeStartX;
+            double dy = event.y() - this.resizeStartY;
+            // Only the Rows tab gets shorter by dropping rows.
+            int shown = Math.min(CoreProtectGui.lastRowCount(), this.resizeStartRows);
+            int rowsGone = activeTab == 0 ? Math.max(0, shown - MIN_ROWS) : 0;
+            boolean tooShort = dy < -rowsGone * ROW_H * this.resizeStartScale;
+            int minH = this.resizeStartH - rowsGone * ROW_H;
+            BoxLook.Resized r = BoxLook.resize(this.resizeStartScale, this.resizeStartW, this.resizeStartH, dx, dy, MIN_W, minH, tooShort);
+            cfg.chatDockScale = r.scale();
+            cfg.chatDockW = r.w();
+            int deltaRows = (int) Math.round((dy / r.scale()) / ROW_H);
+            cfg.chatDockRows = Math.max(MIN_ROWS, this.resizeStartRows + deltaRows);
             this.setWidth(dockWidth(this.screenW));
             this.setHeight(computeHeight());
             this.setY(clampY(this.getY(), this.screenH, this.getHeight()));
