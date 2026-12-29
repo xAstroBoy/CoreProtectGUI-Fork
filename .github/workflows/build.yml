@@ -58,7 +58,12 @@ jobs:
       # Runs after the 26.3 jars are collected, because clean empties build/libs.
       - name: Build Fabric 26.4
         run: |
-          ./gradlew clean build --no-daemon --console=plain -Pminecraft_version=26.4 -Pminecraft_dep='~26.4' -Pfabric_api_version=0.169.4+26.4 -Pversion=2.1.0-fork+26.4
+          ./gradlew clean build --no-daemon --console=plain -Pminecraft_version=26.4 -Pminecraft_dep='~26.4' -Pfabric_api_version=0.169.4+26.4 -Pversion=2.1.0-fork+26.4 > fabric264.log 2>&1 || {
+            cat fabric264.log
+            msg=$(grep -E -A4 'error:|What went wrong|Could not' fabric264.log | head -60 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+            echo "::error title=Fabric 26.4::$msg"
+            exit 1
+          }
           cp build/libs/coreprotectgui-fork-2.1.0-fork+26.4.jar dist/coreprotectgui-fork-2.1.0-fork+26.4-fabric.jar
           unzip -p dist/coreprotectgui-fork-2.1.0-fork+26.4-fabric.jar fabric.mod.json | grep -E '"(version|minecraft)"'
           ls -lh dist/
