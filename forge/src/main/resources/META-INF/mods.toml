@@ -10,7 +10,7 @@ version="2.1.0-fork+26.3"
 displayName="CoreProtectGUI Fork"
 displayURL="https://github.com/xAstroBoy/CoreProtectGUI-Fork"
 logoFile="assets/coreprotectgui/icon.png"
-authors="Sbirioni, xAstroBoy"
+authors="Sbirioni, xAstroBoy, Charamander22"
 description='''
 Open-source fork of CoreProtectGUI 2.0.0+26.3 for Forge: non-intrusive Chat Dock, r:100/#global rollback & restore parity, #preview, copy/fill-chat actions, /co status fix, and telemetry removed.
 '''
