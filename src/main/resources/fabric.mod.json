@@ -5,7 +5,8 @@
 	"name": "CoreProtectGUI",
 	"description": "Turns CoreProtect's chat output into a proper window: player heads, item icons, translated names, filters, sorting, per-player summaries, a right-click menu on every row, marks in the world, export, and a form for every command. Four looks: Classic, Modern, Atlas (an old book) and High contrast. Entirely client-side, nothing to install on the server. Anonymous statistics and error reports only if you agree.",
 	"authors": [
-		"Sbirioni"
+		"Sbirioni",
+		"Charamander22"
 	],
 	"contact": {
 		"homepage": "https://modrinth.com/mod/coreprotectgui",
