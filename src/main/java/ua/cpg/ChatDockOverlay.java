@@ -27,7 +27,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 public final class ChatDockOverlay extends AbstractWidget {
-    private static final int MIN_W = 320;
+    private static final int MIN_W = 240;
     private static final int COMPACT_SIZE = 26;
     private static final int BOX_ACCENT = 0xFF4AA9D9;
     private static final ItemStack COMPACT_ICON = new ItemStack(Items.DIAMOND_PICKAXE);
@@ -437,7 +437,8 @@ public final class ChatDockOverlay extends AbstractWidget {
         String quietLabel = cfg.nonIntrusiveMode ? "Quiet:ON" : "Auto:ON";
         int quietW = 50;
         int quietX = scaleX - quietW - 3;
-        this.pills.add(new Pill(
+        boolean roomy = dockW >= 320;
+        if (roomy) this.pills.add(new Pill(
             quietLabel,
             cfg.nonIntrusiveMode
                 ? "Non-Intrusive Mode: ON (never blurs screen)\nClick for classic Auto-Open"
@@ -452,7 +453,7 @@ public final class ChatDockOverlay extends AbstractWidget {
         String popLabel = cfg.autoOpenChat ? "ChatPop:ON" : "ChatPop:OFF";
         int popW = 64;
         int popX = quietX - popW - 3;
-        this.pills.add(new Pill(
+        if (roomy) this.pills.add(new Pill(
             popLabel,
             cfg.autoOpenChat ? "Open Chat on lookup: ON" : "Open Chat on lookup: OFF",
             popX, y + 3, popW, 13, cfg.autoOpenChat ? Tone.ACCENT : Tone.NORMAL,
@@ -464,7 +465,7 @@ public final class ChatDockOverlay extends AbstractWidget {
 
         boolean inspOn = CoreProtectGui.isInspectorEnabled();
         int coIW = 36;
-        int coIX = popX - coIW - 3;
+        int coIX = (roomy ? popX : scaleX) - coIW - 3;
         this.pills.add(new Pill(
             inspOn ? "i:ON" : "/co i",
             (inspOn ? "Inspector: ON\n" : "Inspector: OFF\n")
@@ -1042,9 +1043,10 @@ public final class ChatDockOverlay extends AbstractWidget {
         int actIconX = x + 6;
         int headX = actIconX + 18;
         int playerNameX = headX + 19;
-        int itemIconX = x + Math.min(200, Math.max(128, w * 36 / 100));
+        boolean narrow = w < 320;
+        int itemIconX = x + (narrow ? 96 : Math.min(200, Math.max(128, w * 36 / 100)));
         int itemNameX = itemIconX + 19;
-        int qtyRightX = x + w - 76;
+        int qtyRightX = x + w - (narrow ? 8 : 76);
         int whenRightX = x + w - 6;
 
         // Subtle column header with hairline rule
@@ -1054,7 +1056,7 @@ public final class ChatDockOverlay extends AbstractWidget {
         String qtyHdr = "Qty";
         graphics.text(font, qtyHdr, qtyRightX - font.width(qtyHdr), bodyY + 2, t.muted, t.shadow());
         String whenHdr = "When";
-        graphics.text(font, whenHdr, whenRightX - font.width(whenHdr), bodyY + 2, t.muted, t.shadow());
+        if (!narrow) graphics.text(font, whenHdr, whenRightX - font.width(whenHdr), bodyY + 2, t.muted, t.shadow());
 
         int rowsTop = bodyY + COL_HDR_H + 2;
         if (lookup == null || lookup.rows().isEmpty()) {
@@ -1127,7 +1129,7 @@ public final class ChatDockOverlay extends AbstractWidget {
             }
 
             String when = row.timeAgo();
-            graphics.text(font, when, whenRightX - font.width(when), textY, t.muted, t.shadow());
+            if (!narrow) graphics.text(font, when, whenRightX - font.width(when), textY, t.muted, t.shadow());
 
             if (hovered && hoveredTip == null) {
                 StringBuilder tip = new StringBuilder().append(actor).append(' ').append(Names.verb(e.verb()));
