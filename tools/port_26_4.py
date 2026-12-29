@@ -54,6 +54,12 @@ CALL = re.compile(r"(\.extract(?:Background|RenderState|WidgetRenderState|Conten
 # AbstractWidget.visible is protected in 26.4.
 OTHERS = r"((?:widget|box|this\.valueInput|this\.writtenBox|field\.box\(\)))\.visible"
 
+edit(CPG + "ThemedButton.java", "Minecraft().mouseHandler.isLeftPressed()",
+     "(org.lwjgl.sdl.SDLMouse.SDL_GetMouseState((java.nio.FloatBuffer) null, null)"
+     " & org.lwjgl.sdl.SDLMouse.SDL_BUTTON_LMASK) != 0")
+edit(CPG + "Draw.java", "RenderPipeline pipeline = RenderPipelines.GUI_TEXTURED;",
+     "var pipeline = RenderPipelines.GUI_TEXTURED;")
+
 for base in ("src/main/java", "neoforge/src/main/java", "forge/src/main/java"):
     for path in (root / base).rglob("*.java"):
         text = path.read_text(encoding="utf-8")
@@ -66,6 +72,7 @@ for base in ("src/main/java", "neoforge/src/main/java", "forge/src/main/java"):
                             "net.minecraft.client.renderer.pipeline.RenderPipelines")
         text = text.replace("com.mojang.renderpearl.api.pipeline.RenderPipeline",
                             "com.mojang.blaze3d.pipeline.RenderPipeline")
+        text = re.sub(r"\bRenderPipelines\.GUI_TEXTURED\b", "net.minecraft.client.gui.GuiPipeline.TEXTURED", text)
         path.write_text(text, encoding="utf-8")
 
 # Versions and mod metadata.
