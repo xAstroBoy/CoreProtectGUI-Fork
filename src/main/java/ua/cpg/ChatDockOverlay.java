@@ -272,7 +272,7 @@ public final class ChatDockOverlay extends AbstractWidget {
 
     /**
      * Applies the current row selection: the player list (u:a,b) and a Time that reaches the oldest
-     * selected row (rounded up). The Action stays what the player chose, All by default.
+     * selected row (rounded up). The Action stays what the player chose; a double click sets it.
      */
     private static void applySelection(Lookup lookup, int fallbackIdx) {
         java.util.List<Integer> rows = effectiveRows(lookup, fallbackIdx);
@@ -538,7 +538,7 @@ public final class ChatDockOverlay extends AbstractWidget {
         this.pills.add(new Pill(
             "Act: " + (activeAction().isEmpty() ? "all" : activeAction()),
             "Action filter\nLClick: Next (" + (nextA.isEmpty() ? "all" : nextA) + ")\nRClick: Prev (" + (prevA.isEmpty() ? "all" : prevA) + ")",
-            px, y, w1, ph, Tone.NORMAL,
+            px, y, w1, ph, activeAction().isEmpty() ? Tone.NORMAL : Tone.ACCENT,
             () -> { cfg.dockAction = nextA; cfg.save(); },
             () -> { cfg.dockAction = prevA; cfg.save(); }
         ));
@@ -1135,7 +1135,12 @@ public final class ChatDockOverlay extends AbstractWidget {
                 if (!target.isBlank()) tip.append(' ').append(target);
                 if (row.hasExactTime()) tip.append('\n').append(row.exactTimeLocal());
                 if (row.hasLocation()) tip.append('\n').append(row.location());
-                tip.append("\nClick to select · Ctrl+Click to add more · Double-click to copy username");
+                tip.append("\nClick to select · Ctrl+Click to add more");
+                String action = Rollback.action(e);
+                if (action != null) {
+                    tip.append("\nDouble-click: ").append(action.equals(activeAction()) ? "all actions again" : "only " + action);
+                }
+                tip.append(keyTip("\nRClick: Copy username"));
                 hoveredTip = tip.toString();
             }
         }
@@ -1414,6 +1419,11 @@ public final class ChatDockOverlay extends AbstractWidget {
                 int rel = (int)((my - listTop) / ROW_H);
                 int idx = this.scrollOffset + rel;
                 if (rel >= 0 && rel < maxVisibleRows() && idx < lookup.rows().size()) {
+                    LogEntry clicked = lookup.rows().get(idx).entry();
+                    if (right) {
+                        if (clicked.actor() != null && !clicked.actor().isBlank()) copyText(clicked.actor());
+                        return true;
+                    }
                     // Ctrl (Cmd on macOS) adds or removes a row; a plain click selects just that one.
                     boolean additive = event.hasControlDown();
                     syncSelectionLookup(lookup);
@@ -1432,9 +1442,12 @@ public final class ChatDockOverlay extends AbstractWidget {
                     }
                     this.selectedRowIdx = idx;
                     applySelection(lookup, idx);
-                    String actor = lookup.rows().get(idx).entry().actor();
-                    if (doubled && !additive && actor != null && !actor.isBlank()) {
-                        copyText(actor);
+                    // A double click filters by the row's action, and another one goes back to all.
+                    String action = Rollback.action(clicked);
+                    if (doubled && !additive && action != null) {
+                        Config cfg = Config.get();
+                        cfg.dockAction = action.equals(activeAction()) ? "" : action;
+                        cfg.save();
                     }
                     return true;
                 }
