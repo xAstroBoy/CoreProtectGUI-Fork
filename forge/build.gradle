@@ -73,6 +73,12 @@ tasks.named('compileStubsJava', JavaCompile) {
     options.release = 25
 }
 
+tasks.named('jar', Jar) {
+    manifest {
+        attributes('MixinConfigs': 'coreprotectgui.mixins.json')
+    }
+}
+
 tasks.withType(ProcessResources).configureEach {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }

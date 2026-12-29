@@ -22,6 +22,7 @@ import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemStack;
 import org.joml.Vector2i;
+import ua.cpg.ui.ScreenFrame;
 
 public final class Draw {
     public static final int TOOLTIP_WIDTH = 220;
@@ -50,9 +51,9 @@ public final class Draw {
     public static void scissor(GuiGraphicsExtractor graphics, int x1, int y1, int x2, int y2) {
         Window window = Minecraft.getInstance().getWindow();
         int scale = Math.max(1, window.getGuiScale());
-        int width = Math.max(1, window.getWidth() / scale);
-        int height = Math.max(1, window.getHeight() / scale);
-        x1 = Math.clamp(x1, 0, width - 1);
+        int width = ScreenFrame.room(Math.max(1, window.getWidth() / scale));
+        int height = ScreenFrame.roomDown(Math.max(1, window.getHeight() / scale));
+        x1 =Math.clamp(x1, 0, width - 1);
         y1 = Math.clamp(y1, 0, height - 1);
         graphics.enableScissor(x1, y1, Math.clamp(x2, x1 + 1, width), Math.clamp(y2, y1 + 1, height));
     }
