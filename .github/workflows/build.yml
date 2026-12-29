@@ -62,6 +62,7 @@ jobs:
           git archive HEAD | tar -x -C ../port264
           python3 tools/port_26_4.py ../port264
           cd ../port264
+          chmod +x gradlew
           ./gradlew build --no-daemon --console=plain
           (cd neoforge && ../gradlew build --no-daemon --console=plain)
           (cd forge && ../gradlew build --no-daemon --console=plain)
