@@ -30,7 +30,7 @@ public final class ChatDockOverlay extends AbstractWidget {
     private static final int MIN_W = 320;
     private static final int MAX_W = 680;
     private static final int COMPACT_SIZE = 26;
-    private static final float[] SCALES = {0.65F, 0.75F, 0.85F, 1.0F};
+    private static final int BOX_ACCENT = 0xFF4AA9D9;
     private static final ItemStack COMPACT_ICON = new ItemStack(Items.DIAMOND_PICKAXE);
     private static final int MIN_ROWS = 1;
     private static final int MAX_ROWS = 15;
@@ -121,21 +121,16 @@ public final class ChatDockOverlay extends AbstractWidget {
         Config cfg = Config.get();
         if (cfg.chatDockCollapsed) return 1.0F;
         float s = cfg.chatDockScale;
-        return (s < 0.5F || s > 1.25F) ? 0.85F : s;
+        return BoxLook.crisp((s < 0.5F || s > 1.25F) ? 0.85F : s);
     }
 
     private static float nextScale(int delta) {
-        float cur = uiScale();
-        int best = 0;
-        float bestDiff = Float.MAX_VALUE;
-        for (int i = 0; i < SCALES.length; i++) {
-            float d = Math.abs(SCALES[i] - cur);
-            if (d < bestDiff) {
-                bestDiff = d;
-                best = i;
-            }
-        }
-        return SCALES[Math.floorMod(best + delta, SCALES.length)];
+        return BoxLook.nextScale(uiScale(), delta);
+    }
+
+    /** Classic and Modern share the look of the TFM Admin Panel boxes; Atlas and High Contrast keep their own. */
+    private static boolean boxLook(Theme t) {
+        return !t.textured() && !t.solid();
     }
 
     private double toLocalX(double sx) {
@@ -978,33 +973,17 @@ public final class ChatDockOverlay extends AbstractWidget {
         graphics.pose().translate(-x, -y);
 
         // Native CoreProtectGUI themed panel (Modern / Atlas / Classic / High Contrast)
-        if (t.textured()) {
-            Atlas.panel(graphics, x, y, x + w, y + h);
-        } else if (t.chrome) {
-            int rad = t.radius();
-            Draw.rounded(graphics, x - 1, y - 1, x + w + 1, y + h + 1, rad + 1, t.edge());
-            Draw.rounded(graphics, x, y, x + w, y + h, rad, t.panel);
-            graphics.fill(x + rad, y, x + w - rad, y + 1, t.highlight());
-        } else {
-            graphics.fill(x - 1, y - 1, x + w + 1, y + h + 1, 0xCC000000);
-            graphics.fill(x, y, x + w, y + h, t.panel);
-            graphics.fill(x, y, x + w, y + 1, t.highlight());
-        }
-
+        boolean boxLook = boxLook(t);
         int rows = CoreProtectGui.lastRowCount();
         if (cfg.chatDockCollapsed) {
             boolean hov = this.isMouseOver(mouseX, mouseY);
-            if (hov) {
-                Draw.rounded(graphics, x, y, x + w, y + h, t.chrome ? t.radius() : 0, t.hoverSoft());
-            }
-            graphics.item(COMPACT_ICON, x + (w - 16) / 2, y + (h - 16) / 2);
+            // The small square is the same in every theme, so it lines up with the TFM ones.
+            BoxLook.tile(graphics, x, y, COMPACT_SIZE, COMPACT_ICON, BOX_ACCENT, hov, false);
             if (CoreProtectGui.isInspectorEnabled()) {
-                Draw.rounded(graphics, x + w - 7, y + 3, x + w - 3, y + 7, 2, 0xFF4ADE80);
+                BoxLook.light(graphics, x, y, 0xFF3FC46F);
             }
             if (rows > 0) {
-                String cnt = rows > 99 ? "99+" : String.valueOf(rows);
-                int cw = font.width(cnt);
-                graphics.text(font, cnt, x + w - cw - 2, y + h - 9, t.accentSolid(), true);
+                BoxLook.badge(graphics, font, x, y, COMPACT_SIZE, rows > 99 ? "99+" : String.valueOf(rows), 0xFF2F78A8);
             }
             graphics.pose().popMatrix();
             if (hov) {
@@ -1017,12 +996,20 @@ public final class ChatDockOverlay extends AbstractWidget {
             return;
         }
 
-        graphics.fill(x + 4, y + HEADER_H, x + w - 4, y + HEADER_H + 1, t.divider());
         String title = "CoreProtect";
-        graphics.text(font, title, x + 6, y + 5, t.text, t.shadow());
-        String badge = rows > 0 ? ("· " + rows) : "";
-        if (!badge.isEmpty()) {
-            graphics.text(font, badge, x + 6 + font.width(title) + 4, y + 5, t.muted, t.shadow());
+        if (boxLook) {
+            BoxLook.panel(graphics, x, y, w, h, 0);
+            BoxLook.header(graphics, font, x, y, w, HEADER_H, COMPACT_ICON, title, BOX_ACCENT);
+        } else {
+            if (t.textured()) {
+                Atlas.panel(graphics, x, y, x + w, y + h);
+            } else {
+                Draw.rounded(graphics, x - 1, y - 1, x + w + 1, y + h + 1, 1, t.edge());
+                graphics.fill(x, y, x + w, y + h, t.panel);
+                graphics.fill(x, y, x + w, y + 1, t.highlight());
+            }
+            graphics.fill(x + 4, y + HEADER_H, x + w - 4, y + HEADER_H + 1, t.divider());
+            graphics.text(font, title, x + 6, y + 5, t.text, t.shadow());
         }
 
         String hoveredTip = null;
@@ -1056,7 +1043,7 @@ public final class ChatDockOverlay extends AbstractWidget {
 
         if (!cfg.chatDockCollapsed) {
             boolean gripHover = lmx >= x + w - 14 && lmx <= x + w && lmy >= y + h - 14 && lmy <= y + h;
-            graphics.text(font, "◢", x + w - 9, y + h - 10, (this.resizing || gripHover) ? t.accentSolid() : t.muted, false);
+            BoxLook.grip(graphics, x + w, y + h, (this.resizing || gripHover) ? t.accentSolid() : boxLook ? 0xFF7E8B9D : t.muted);
             if (gripHover && hoveredTip == null) {
                 hoveredTip = "Drag corner to resize dock (" + w + "px, " + maxVisibleRows() + " rows)";
             }
@@ -1116,10 +1103,12 @@ public final class ChatDockOverlay extends AbstractWidget {
 
             int actCol = ActionColours.of(e);
             if (selected) {
-                Draw.rounded(graphics, x + 3, ry, x + w - 3, ry + ROW_H, 2, t.hover());
-                graphics.fill(x + 3, ry + 2, x + 5, ry + ROW_H - 2, t.accentSolid());
+                Draw.rounded(graphics, x + 3, ry, x + w - 3, ry + ROW_H, boxLook(t) ? 0 : 2, boxLook(t) ? 0xFF243448 : t.hover());
+                graphics.fill(x + 3, ry, x + 5, ry + ROW_H, boxLook(t) ? BOX_ACCENT : t.accentSolid());
             } else if (hovered) {
-                Draw.rounded(graphics, x + 3, ry, x + w - 3, ry + ROW_H, 2, t.rowHover);
+                Draw.rounded(graphics, x + 3, ry, x + w - 3, ry + ROW_H, boxLook(t) ? 0 : 2, boxLook(t) ? 0xFF343C48 : t.rowHover);
+            } else if (boxLook(t)) {
+                graphics.fill(x + 3, ry, x + w - 3, ry + ROW_H, i % 2 == 0 ? 0xFF1C2028 : 0xFF14171D);
             } else if (i % 2 == 1 && t.rowAlt != 0) {
                 graphics.fill(x + 3, ry, x + w - 3, ry + ROW_H, t.rowAlt);
             }
@@ -1172,6 +1161,9 @@ public final class ChatDockOverlay extends AbstractWidget {
                 hoveredTip = tip.toString();
             }
         }
+        if (boxLook(t)) {
+            BoxLook.scrollbar(graphics, x + w - 3, rowsTop, visible * ROW_H, visible / (double)list.size(), this.scrollOffset, maxScroll, BOX_ACCENT);
+        }
 
         int footerY = bodyY + COL_HDR_H + visible * ROW_H + (activePreview() ? 64 : 44);
         String hint = lookup.totalPages() > 1
@@ -1182,6 +1174,20 @@ public final class ChatDockOverlay extends AbstractWidget {
     }
 
     private static void drawPill(GuiGraphicsExtractor graphics, Font font, Theme t, Pill p, boolean hover) {
+        if (boxLook(t)) {
+            int base = switch (p.tone) {
+                case ACCENT, ACTIVE -> 0xFF2B6293;
+                case DANGER -> BoxLook.RED;
+                case SUCCESS -> 0xFF2A6B50;
+                default -> BoxLook.BASE;
+            };
+            if (p.tone == Tone.TAB_ON || p.tone == Tone.TAB_OFF) {
+                BoxLook.tab(graphics, font, p.x, p.y, p.w, p.h, p.label, p.tone == Tone.TAB_ON, hover, BOX_ACCENT, 0);
+            } else {
+                BoxLook.button(graphics, font, p.x, p.y, p.w, p.h, p.label, base, hover);
+            }
+            return;
+        }
         int rad = t.chrome ? 3 : 0;
         if (p.tone == Tone.TAB_ON || p.tone == Tone.TAB_OFF) {
             boolean active = (p.tone == Tone.TAB_ON);
@@ -1228,10 +1234,14 @@ public final class ChatDockOverlay extends AbstractWidget {
     private void drawPlayerInputBox(GuiGraphicsExtractor graphics, Font font, Theme t, int mouseX, int mouseY) {
         int bx = this.playerBoxX, by = this.playerBoxY, bw = this.playerBoxW, bh = this.playerBoxH;
         boolean hov = mouseX >= bx && mouseX < bx + bw && mouseY >= by && mouseY < by + bh;
-        int rad = t.chrome ? 3 : 0;
-        int border = this.playerBoxFocused ? t.accentSolid() : (hov ? t.divider() : t.cellEdge());
-        Draw.rounded(graphics, bx - 1, by - 1, bx + bw + 1, by + bh + 1, rad + 1, border);
-        Draw.rounded(graphics, bx, by, bx + bw, by + bh, rad, t.light() ? 0x33FFFFFF : 0x88000000);
+        if (boxLook(t)) {
+            BoxLook.field(graphics, bx, by, bw, bh, this.playerBoxFocused, hov, BOX_ACCENT);
+        } else {
+            int rad = t.chrome ? 3 : 0;
+            int border = this.playerBoxFocused ? t.accentSolid() : (hov ? t.divider() : t.cellEdge());
+            Draw.rounded(graphics, bx - 1, by - 1, bx + bw + 1, by + bh + 1, rad + 1, border);
+            Draw.rounded(graphics, bx, by, bx + bw, by + bh, rad, t.light() ? 0x33FFFFFF : 0x88000000);
+        }
         String val = selectedPlayer == null ? "" : selectedPlayer;
         if (val.isEmpty() && !this.playerBoxFocused) {
             graphics.text(font, font.plainSubstrByWidth("Player (type or pick v)...", bw - 8), bx + 5, by + 4, t.muted, t.shadow());
@@ -1256,9 +1266,13 @@ public final class ChatDockOverlay extends AbstractWidget {
         int maxScroll = Math.max(0, list.size() - maxVis);
         if (this.dropdownScroll > maxScroll) this.dropdownScroll = maxScroll;
 
-        int rad = t.chrome ? 3 : 0;
-        Draw.rounded(graphics, this.dropX - 1, this.dropY - 1, this.dropX + this.dropW + 1, this.dropY + this.dropH + 1, rad + 1, t.edge());
-        Draw.rounded(graphics, this.dropX, this.dropY, this.dropX + this.dropW, this.dropY + this.dropH, rad, t.overlay);
+        if (boxLook(t)) {
+            BoxLook.panel(graphics, this.dropX, this.dropY, this.dropW, this.dropH, 0);
+        } else {
+            int rad = t.chrome ? 3 : 0;
+            Draw.rounded(graphics, this.dropX - 1, this.dropY - 1, this.dropX + this.dropW + 1, this.dropY + this.dropH + 1, rad + 1, t.edge());
+            Draw.rounded(graphics, this.dropX, this.dropY, this.dropX + this.dropW, this.dropY + this.dropH, rad, t.overlay);
+        }
 
         for (int i = 0; i < maxVis; i++) {
             int idx = this.dropdownScroll + i;

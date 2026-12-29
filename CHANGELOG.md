@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Chat Dock redrawn in the Classic and Modern themes to match the TFM Admin Panel boxes: bevelled buttons, an icon in the header, a scrollbar, and a small square with a proper count badge.
+- Chat Dock text is sharp at almost every size: the dock uses sizes that fit whole screen pixels at your GUI scale, plus 65%.
 - "Auto /co i on join" no longer turns the inspector off when the server had kept it on: it now sends `/co i on`.
 - Right click on the dock's small `/co i` button fills chat, like the other buttons. It used to switch "Auto /co i on join", which was easy to do by accident; that option stays in the Tools tab and in the settings.
 - Non-player causes keep their # in commands (u:#piston, u:#tnt) in row menus, Chat Dock selections and the Rollback / Restore forms.
