@@ -159,7 +159,11 @@ public final class ChatDockOverlay extends AbstractWidget {
 
     private static int maxVisibleRows() {
         int saved = Config.get().chatDockRows;
-        return Math.max(MIN_ROWS, saved <= 0 ? 6 : saved);
+        int wanted = saved <= 0 ? 6 : saved;
+        // Never taller than the screen, or the resize corner can't be reached. The saved number is kept.
+        int chrome = HEADER_H + TABS_H + COL_HDR_H + 6 + 40 + 14 + (activePreview() ? 20 : 0);
+        int room = (int) ((Minecraft.getInstance().getWindow().getGuiScaledHeight() - 24) / uiScale()) - chrome;
+        return Math.max(MIN_ROWS, Math.min(wanted, room / ROW_H));
     }
 
     private void syncDefaultSelectedPlayer() {
@@ -931,8 +935,9 @@ public final class ChatDockOverlay extends AbstractWidget {
         int desiredH = computeHeight();
         if (this.getHeight() != desiredH) {
             this.setHeight(desiredH);
-            this.setY(clampY(this.getY(), this.screenH, desiredH));
         }
+        // Every frame: changing the scale makes the dock taller on screen without changing its height here.
+        this.setY(clampY(this.getY(), this.screenH, desiredH));
         this.rebuildPills();
 
         int x = this.getX();
