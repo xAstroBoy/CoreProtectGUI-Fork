@@ -179,8 +179,7 @@ public final class ChatDockOverlay extends AbstractWidget {
         }
         return switch (activeTab) {
             case 0 -> {
-                int rows = CoreProtectGui.lastRowCount();
-                int visibleRows = Math.max(1, Math.min(rows, maxVisibleRows()));
+                int visibleRows = maxVisibleRows();
                 int previewStrip = activePreview() ? 20 : 0;
                 // header + tabs + col header + rows + params strip + action bar + optional preview strip + footer
                 yield HEADER_H + TABS_H + COL_HDR_H + (visibleRows * ROW_H + 6) + 20 + 20 + previewStrip + 14;
@@ -559,7 +558,7 @@ public final class ChatDockOverlay extends AbstractWidget {
     private void buildRowsTabPills(int x, int bodyY, int avail, int gap) {
         Lookup lookup = CoreProtectGui.lastLookup();
         int rowCount = lookup != null ? lookup.rows().size() : 0;
-        int visible = Math.max(1, Math.min(rowCount, maxVisibleRows()));
+        int visible = maxVisibleRows();
         String target = currentSelectedActor(lookup);
 
         // Parameter strip right inside Rows tab (Time | Rad | Act | #preview toggle)
@@ -1150,7 +1149,7 @@ public final class ChatDockOverlay extends AbstractWidget {
             BoxLook.scrollbar(graphics, x + w - 3, rowsTop, visible * ROW_H, visible / (double)list.size(), this.scrollOffset, maxScroll, BOX_ACCENT);
         }
 
-        int footerY = bodyY + COL_HDR_H + visible * ROW_H + (activePreview() ? 64 : 44);
+        int footerY = bodyY + COL_HDR_H + maxVis * ROW_H + (activePreview() ? 64 : 44);
         String hint = lookup.totalPages() > 1
             ? ("Page " + lookup.currentPage() + "/" + lookup.totalPages() + " · " + currentSelectedActor(lookup))
             : ("Selected: " + currentSelectedActor(lookup));
@@ -1465,19 +1464,19 @@ public final class ChatDockOverlay extends AbstractWidget {
         }
         if (this.resizing) {
             Config cfg = Config.get();
-            // Only the width shrinks the whole dock. Dragging up removes rows first, then shrinks it too.
+            // Width and height drag separately. A sideways drag that wobbles doesn't change the height.
             double dx = event.x() - this.resizeStartX;
             double dy = event.y() - this.resizeStartY;
-            // Only the Rows tab gets shorter by dropping rows.
-            int shown = Math.min(CoreProtectGui.lastRowCount(), this.resizeStartRows);
-            int rowsGone = activeTab == 0 ? Math.max(0, shown - MIN_ROWS) : 0;
-            boolean tooShort = dy < -rowsGone * ROW_H * this.resizeStartScale;
-            int minH = this.resizeStartH - rowsGone * ROW_H;
-            BoxLook.Resized r = BoxLook.resize(this.resizeStartScale, this.resizeStartW, this.resizeStartH, dx, dy, MIN_W, minH, tooShort);
+            boolean tall = activeTab == 0 && Math.abs(dy) > 3;
+            int minH = this.resizeStartH - (this.resizeStartRows - MIN_ROWS) * ROW_H;
+            BoxLook.Resized r = BoxLook.resize(this.resizeStartScale, this.resizeStartW, this.resizeStartH, dx, tall ? dy : 0, MIN_W, minH, tall);
             cfg.chatDockScale = r.scale();
             cfg.chatDockW = r.w();
-            int deltaRows = (int) Math.round((dy / r.scale()) / ROW_H);
-            cfg.chatDockRows = Math.max(MIN_ROWS, this.resizeStartRows + deltaRows);
+            if (tall) {
+                int rows = this.resizeStartRows + Math.round((r.h() - this.resizeStartH) / (float) ROW_H);
+                int fits = this.resizeStartRows + (int) Math.floor((this.screenH / r.scale() - this.resizeStartH) / ROW_H);
+                cfg.chatDockRows = Math.max(MIN_ROWS, Math.min(rows, fits));
+            }
             this.setWidth(dockWidth(this.screenW));
             this.setHeight(computeHeight());
             this.setY(clampY(this.getY(), this.screenH, this.getHeight()));
