@@ -30,7 +30,7 @@ public final class ChatDockOverlay extends AbstractWidget {
     private static final int MIN_W = 240;
     private static final int COMPACT_SIZE = 26;
     private static final int BOX_ACCENT = 0xFF4AA9D9;
-    private static final ItemStack COMPACT_ICON = new ItemStack(Items.DIAMOND_PICKAXE);
+    private static ItemStack compactIcon;
     private static final int MIN_ROWS = 1;
     private static final int HEADER_H = 18;
     private static final int TABS_H = 19;
@@ -133,6 +133,14 @@ public final class ChatDockOverlay extends AbstractWidget {
         this.screenW = screenW;
         this.screenH = screenH;
         syncDefaultSelectedPlayer();
+    }
+
+    /** Made on first use: this class is loaded at startup, when item stacks can't be created yet. */
+    private static ItemStack compactIcon() {
+        if (compactIcon == null) {
+            compactIcon = new ItemStack(Items.DIAMOND_PICKAXE);
+        }
+        return compactIcon;
     }
 
     private static float uiScale() {
@@ -1155,7 +1163,7 @@ public final class ChatDockOverlay extends AbstractWidget {
         if (cfg.chatDockCollapsed) {
             boolean hov = this.isMouseOver(mouseX, mouseY);
             // The small square is the same in every theme, so it lines up with the TFM ones.
-            BoxLook.tile(graphics, x, y, COMPACT_SIZE, COMPACT_ICON, BOX_ACCENT, hov, false);
+            BoxLook.tile(graphics, x, y, COMPACT_SIZE, compactIcon(), BOX_ACCENT, hov, false);
             if (CoreProtectGui.isInspectorEnabled()) {
                 BoxLook.light(graphics, x, y, 0xFF3FC46F);
             }
@@ -1176,7 +1184,7 @@ public final class ChatDockOverlay extends AbstractWidget {
         String title = "CoreProtect";
         if (boxLook) {
             BoxLook.panel(graphics, x, y, w, h, 0);
-            BoxLook.header(graphics, font, x, y, w, HEADER_H, COMPACT_ICON, title, BOX_ACCENT);
+            BoxLook.header(graphics, font, x, y, w, HEADER_H, compactIcon(), title, BOX_ACCENT);
         } else {
             if (t.textured()) {
                 Atlas.panel(graphics, x, y, x + w, y + h);
