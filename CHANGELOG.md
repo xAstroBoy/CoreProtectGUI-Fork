@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Chat Dock shows lookups in full. Running a lookup opens the Rows tab, with a page bar: first, previous, next, last, and a box to type a page number.
+- Every row with a location shows its coordinates and world, and has a TP button that runs CoreProtect's own teleport (right click fills chat).
+- New "Rows" button for the Chat Dock: 10, 25, 50 or 100 rows per page instead of the server's 4, 25 by default. With "auto" the server decides. Pages the dock asks for are kept out of chat, unless Rows is on auto or hiding CoreProtect chat lines is switched off.
+- Coordinate lines that end in a [TP] label are recognised.
 - Chat Dock can be any size. The size button steps by 5% (5% to 1000%), and dragging the corner past the smallest layout shrinks the whole dock. The width and row limits are gone.
 - Chat Dock redrawn in the Classic and Modern themes to match the TFM Admin Panel boxes: bevelled buttons, an icon in the header, a scrollbar, and a small square with a proper count badge.
 - Chat Dock text is sharp at almost every size: the dock uses sizes that fit whole screen pixels at your GUI scale.

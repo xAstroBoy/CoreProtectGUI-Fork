@@ -137,6 +137,11 @@ public final class CoreProtectGui {
     }
 
     public static Lookup lastLookup() {
+        // While the dock loads a page, the old one stays up until the new one is complete.
+        if (capturing != null && lastFinished != null && ChatDockOverlay.isLoading()) {
+            return lastFinished;
+        }
+
         return capturing != null ? capturing : lastFinished;
     }
 
@@ -223,7 +228,7 @@ public final class CoreProtectGui {
             return true;
         }
 
-        boolean suppress = !isNonIntrusive() && Config.get().suppressChat;
+        boolean suppress = Config.get().suppressChat && (!isNonIntrusive() || ChatDockOverlay.hidesChat());
         if (cleaned.contains("Database busy") && host.screen() instanceof LiveTable table && table.databaseBusy()) {
             debug(message, cleaned);
             return !suppress;
@@ -351,6 +356,11 @@ public final class CoreProtectGui {
 
                 if (CoProtParser.isStatusLine(cleaned)) {
                     String statusBody = CoProtParser.statusBody(cleaned);
+                    if (!statusBody.startsWith("Lookup searching")) {
+                        // "No results found.", "Database busy." and the like: no page is coming.
+                        ChatDockOverlay.stopLoading();
+                    }
+
                     if ("Inspector now enabled.".equals(statusBody) || "Inspector already enabled.".equals(statusBody)) {
                         inspectorEnabled = true;
                         dockRevealed = false;
@@ -750,6 +760,7 @@ public final class CoreProtectGui {
             lastFinished = finished;
             lastFinishedServer = currentServer();
             lastFinishedAt = host.nowMillis();
+            ChatDockOverlay.lookupFinished(finished);
             long rememberStart = System.nanoTime();
             int remembered = HistoryStore.remember(finished);
             long rememberMs = elapsedMs(rememberStart);
