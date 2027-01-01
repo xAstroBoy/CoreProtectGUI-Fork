@@ -38,7 +38,9 @@ public final class ChatDockOverlay extends AbstractWidget {
     private static final int ROW_H = 20;
     private static final int PAGE_BAR_H = 19;
     private static final int TP_W = 20;
-    private static final long LOADING_MILLIS = 30000L;
+    /** A #global lookup over 30 days took a server almost two minutes. */
+    private static final long LOADING_MILLIS = 600000L;
+    private static final long RESEND_MILLIS = 10000L;
     /** Rows per page; 0 is whatever the server sends. CoreProtect allows players up to 100. */
     private static final List<Integer> PAGE_ROWS = List.of(0, 10, 25, 50, 100);
 
@@ -90,6 +92,8 @@ public final class ChatDockOverlay extends AbstractWidget {
     /** Page the dock asked the server for; 0 when it isn't waiting for one. */
     private static int loadingPage;
     private static long loadingSince;
+    /** Requests sent while an earlier one was still running; the server turns those down as busy. */
+    private static int extraRequests;
     /** Pills that sit on the rows, so they are drawn after them. */
     private final List<Pill> rowPills = new ArrayList<>();
     private Lookup shownLookup;
@@ -221,6 +225,24 @@ public final class ChatDockOverlay extends AbstractWidget {
 
     static void stopLoading() {
         loadingPage = 0;
+        extraRequests = 0;
+    }
+
+    private static String loadingSeconds() {
+        return (System.currentTimeMillis() - loadingSince) / 1000L + "s";
+    }
+
+    /** A "CoreProtect - ..." line: some of them mean that no results are coming. */
+    static void statusArrived(String body) {
+        if (!isLoading() || body.startsWith("Lookup searching") || body.startsWith("Inspector") || body.startsWith("Teleported")) {
+            return;
+        }
+        if (body.startsWith("Database busy") && extraRequests > 0) {
+            // Only the repeated request was turned down. The first one is still running.
+            extraRequests--;
+            return;
+        }
+        stopLoading();
     }
 
     /** Big pages the dock asked for are shown in the dock only: 25 rows would be 50 lines of chat. */
@@ -240,8 +262,13 @@ public final class ChatDockOverlay extends AbstractWidget {
     }
 
     private static void startLoading(int page, String cmd) {
-        loadingPage = page;
-        loadingSince = System.currentTimeMillis();
+        if (isLoading()) {
+            extraRequests++;
+        } else {
+            extraRequests = 0;
+            loadingPage = page;
+            loadingSince = System.currentTimeMillis();
+        }
         sendCommand(cmd);
     }
 
@@ -251,7 +278,8 @@ public final class ChatDockOverlay extends AbstractWidget {
 
     private static void goToPage(Lookup lookup, int wanted) {
         int page = Math.clamp(wanted, 1, lookup.totalPages());
-        if (page == lookup.currentPage() || isLoading()) return;
+        if (page == lookup.currentPage()) return;
+        if (isLoading() && System.currentTimeMillis() - loadingSince < RESEND_MILLIS) return;
         String cmd = lookup.commandForPage(page);
         startLoading(page, cmd == null ? "co l " + page : cmd.replaceFirst("^/+", ""));
     }
@@ -346,7 +374,7 @@ public final class ChatDockOverlay extends AbstractWidget {
             boolean blink = ((System.currentTimeMillis() / 500L) & 1L) == 0L;
             text = this.pageText + (blink ? "_" : " ") + " / " + lookup.totalPages();
         } else if (isLoading()) {
-            text = "Loading " + loadingPage + "...";
+            text = "Loading " + loadingSeconds();
         } else {
             text = (bw >= 110 ? "Page " : "") + lookup.currentPage() + " / " + lookup.totalPages();
         }
@@ -947,7 +975,7 @@ public final class ChatDockOverlay extends AbstractWidget {
         int w4 = avail - (w + gap) * others;
         int bx = x + 4;
 
-        this.pills.add(new Pill(isLoading() ? "Loading..." : "Run Lookup", "LClick: Run /" + cmd + "\nRClick: Fill in chat", bx, ay, w, ah, Tone.ACCENT, () -> runLookup(cmd),
+        this.pills.add(new Pill(isLoading() ? "Loading " + loadingSeconds() : "Run Lookup", (isLoading() ? "The server is still searching. Big lookups can take minutes.\n" : "") + "LClick: Run /" + cmd + "\nRClick: Fill in chat", bx, ay, w, ah, Tone.ACCENT, () -> runLookup(cmd),
             () -> Mc.setScreen(new ChatScreen("/" + cmd, false))));
         bx += w + gap;
         if (roomy) {
