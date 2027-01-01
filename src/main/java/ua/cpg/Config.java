@@ -38,6 +38,8 @@ public final class Config {
     public String dockRadius = "100";
     public String dockAction = "";
     public boolean dockPreview = false;
+    /** Rows per page that dock lookups ask for (rows:25). 0 leaves it to the server, which sends 4. */
+    public int dockPageRows = 25;
     public boolean autoOpen = true;
     public boolean suppressChat = true;
     public int rowHeight = 22;
@@ -312,6 +314,7 @@ public final class Config {
         this.highlightSeconds = Math.max(5, Math.min(this.highlightSeconds, 3600));
         this.historyMaxEntries = Math.max(1000, Math.min(this.historyMaxEntries, 500000));
         this.serverUtcOffsetMinutes = Math.max(-720, Math.min(this.serverUtcOffsetMinutes, 840));
+        this.dockPageRows = Math.max(0, Math.min(this.dockPageRows, 100));
         this.pickerColumns = Math.max(3, Math.min(this.pickerColumns, 12));
         this.maxCommandLength = Math.max(64, Math.min(this.maxCommandLength, 32767));
         if (this.actionColours == null || this.actionColours.isEmpty()) {

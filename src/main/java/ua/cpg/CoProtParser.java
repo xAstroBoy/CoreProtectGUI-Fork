@@ -12,7 +12,7 @@ public final class CoProtParser {
     private static final Pattern HEAD_PLACEHOLDER = Pattern.compile("\\[[^\\]]{1,20} head\\]");
     private static final Pattern HEADER = Pattern.compile("^-{3,}\\s*(.+?)\\s*-{3,}\\s*\\(x(-?\\d+)/y(-?\\d+)/z(-?\\d+)\\)\\s*$");
     private static final Pattern HEADER_NO_COORDS = Pattern.compile("^-{3,}\\s*(.+?)\\s*-{3,}\\s*$");
-    private static final Pattern LOCATION = Pattern.compile("^\\^\\s*\\(x(-?\\d+)/y(-?\\d+)/z(-?\\d+)(?:/([^)]+))?\\)(?:\\s*\\(a:([^)]+)\\))?\\s*$");
+    private static final Pattern LOCATION = Pattern.compile("^\\^\\s*\\(x(-?\\d+)/y(-?\\d+)/z(-?\\d+)(?:/([^)]+))?\\)(?:\\s*\\(a:([^)]+)\\))?(?:\\s*\\[TP])?\\s*$");
     private static final Pattern FOOTER = Pattern.compile("^-{3,}\\s*$");
     private static final int FLAGS = 66;
     private static Pattern page;

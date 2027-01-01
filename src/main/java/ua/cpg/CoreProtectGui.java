@@ -137,6 +137,11 @@ public final class CoreProtectGui {
     }
 
     public static Lookup lastLookup() {
+        // While the dock loads a page, the old one stays up until the new one is complete.
+        if (capturing != null && lastFinished != null && ChatDockOverlay.isLoading()) {
+            return lastFinished;
+        }
+
         return capturing != null ? capturing : lastFinished;
     }
 
@@ -213,6 +218,16 @@ public final class CoreProtectGui {
         return Telemetry.guardValue("chat", () -> handleGameMessage(message, overlay));
     }
 
+    /** Part of a block inspection, which can come in while the dock waits for its own lookup. */
+    private static boolean isInspectLine(String cleaned) {
+        CoProtParser.Header header = CoProtParser.parseHeader(cleaned);
+        if (header == null && capturing != null) {
+            header = capturing.header();
+        }
+
+        return header != null && header.located();
+    }
+
     private static boolean handleGameMessage(Component message, boolean overlay) {
         if (overlay) {
             return true;
@@ -223,7 +238,7 @@ public final class CoreProtectGui {
             return true;
         }
 
-        boolean suppress = !isNonIntrusive() && Config.get().suppressChat;
+        boolean suppress = Config.get().suppressChat && (!isNonIntrusive() || ChatDockOverlay.hidesChat() && !isInspectLine(cleaned));
         if (cleaned.contains("Database busy") && host.screen() instanceof LiveTable table && table.databaseBusy()) {
             debug(message, cleaned);
             return !suppress;
@@ -351,6 +366,7 @@ public final class CoreProtectGui {
 
                 if (CoProtParser.isStatusLine(cleaned)) {
                     String statusBody = CoProtParser.statusBody(cleaned);
+                    ChatDockOverlay.statusArrived(statusBody);
                     if ("Inspector now enabled.".equals(statusBody) || "Inspector already enabled.".equals(statusBody)) {
                         inspectorEnabled = true;
                         dockRevealed = false;
@@ -647,6 +663,7 @@ public final class CoreProtectGui {
 
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.getConnection() == null) {
+            ChatDockOverlay.stopLoading();
             inspectorEnabled = false;
             dockRevealed = false;
             autoInspectServer = null;
@@ -750,6 +767,7 @@ public final class CoreProtectGui {
             lastFinished = finished;
             lastFinishedServer = currentServer();
             lastFinishedAt = host.nowMillis();
+            ChatDockOverlay.lookupFinished(finished);
             long rememberStart = System.nanoTime();
             int remembered = HistoryStore.remember(finished);
             long rememberMs = elapsedMs(rememberStart);

@@ -30,12 +30,19 @@ public final class ChatDockOverlay extends AbstractWidget {
     private static final int MIN_W = 240;
     private static final int COMPACT_SIZE = 26;
     private static final int BOX_ACCENT = 0xFF4AA9D9;
-    private static final ItemStack COMPACT_ICON = new ItemStack(Items.DIAMOND_PICKAXE);
+    private static ItemStack compactIcon;
     private static final int MIN_ROWS = 1;
     private static final int HEADER_H = 18;
     private static final int TABS_H = 19;
     private static final int COL_HDR_H = 13;
     private static final int ROW_H = 20;
+    private static final int PAGE_BAR_H = 19;
+    private static final int TP_W = 20;
+    /** A #global lookup over 30 days took a server almost two minutes. */
+    private static final long LOADING_MILLIS = 600000L;
+    private static final long RESEND_MILLIS = 10000L;
+    /** Rows per page; 0 is whatever the server sends. CoreProtect allows players up to 100. */
+    private static final List<Integer> PAGE_ROWS = List.of(0, 10, 25, 50, 100);
 
     private static final String[] TAB_NAMES = {"Rows", "Lookup", "RB / RS", "Tools"};
     private static final List<String> TIMES = List.of("5m", "10m", "30m", "1h", "3h", "6h", "12h", "1d", "3d", "7d", "30d");
@@ -82,6 +89,17 @@ public final class ChatDockOverlay extends AbstractWidget {
     /** Rows picked with Ctrl+Click in the Rows tab (indices into the last lookup). */
     private static final java.util.TreeSet<Integer> selectedRows = new java.util.TreeSet<>();
     private static Lookup selectionLookup;
+    /** Page the dock asked the server for; 0 when it isn't waiting for one. */
+    private static int loadingPage;
+    private static long loadingSince;
+    /** Requests sent while an earlier one was still running; the server turns those down as busy. */
+    private static int extraRequests;
+    /** Pills that sit on the rows, so they are drawn after them. */
+    private final List<Pill> rowPills = new ArrayList<>();
+    private Lookup shownLookup;
+    private boolean pageBoxFocused = false;
+    private String pageText = "";
+    private int pageBoxX, pageBoxY, pageBoxW, pageBoxH;
     private int selectedRowIdx = 0;
     private int scrollOffset = 0;
     private boolean playerBoxFocused = false;
@@ -115,6 +133,14 @@ public final class ChatDockOverlay extends AbstractWidget {
         this.screenW = screenW;
         this.screenH = screenH;
         syncDefaultSelectedPlayer();
+    }
+
+    /** Made on first use: this class is loaded at startup, when item stacks can't be created yet. */
+    private static ItemStack compactIcon() {
+        if (compactIcon == null) {
+            compactIcon = new ItemStack(Items.DIAMOND_PICKAXE);
+        }
+        return compactIcon;
     }
 
     private static float uiScale() {
@@ -161,7 +187,7 @@ public final class ChatDockOverlay extends AbstractWidget {
         int saved = Config.get().chatDockRows;
         int wanted = saved <= 0 ? 6 : saved;
         // Never taller than the screen, or the resize corner can't be reached. The saved number is kept.
-        int chrome = HEADER_H + TABS_H + COL_HDR_H + 6 + 40 + 14 + (activePreview() ? 20 : 0);
+        int chrome = HEADER_H + TABS_H + COL_HDR_H + 6 + pageBarHeight(CoreProtectGui.lastLookup()) + 40 + 14 + (activePreview() ? 20 : 0);
         int room = (int) ((Minecraft.getInstance().getWindow().getGuiScaledHeight() - 24) / uiScale()) - chrome;
         return Math.max(MIN_ROWS, Math.min(wanted, room / ROW_H));
     }
@@ -185,13 +211,189 @@ public final class ChatDockOverlay extends AbstractWidget {
             case 0 -> {
                 int visibleRows = maxVisibleRows();
                 int previewStrip = activePreview() ? 20 : 0;
-                // header + tabs + col header + rows + params strip + action bar + optional preview strip + footer
-                yield HEADER_H + TABS_H + COL_HDR_H + (visibleRows * ROW_H + 6) + 20 + 20 + previewStrip + 14;
+                // header + tabs + col header + rows + page bar + params strip + action bar + optional preview strip + footer
+                yield HEADER_H + TABS_H + COL_HDR_H + (visibleRows * ROW_H + 6) + pageBarHeight(CoreProtectGui.lastLookup()) + 20 + 20 + previewStrip + 14;
             }
             case 1 -> HEADER_H + TABS_H + 96;
             case 2 -> HEADER_H + TABS_H + 118;
             default -> HEADER_H + TABS_H + 54;
         };
+    }
+
+    // ---- lookups and pages ----
+
+    private static int pageBarHeight(Lookup lookup) {
+        return lookup != null && lookup.totalPages() > 1 ? PAGE_BAR_H : 0;
+    }
+
+    /** True while a lookup or page that the dock asked for is on its way. */
+    static boolean isLoading() {
+        return loadingPage > 0 && System.currentTimeMillis() - loadingSince < LOADING_MILLIS;
+    }
+
+    static void stopLoading() {
+        loadingPage = 0;
+        extraRequests = 0;
+    }
+
+    private static String loadingSeconds() {
+        return (System.currentTimeMillis() - loadingSince) / 1000L + "s";
+    }
+
+    /** A "CoreProtect - ..." line: some of them mean that no results are coming. */
+    static void statusArrived(String body) {
+        if (!isLoading() || body.startsWith("Lookup searching") || body.startsWith("Inspector") || body.startsWith("Teleported")) {
+            return;
+        }
+        if (body.startsWith("Database busy") && extraRequests > 0) {
+            // Only the repeated request was turned down. The first one is still running.
+            extraRequests--;
+            return;
+        }
+        stopLoading();
+    }
+
+    /** Big pages the dock asked for are shown in the dock only: 25 rows would be 50 lines of chat. */
+    static boolean hidesChat() {
+        return Config.get().dockPageRows > 0 && Config.get().showChatDock && isLoading();
+    }
+
+    /** A lookup arrived. If the dock asked for it, open the Rows tab. */
+    static void lookupFinished(Lookup lookup) {
+        boolean inspected = lookup.header() != null && lookup.header().located();
+        if (isLoading() && !inspected) {
+            stopLoading();
+            if (!lookup.rows().isEmpty()) {
+                activeTab = 0;
+            }
+        }
+    }
+
+    private static void startLoading(int page, String cmd) {
+        if (isLoading()) {
+            extraRequests++;
+        } else {
+            extraRequests = 0;
+            loadingPage = page;
+            loadingSince = System.currentTimeMillis();
+        }
+        sendCommand(cmd);
+    }
+
+    private static void runLookup(String cmd) {
+        startLoading(1, cmd);
+    }
+
+    private static void goToPage(Lookup lookup, int wanted) {
+        int page = Math.clamp(wanted, 1, lookup.totalPages());
+        if (page == lookup.currentPage()) return;
+        if (isLoading() && System.currentTimeMillis() - loadingSince < RESEND_MILLIS) return;
+        String cmd = lookup.commandForPage(page);
+        startLoading(page, cmd == null ? "co l " + page : cmd.replaceFirst("^/+", ""));
+    }
+
+    private static String pageRowsLabel() {
+        int rows = Config.get().dockPageRows;
+        return "Rows: " + (rows > 0 ? rows : "auto");
+    }
+
+    private static int cyclePageRows(int delta) {
+        int idx = Math.max(0, PAGE_ROWS.indexOf(Config.get().dockPageRows));
+        return PAGE_ROWS.get(Math.floorMod(idx + delta, PAGE_ROWS.size()));
+    }
+
+    private static void setPageRows(int rows) {
+        Config cfg = Config.get();
+        cfg.dockPageRows = rows;
+        cfg.save();
+    }
+
+    private static Pill pageRowsPill(int x, int y, int w, int h) {
+        return new Pill(
+            pageRowsLabel(),
+            "Rows per page, used from the next lookup\nauto: the server decides (usually 4) and chat shows them too\nLClick: More · RClick: Fewer",
+            x, y, w, h, Tone.NORMAL,
+            () -> setPageRows(cyclePageRows(1)),
+            () -> setPageRows(cyclePageRows(-1))
+        );
+    }
+
+    private boolean isTyping() {
+        return this.playerBoxFocused || this.pageBoxFocused;
+    }
+
+    /** First, previous, page number, next, last. */
+    private void buildPageBar(Lookup lookup, int x, int y, int avail, int gap) {
+        int cur = lookup.currentPage();
+        int tot = lookup.totalPages();
+        int h = 15;
+        int rowsW = 62;
+        int px = x + 4;
+        this.pills.add(new Pill("|<", "First page", px, y, 20, h, Tone.NORMAL, () -> goToPage(lookup, 1)));
+        px += 20 + gap;
+        this.pills.add(new Pill("<", "Previous page", px, y, 26, h, Tone.NORMAL, () -> goToPage(lookup, cur - 1)));
+        px += 26 + gap;
+
+        this.pageBoxX = px;
+        this.pageBoxY = y;
+        this.pageBoxW = avail - 2 * (20 + 26) - rowsW - gap * 5;
+        this.pageBoxH = h;
+        px += this.pageBoxW + gap;
+
+        this.pills.add(new Pill(">", "Next page", px, y, 26, h, Tone.NORMAL, () -> goToPage(lookup, cur + 1)));
+        px += 26 + gap;
+        this.pills.add(new Pill(">|", "Last page", px, y, 20, h, Tone.NORMAL, () -> goToPage(lookup, tot)));
+        px += 20 + gap;
+        this.pills.add(pageRowsPill(px, y, rowsW, h));
+    }
+
+    private void buildTeleportPills(Lookup lookup, int x, int rowsTop, int visible) {
+        List<Row> rows = lookup.rows();
+        for (int i = 0; i < visible && this.scrollOffset + i < rows.size(); i++) {
+            Row row = rows.get(this.scrollOffset + i);
+            if (!row.canTeleport()) continue;
+            String cmd = row.teleportCommand().strip().replaceFirst("^/+", "");
+            String world = row.hasLocation() ? row.location().world() : "";
+            String where = row.hasLocation() ? row.location() + (world.isEmpty() ? "" : " in " + world) : "this action";
+            Pill pill = new Pill(
+                "TP",
+                "Teleport to " + where + "\nLClick: Run /" + cmd + "\nRClick: Fill in chat",
+                x + this.getWidth() - 7 - TP_W, rowsTop + i * ROW_H + 3, TP_W, 14, Tone.ACCENT,
+                () -> sendCommand(cmd),
+                () -> Mc.setScreen(new ChatScreen("/" + cmd, false))
+            );
+            this.pills.add(pill);
+            this.rowPills.add(pill);
+        }
+    }
+
+    private void drawPageBox(GuiGraphicsExtractor graphics, Font font, Theme t, Lookup lookup, int mouseX, int mouseY) {
+        int bx = this.pageBoxX, by = this.pageBoxY, bw = this.pageBoxW, bh = this.pageBoxH;
+        boolean hov = hitsPageBox(mouseX, mouseY);
+        if (boxLook(t)) {
+            BoxLook.field(graphics, bx, by, bw, bh, this.pageBoxFocused, hov, BOX_ACCENT);
+        } else {
+            int rad = t.chrome ? 3 : 0;
+            Draw.rounded(graphics, bx - 1, by - 1, bx + bw + 1, by + bh + 1, rad + 1, this.pageBoxFocused ? t.accentSolid() : (hov ? t.divider() : t.cellEdge()));
+            Draw.rounded(graphics, bx, by, bx + bw, by + bh, rad, t.light() ? 0x33FFFFFF : 0x88000000);
+        }
+        String text;
+        if (this.pageBoxFocused) {
+            boolean blink = ((System.currentTimeMillis() / 500L) & 1L) == 0L;
+            text = this.pageText + (blink ? "_" : " ") + " / " + lookup.totalPages();
+        } else if (isLoading()) {
+            text = "Loading " + loadingSeconds();
+        } else {
+            text = (bw >= 110 ? "Page " : "") + lookup.currentPage() + " / " + lookup.totalPages();
+        }
+        text = font.plainSubstrByWidth(text, bw - 4);
+        graphics.text(font, text, bx + (bw - font.width(text)) / 2, by + 4, t.text, t.shadow());
+    }
+
+    private boolean hitsPageBox(double mx, double my) {
+        return activeTab == 0 && this.pageBoxW > 0
+            && mx >= this.pageBoxX && mx < this.pageBoxX + this.pageBoxW
+            && my >= this.pageBoxY && my < this.pageBoxY + this.pageBoxH;
     }
 
     private static int clampX(int x, int screenW, int w) {
@@ -376,6 +578,9 @@ public final class ChatDockOverlay extends AbstractWidget {
         if (!act.isEmpty()) {
             sb.append(" a:").append(act);
         }
+        if ("l".equals(verb) && Config.get().dockPageRows > 0) {
+            sb.append(" rows:").append(Config.get().dockPageRows);
+        }
         if (preview && ("rb".equals(verb) || "rollback".equals(verb) || "rs".equals(verb) || "restore".equals(verb))) {
             sb.append(" #preview");
         }
@@ -384,6 +589,14 @@ public final class ChatDockOverlay extends AbstractWidget {
 
     private void rebuildPills() {
         this.pills.clear();
+        this.rowPills.clear();
+        this.pageBoxW = 0;
+        Lookup current = CoreProtectGui.lastLookup();
+        if (current != this.shownLookup) {
+            this.shownLookup = current;
+            this.scrollOffset = 0;
+            this.selectedRowIdx = 0;
+        }
         Config cfg = Config.get();
         int x = this.getX();
         int y = this.getY();
@@ -499,6 +712,7 @@ public final class ChatDockOverlay extends AbstractWidget {
                 this.scrollOffset = 0;
                 this.playerDropdownOpen = false;
                 this.playerBoxFocused = false;
+                this.pageBoxFocused = false;
             }));
             tx += w + gap;
         }
@@ -565,8 +779,17 @@ public final class ChatDockOverlay extends AbstractWidget {
         int visible = maxVisibleRows();
         String target = currentSelectedActor(lookup);
 
+        this.scrollOffset = Math.clamp(this.scrollOffset, 0, Math.max(0, rowCount - visible));
+        int rowsEnd = bodyY + COL_HDR_H + visible * ROW_H + 5;
+        if (lookup != null) {
+            buildTeleportPills(lookup, x, bodyY + COL_HDR_H + 2, visible);
+            if (pageBarHeight(lookup) > 0) {
+                buildPageBar(lookup, x, rowsEnd, avail, gap);
+            }
+        }
+
         // Parameter strip right inside Rows tab (Time | Rad | Act | #preview toggle)
-        int paramY = bodyY + COL_HDR_H + visible * ROW_H + 5;
+        int paramY = rowsEnd + pageBarHeight(lookup);
         buildCompactParamsRow(x, paramY, avail, gap);
 
         // Action bar below parameter strip
@@ -601,7 +824,7 @@ public final class ChatDockOverlay extends AbstractWidget {
         Tone[] accents = {Tone.NORMAL, Tone.ACCENT, prev ? Tone.ACCENT : Tone.DANGER, prev ? Tone.SUCCESS : Tone.SUCCESS, Tone.NORMAL, Tone.NORMAL};
         Runnable[] lefts = {
             () -> { if (!target.isEmpty()) copyText(target); },
-            () -> sendCommand(lookupCmd),
+            () -> runLookup(lookupCmd),
             () -> sendCommand(rbCmd),
             () -> sendCommand(rsCmd),
             () -> copyText("/" + rbCmd),
@@ -638,34 +861,6 @@ public final class ChatDockOverlay extends AbstractWidget {
             this.pills.add(new Pill("Undo (/co undo)", "Undo last rollback/restore\nLClick: Run /co undo\nRClick: Fill in chat", px, nextY, pw3, 15, Tone.NORMAL,
                 () -> sendCommand("co undo"),
                 () -> Mc.setScreen(new ChatScreen("/co undo", false))));
-            nextY += 20;
-        }
-
-        // Page navigation in footer if multi-page
-        if (lookup != null && lookup.totalPages() > 1) {
-            int footerY = nextY;
-            int cur = lookup.currentPage();
-            int tot = lookup.totalPages();
-            String prevPageCmd = cur > 1 ? lookup.commandForPage(cur - 1) : null;
-            String nextPageCmd = cur < tot ? lookup.commandForPage(cur + 1) : null;
-            if (prevPageCmd == null && cur > 1) prevPageCmd = "co l " + (cur - 1);
-            if (nextPageCmd == null && cur < tot) nextPageCmd = "co l " + (cur + 1);
-            String prevClean = prevPageCmd != null ? prevPageCmd.replaceFirst("^/+", "") : null;
-            String nextClean = nextPageCmd != null ? nextPageCmd.replaceFirst("^/+", "") : null;
-
-            int navX = x + this.getWidth() - 56;
-            if (prevClean != null) {
-                this.pills.add(new Pill("<", "Previous page (" + (cur - 1) + "/" + tot + ")\n/" + prevClean, navX, footerY - 1, 18, 12, Tone.NORMAL, () -> {
-                    this.scrollOffset = 0;
-                    sendCommand(prevClean);
-                }));
-            }
-            if (nextClean != null) {
-                this.pills.add(new Pill(">", "Next page (" + (cur + 1) + "/" + tot + ")\n/" + nextClean, navX + 20, footerY - 1, 18, 12, Tone.NORMAL, () -> {
-                    this.scrollOffset = 0;
-                    sendCommand(nextClean);
-                }));
-            }
         }
     }
 
@@ -781,13 +976,20 @@ public final class ChatDockOverlay extends AbstractWidget {
         String cmd = buildCmd("l", selectedPlayer, false);
         int ay = bodyY + 46;
         int ah = 18;
-        int w = (avail - gap * 3) / 4;
-        int w4 = avail - (w * 3 + gap * 3);
+        // A narrow dock has no room for five labels; the page bar has the Rows button too.
+        boolean roomy = this.getWidth() >= 320;
+        int others = roomy ? 4 : 3;
+        int w = (avail - gap * others) / (others + 1);
+        int w4 = avail - (w + gap) * others;
         int bx = x + 4;
 
-        this.pills.add(new Pill("Run Lookup", "LClick: Run /" + cmd + "\nRClick: Fill in chat", bx, ay, w, ah, Tone.ACCENT, () -> sendCommand(cmd),
+        this.pills.add(new Pill(isLoading() ? "Loading " + loadingSeconds() : "Run Lookup", (isLoading() ? "The server is still searching. Big lookups can take minutes.\n" : "") + "LClick: Run /" + cmd + "\nRClick: Fill in chat", bx, ay, w, ah, Tone.ACCENT, () -> runLookup(cmd),
             () -> Mc.setScreen(new ChatScreen("/" + cmd, false))));
         bx += w + gap;
+        if (roomy) {
+            this.pills.add(pageRowsPill(bx, ay, w, ah));
+            bx += w + gap;
+        }
         this.pills.add(new Pill("Fill Chat", "Open chat with /" + cmd, bx, ay, w, ah, Tone.NORMAL, () -> Mc.setScreen(new ChatScreen("/" + cmd, false))));
         bx += w + gap;
         this.pills.add(new Pill("Copy Cmd", "Copy /" + cmd, bx, ay, w, ah, Tone.NORMAL, () -> copyText("/" + cmd)));
@@ -961,7 +1163,7 @@ public final class ChatDockOverlay extends AbstractWidget {
         if (cfg.chatDockCollapsed) {
             boolean hov = this.isMouseOver(mouseX, mouseY);
             // The small square is the same in every theme, so it lines up with the TFM ones.
-            BoxLook.tile(graphics, x, y, COMPACT_SIZE, COMPACT_ICON, BOX_ACCENT, hov, false);
+            BoxLook.tile(graphics, x, y, COMPACT_SIZE, compactIcon(), BOX_ACCENT, hov, false);
             if (CoreProtectGui.isInspectorEnabled()) {
                 BoxLook.light(graphics, x, y, 0xFF3FC46F);
             }
@@ -982,7 +1184,7 @@ public final class ChatDockOverlay extends AbstractWidget {
         String title = "CoreProtect";
         if (boxLook) {
             BoxLook.panel(graphics, x, y, w, h, 0);
-            BoxLook.header(graphics, font, x, y, w, HEADER_H, COMPACT_ICON, title, BOX_ACCENT);
+            BoxLook.header(graphics, font, x, y, w, HEADER_H, compactIcon(), title, BOX_ACCENT);
         } else {
             if (t.textured()) {
                 Atlas.panel(graphics, x, y, x + w, y + h);
@@ -998,7 +1200,9 @@ public final class ChatDockOverlay extends AbstractWidget {
         String hoveredTip = null;
         for (Pill p : this.pills) {
             boolean hit = p.hit(lmx, lmy);
-            drawPill(graphics, font, t, p, hit);
+            if (!this.rowPills.contains(p)) {
+                drawPill(graphics, font, t, p, hit);
+            }
             if (hit && p.tooltip != null && !p.tooltip.isEmpty()) {
                 hoveredTip = p.tooltip;
             }
@@ -1050,8 +1254,8 @@ public final class ChatDockOverlay extends AbstractWidget {
         boolean narrow = w < 320;
         int itemIconX = x + (narrow ? 96 : Math.min(200, Math.max(128, w * 36 / 100)));
         int itemNameX = itemIconX + 19;
-        int qtyRightX = x + w - (narrow ? 8 : 76);
-        int whenRightX = x + w - 6;
+        int whenRightX = x + w - 6 - (this.rowPills.isEmpty() ? 0 : TP_W + 5);
+        int qtyRightX = whenRightX - (narrow ? 2 : 70);
 
         // Subtle column header with hairline rule
         graphics.fill(x + 4, bodyY + COL_HDR_H - 1, x + w - 4, bodyY + COL_HDR_H, t.rule());
@@ -1114,10 +1318,19 @@ public final class ChatDockOverlay extends AbstractWidget {
             int maxActorW = Math.max(24, itemIconX - playerNameX - 6);
             graphics.text(font, font.plainSubstrByWidth(who, maxActorW), playerNameX, textY, t.text, t.shadow());
 
+            // With a location, the name moves up and the coordinates go under it.
+            int nameY = textY;
+            if (row.hasLocation()) {
+                nameY = ry + 2;
+                String world = row.location().world();
+                String where = row.location() + (world.isEmpty() ? "" : " " + world);
+                graphics.text(font, font.plainSubstrByWidth(where, Math.max(30, whenRightX - (narrow ? 0 : font.width(row.timeAgo()) + 6) - itemNameX)), itemNameX, ry + 11, t.muted, t.shadow());
+            }
+
             if (e.isSign()) {
                 graphics.text(font, "✎", itemIconX + 4, textY, t.muted, t.shadow());
                 int maxSignW = Math.max(30, qtyRightX - itemNameX - 6);
-                graphics.text(font, font.plainSubstrByWidth(e.signText(), maxSignW), itemNameX, textY, t.text, t.shadow());
+                graphics.text(font, font.plainSubstrByWidth(e.signText(), maxSignW), itemNameX, nameY, t.text, t.shadow());
             } else {
                 ItemStack icon = row.icon();
                 if (icon != null && !icon.isEmpty()) {
@@ -1125,10 +1338,10 @@ public final class ChatDockOverlay extends AbstractWidget {
                 }
                 String item = row.displayName().getString();
                 int maxItemW = Math.max(30, qtyRightX - itemNameX - 18);
-                graphics.text(font, font.plainSubstrByWidth(item, maxItemW), itemNameX, textY, actCol, t.shadow());
+                graphics.text(font, font.plainSubstrByWidth(item, maxItemW), itemNameX, nameY, actCol, t.shadow());
                 if (e.count() > 1) {
                     String qty = "×" + e.count();
-                    graphics.text(font, qty, qtyRightX - font.width(qty), textY, t.text, t.shadow());
+                    graphics.text(font, qty, qtyRightX - font.width(qty), nameY, t.text, t.shadow());
                 }
             }
 
@@ -1154,11 +1367,19 @@ public final class ChatDockOverlay extends AbstractWidget {
             BoxLook.scrollbar(graphics, x + w - 3, rowsTop, visible * ROW_H, visible / (double)list.size(), this.scrollOffset, maxScroll, BOX_ACCENT);
         }
 
-        int footerY = bodyY + COL_HDR_H + maxVis * ROW_H + (activePreview() ? 64 : 44);
-        String hint = lookup.totalPages() > 1
-            ? ("Page " + lookup.currentPage() + "/" + lookup.totalPages() + " · " + currentSelectedActor(lookup))
-            : ("Selected: " + currentSelectedActor(lookup));
-        graphics.text(font, font.plainSubstrByWidth(hint, w - 58), x + 6, footerY, t.muted, t.shadow());
+        for (Pill p : this.rowPills) {
+            drawPill(graphics, font, t, p, p.hit(mouseX, mouseY));
+        }
+        if (this.pageBoxW > 0) {
+            drawPageBox(graphics, font, t, lookup, mouseX, mouseY);
+            if (hoveredTip == null && hitsPageBox(mouseX, mouseY)) {
+                hoveredTip = "Click, type a page number (1-" + lookup.totalPages() + ") and press Enter";
+            }
+        }
+
+        int footerY = bodyY + COL_HDR_H + maxVis * ROW_H + pageBarHeight(lookup) + (activePreview() ? 64 : 44);
+        String hint = "Selected: " + currentSelectedActor(lookup);
+        graphics.text(font, font.plainSubstrByWidth(hint, w - 24), x + 6, footerY, t.muted, t.shadow());
         return hoveredTip;
     }
 
@@ -1315,6 +1536,7 @@ public final class ChatDockOverlay extends AbstractWidget {
 
     private void restoreChatFocus() {
         this.playerBoxFocused = false;
+        this.pageBoxFocused = false;
         if (this.parent != null) {
             for (GuiEventListener child : this.parent.children()) {
                 if (child instanceof EditBox box) {
@@ -1327,8 +1549,8 @@ public final class ChatDockOverlay extends AbstractWidget {
 
     @Override
     public void setFocused(boolean focused) {
-        super.setFocused(focused && this.playerBoxFocused);
-        if (focused && !this.playerBoxFocused) {
+        super.setFocused(focused && isTyping());
+        if (focused && !isTyping()) {
             restoreChatFocus();
         }
     }
@@ -1360,6 +1582,7 @@ public final class ChatDockOverlay extends AbstractWidget {
 
         if (!this.isMouseOver(smx, smy)) {
             this.playerBoxFocused = false;
+            this.pageBoxFocused = false;
             this.playerDropdownOpen = false;
             return false;
         }
@@ -1384,6 +1607,12 @@ public final class ChatDockOverlay extends AbstractWidget {
                 selectedPlayer = "";
             }
             this.playerBoxFocused = true;
+            this.parent.setFocused(this);
+            return true;
+        }
+        if (hitsPageBox(mx, my)) {
+            this.pageText = "";
+            this.pageBoxFocused = true;
             this.parent.setFocused(this);
             return true;
         }
@@ -1533,6 +1762,9 @@ public final class ChatDockOverlay extends AbstractWidget {
         if (!CoreProtectGui.isDockAllowed()) {
             return false;
         }
+        if (this.pageBoxFocused) {
+            return pageKeyPressed(event.key());
+        }
         if (!this.playerBoxFocused) {
             return false;
         }
@@ -1564,10 +1796,31 @@ public final class ChatDockOverlay extends AbstractWidget {
         return true;
     }
 
+    private boolean pageKeyPressed(int key) {
+        boolean enter = key == InputConstants.KEY_RETURN || key == InputConstants.KEY_NUMPADENTER;
+        if (enter || key == InputConstants.KEY_ESCAPE) {
+            Lookup lookup = CoreProtectGui.lastLookup();
+            if (enter && lookup != null && !this.pageText.isEmpty()) {
+                goToPage(lookup, Integer.parseInt(this.pageText));
+            }
+            restoreChatFocus();
+        } else if (key == InputConstants.KEY_BACKSPACE && !this.pageText.isEmpty()) {
+            this.pageText = this.pageText.substring(0, this.pageText.length() - 1);
+        }
+        return true;
+    }
+
     @Override
     public boolean charTyped(CharacterEvent event) {
         if (!CoreProtectGui.isDockAllowed()) {
             return false;
+        }
+        if (this.pageBoxFocused) {
+            int digit = event.codepoint();
+            if (digit >= '0' && digit <= '9' && this.pageText.length() < 6) {
+                this.pageText += (char)digit;
+            }
+            return true;
         }
         if (!this.playerBoxFocused) {
             return false;
